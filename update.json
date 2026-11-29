@@ -1,0 +1,11 @@
+{
+  "versionCode": 3,
+  "versionName": "1.1",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.1/LifePlayer.apk",
+  "sha256": "5a06f1a696005c32d96f0daacfc280fb1b637f545bd54f5503f81bb562ed45f3",
+  "size": 6028683,
+  "notes": {
+    "fr": "• Mises à jour automatiques de l'appli\n• Choix de la langue dans Réglages → Langue · Language\n• Protection renforcée du code appareil",
+    "en": "• Automatic app updates\n• Language choice in Settings → Langue · Language\n• Stronger device code protection"
+  }
+}
