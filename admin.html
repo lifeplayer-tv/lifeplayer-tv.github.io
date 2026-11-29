@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Player · Panel</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="logo.png" alt="">
+    <div class="brand">Life <b>Player</b> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></div>
+    <div class="spacer"></div>
+    <div id="who" class="who hidden"></div>
+    <button id="logout" class="ghost small hidden" data-i18n="logout">Se déconnecter</button>
+    <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+  </header>
+
+  <!-- Connexion : formulaire à gauche, fonctionnement à droite, avertissement en bas -->
+  <div id="login" class="hidden">
+    <div class="login-grid">
+      <div class="card">
+        <h1 id="loginTitle" data-i18n="l_title">Connexion</h1>
+        <p class="help" id="loginHelp" data-i18n="l_help">Espace administrateur et revendeurs.</p>
+        <form id="loginForm">
+          <label for="email" data-i18n="l_email">E-mail</label>
+          <input id="email" type="email" autocomplete="username" required>
+          <label for="password" data-i18n="pass">Mot de passe</label>
+          <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+          <button class="primary" type="submit" id="loginBtn" style="width: 100%; margin-top: 20px" data-i18n="l_login">Se connecter</button>
+          <p class="help" style="margin: 14px 0 0">
+            <a href="#" id="toggleSignup" data-i18n="l_to_signup">Pas encore de compte ? Créer un compte revendeur</a>
+          </p>
+          <div class="msg" id="loginMsg"></div>
+        </form>
+      </div>
+
+      <div class="card how">
+        <h2 data-i18n="l_how">Comment ça marche</h2>
+        <ol class="how-steps">
+          <li><span class="num">1</span><span data-i18n-html="l_how1_html"></span></li>
+          <li><span class="num">2</span><span data-i18n-html="l_how2_html"></span></li>
+          <li><span class="num">3</span><span data-i18n-html="l_how3_html"></span></li>
+        </ol>
+        <p class="help" style="margin: 0 0 14px" data-i18n="l_how_trial"></p>
+        <a href="./" class="how-link" data-i18n="l_client_page">Page client →</a>
+      </div>
+    </div>
+    <p class="notice" data-i18n-html="notice_panel_html"></p>
+  </div>
+
+  <!-- En attente / désactivé -->
+  <div id="waiting" class="card narrow hidden" style="margin: 40px auto; text-align: center">
+    <h1 data-i18n="w_title">Compte en attente</h1>
+    <p class="help" id="waitingText"></p>
+  </div>
+
+  <!-- Panel -->
+  <div id="app" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="devices" class="on" data-i18n="t_devices">Appareils</button>
+      <button data-tab="activate" data-i18n="t_activate">Activer une télé</button>
+      <button data-tab="resellers" class="admin-only" data-i18n="t_resellers">Revendeurs</button>
+      <button data-tab="history" data-i18n="t_history">Historique</button>
+      <button data-tab="settings" class="admin-only" data-i18n="t_settings">Réglages</button>
+    </div>
+
+    <section id="tab-devices" class="card">
+      <div class="row" style="margin-bottom: 14px">
+        <input id="search" data-i18n-ph="search" style="flex: 3 1 260px">
+        <select id="filter" style="flex: 1 1 160px">
+          <option value="" data-i18n="f_all">Tous les statuts</option>
+          <option value="active" data-i18n="f_active">Actifs</option>
+          <option value="trial" data-i18n="f_trial">En essai</option>
+          <option value="expired" data-i18n="f_expired">Expirés</option>
+          <option value="blocked" data-i18n="f_blocked">Bloqués</option>
+        </select>
+        <button class="ghost" id="reload" style="flex: 0 0 auto" data-i18n="refresh">⟳ Actualiser</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>MAC</th><th data-i18n="h_status"></th><th data-i18n="h_expires"></th><th data-i18n="h_seen"></th>
+            <th data-i18n="h_playlist"></th><th class="admin-only" data-i18n="h_reseller"></th><th data-i18n="h_actions"></th>
+          </tr></thead>
+          <tbody id="devices"></tbody>
+        </table>
+      </div>
+      <div id="devicesEmpty" class="empty hidden" data-i18n="devices_empty"></div>
+    </section>
+
+    <section id="tab-activate" class="card hidden" style="max-width: 560px">
+      <h2 data-i18n="t_activate">Activer une télé</h2>
+      <p class="help" data-i18n="act_help"></p>
+      <form id="activateForm">
+        <label for="actMac" data-i18n="mac">Adresse MAC</label>
+        <input id="actMac" class="mono mac" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" required>
+        <label data-i18n="act_plan">Formule</label>
+        <div class="seg" id="planSeg">
+          <button type="button" data-plan="year" class="on" data-i18n="one_year">1 an</button>
+          <button type="button" data-plan="lifetime" data-i18n="lifetime">À vie</button>
+        </div>
+        <p class="help" id="costHelp" style="margin-top: 10px"></p>
+        <button class="primary" type="submit" data-i18n="act_btn">Activer</button>
+        <div class="msg" id="actMsg"></div>
+      </form>
+    </section>
+
+    <section id="tab-resellers" class="card hidden">
+      <h2 data-i18n="t_resellers">Revendeurs</h2>
+      <p class="help" data-i18n="res_help"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="l_email"></th><th data-i18n="res_role"></th><th data-i18n="res_credits"></th>
+            <th data-i18n="res_tvs"></th><th data-i18n="res_created"></th><th data-i18n="h_actions"></th>
+          </tr></thead>
+          <tbody id="resellers"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-history" class="card hidden">
+      <h2 data-i18n="hist_title">Historique des activations</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="hist_date"></th><th>MAC</th><th data-i18n="hist_plan"></th><th data-i18n="res_credits"></th><th data-i18n="hist_by"></th>
+          </tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+      <div id="historyEmpty" class="empty hidden" data-i18n="hist_empty"></div>
+    </section>
+
+    <section id="tab-settings" class="card hidden" style="max-width: 560px">
+      <h2 data-i18n="t_settings">Réglages</h2>
+      <form id="settingsForm">
+        <label for="trialDays" data-i18n="set_trial"></label>
+        <input id="trialDays" type="number" min="0" max="365">
+        <div class="row">
+          <div><label for="cYear" data-i18n="set_year"></label><input id="cYear" type="number" min="0"></div>
+          <div><label for="cLife" data-i18n="set_life"></label><input id="cLife" type="number" min="0"></div>
+        </div>
+        <div style="margin-top: 18px"><button class="primary" type="submit" data-i18n="set_save">Enregistrer</button></div>
+        <div class="msg" id="setMsg"></div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- Fenêtre playlist -->
+<dialog id="plDialog">
+  <h2><span data-i18n="pl_title">Playlist de</span> <span id="plMac" class="mono"></span></h2>
+  <div class="seg" id="plSeg">
+    <button type="button" data-type="m3u" class="on" data-i18n="m3u_link">Lien M3U</button>
+    <button type="button" data-type="xtream" data-i18n="xtream_codes">Codes Xtream</button>
+  </div>
+  <div id="plM3u">
+    <label for="plUrl" data-i18n="m3u_link">Lien M3U</label><input id="plUrl">
+    <label for="plEpg" data-i18n="pl_epg">Guide TV (facultatif)</label><input id="plEpg">
+  </div>
+  <div id="plXtream" class="hidden">
+    <label for="plServer" data-i18n="server">Serveur</label><input id="plServer" placeholder="http://example.com:8080">
+    <div class="row">
+      <div><label for="plUser" data-i18n="user">Identifiant</label><input id="plUser"></div>
+      <div><label for="plPass" data-i18n="pass">Mot de passe</label><input id="plPass"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 18px">
+    <button class="primary" id="plSave" data-i18n="pl_send">Envoyer à la télé</button>
+    <button class="danger" id="plClear" data-i18n="pl_remove">Retirer</button>
+    <button class="ghost" id="plClose" data-i18n="pl_close">Fermer</button>
+  </div>
+  <div class="msg" id="plMsg"></div>
+</dialog>
+
+<script src="i18n.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js?v=3"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const { t } = I18N;
+const cfg = window.LIFE_CONFIG || {};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtDate = (d) => d ? new Date(d).toLocaleDateString(I18N.locale()) : "—";
+const fmtAgo = (d) => I18N.ago(d ? new Date(d).getTime() : 0);
+function msg(id, text, ok) { const m = $(id); m.textContent = text; m.className = "msg show " + (ok ? "ok" : "err"); }
+function macInput(el) {
+  el.addEventListener("input", () => {
+    const hex = el.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
+    el.value = hex.match(/.{1,2}/g)?.join(":") ?? "";
+  });
+}
+
+if (!cfg.url || !cfg.anonKey) {
+  document.body.innerHTML = `<div class="wrap narrow"><div class="card" style="margin-top:40px"><p class="help">${t("not_configured")}</p></div></div>`;
+  throw new Error("config manquante");
+}
+const sb = supabase.createClient(cfg.url, cfg.anonKey);
+
+let me = null, settings = null, devices = [], profiles = {}, signup = false, plan = "year";
+
+function deviceStatus(d) {
+  const now = Date.now();
+  if (d.blocked) return "blocked";
+  if (d.lifetime) return "active";
+  if (d.expires_at && new Date(d.expires_at) > now) return "active";
+  if (new Date(d.trial_ends) > now) return "trial";
+  return "expired";
+}
+const statusLabel = (s) => t("st_" + s);
+const roleLabel = (r) => t("r_" + r);
+
+// ------------------------------------------------------------ Langue
+function renderLoginTexts() {
+  $("loginTitle").textContent = t(signup ? "l_signup_title" : "l_title");
+  $("loginBtn").textContent = t(signup ? "l_signup" : "l_login");
+  $("toggleSignup").textContent = t(signup ? "l_to_login" : "l_to_signup");
+  $("loginHelp").textContent = t(signup ? "l_signup_help" : "l_help");
+}
+document.addEventListener("langchange", () => {
+  renderLoginTexts();
+  if (!me) return;
+  renderWho();
+  if (me.role === "pending" || me.role === "disabled") $("waitingText").textContent = t(me.role === "pending" ? "w_pending" : "w_disabled");
+  updateCost();
+  renderStats();
+  renderDevices();
+  if (!$("tab-resellers").classList.contains("hidden")) loadResellers();
+  if (!$("tab-history").classList.contains("hidden")) loadHistory();
+});
+
+// ------------------------------------------------------------ Connexion
+$("toggleSignup").addEventListener("click", (e) => {
+  e.preventDefault();
+  signup = !signup;
+  renderLoginTexts();
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+});
+
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim(), password = $("password").value;
+  $("loginBtn").disabled = true;
+  try {
+    if (signup) {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) throw error;
+      if (!data.session) return msg("loginMsg", t("l_created"), true);
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    }
+    await start();
+  } catch (err) {
+    const m = err.message || String(err);
+    msg("loginMsg", /Invalid login/i.test(m) ? t("l_bad") : /not confirmed/i.test(m) ? t("l_unconfirmed") : m, false);
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("logout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
+
+// ------------------------------------------------------------ Démarrage
+function renderWho() {
+  $("who").innerHTML = `<b>${esc(me.email)}</b> · ${roleLabel(me.role)}` +
+    (me.role === "reseller" ? ` · <b style="color:var(--accent)">${esc(I18N.credits(me.credits))}</b>` : "");
+}
+
+async function start() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { $("login").classList.remove("hidden"); renderLoginTexts(); return; }
+  $("login").classList.add("hidden");
+  const { data: prof, error } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+  if (error || !prof) { msg("loginMsg", t("l_no_profile"), false); $("login").classList.remove("hidden"); return; }
+  me = prof;
+  renderWho();
+  $("who").classList.remove("hidden");
+  $("logout").classList.remove("hidden");
+  if (me.role === "pending" || me.role === "disabled") {
+    $("waitingText").textContent = t(me.role === "pending" ? "w_pending" : "w_disabled");
+    $("waiting").classList.remove("hidden");
+    return;
+  }
+  document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", me.role !== "admin"));
+  $("app").classList.remove("hidden");
+  const { data: s } = await sb.from("settings").select("*").single();
+  settings = s;
+  updateCost();
+  await loadDevices();
+}
+
+// ------------------------------------------------------------ Onglets
+document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section[id^=tab-]").forEach((s) => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
+  if (b.dataset.tab === "resellers") loadResellers();
+  if (b.dataset.tab === "history") loadHistory();
+  if (b.dataset.tab === "settings") fillSettings();
+}));
+
+// ------------------------------------------------------------ Appareils
+async function loadProfiles() {
+  if (me.role !== "admin") return;
+  const { data } = await sb.from("profiles").select("*").order("created_at");
+  profiles = Object.fromEntries((data || []).map((p) => [p.id, p]));
+}
+
+function renderStats() {
+  const count = (s) => devices.filter((d) => deviceStatus(d) === s).length;
+  $("stats").innerHTML = [
+    [devices.length, t("s_tvs")], [count("active"), t("s_active")], [count("trial"), t("s_trial")],
+    [count("expired") + count("blocked"), t("s_expired")],
+    ...(me.role === "reseller" ? [[me.credits, t("s_credits")]] : []),
+  ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
+}
+
+async function loadDevices() {
+  await loadProfiles();
+  const { data, error } = await sb.from("devices").select("*").order("last_seen", { ascending: false, nullsFirst: false });
+  if (error) return alert(error.message);
+  devices = data || [];
+  renderStats();
+  renderDevices();
+}
+
+function playlistLabel(p) {
+  if (!p) return '<span style="color:var(--muted)">—</span>';
+  try {
+    const raw = p.type === "xtream" ? p.server : p.url;
+    return esc((p.type === "xtream" ? "Xtream · " : "M3U · ") + new URL(/^https?:/.test(raw) ? raw : "http://" + raw).host);
+  } catch { return p.type === "xtream" ? "Xtream" : "M3U"; }
+}
+
+// Playlist chargée sur la télé, et celle envoyée depuis le site si la télé ne l'a pas encore prise.
+function playlistCell(d) {
+  const same = (a, b) => a && b && JSON.stringify(a) === JSON.stringify(b);
+  const sentAt = d.playlist_at ? new Date(d.playlist_at) : null;
+  const tvAt = d.tv_playlist_at ? new Date(d.tv_playlist_at) : null;
+  const waiting = d.playlist && !same(d.playlist, d.tv_playlist) && (!tvAt || sentAt > tvAt);
+  if (!d.tv_playlist && !d.playlist) return playlistLabel(null);
+  let html = d.tv_playlist ? playlistLabel(d.tv_playlist) : `<span style="color:var(--muted)">${esc(t("none_on_tv"))}</span>`;
+  if (waiting) html += `<div style="color:var(--accent);font-size:12px">${t("sent_waiting", { p: playlistLabel(d.playlist) })}</div>`;
+  return html;
+}
+
+function renderDevices() {
+  if (!me) return;
+  const q = $("search").value.trim().toLowerCase();
+  const f = $("filter").value;
+  const list = devices.filter((d) => (!f || deviceStatus(d) === f) &&
+    (!q || d.mac.toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q)));
+  $("devicesEmpty").classList.toggle("hidden", list.length > 0);
+  $("devices").innerHTML = list.map((d) => {
+    const st = deviceStatus(d);
+    const exp = d.lifetime ? t("lifetime") : fmtDate(d.expires_at && new Date(d.expires_at) > new Date(d.trial_ends) ? d.expires_at : d.trial_ends);
+    const owner = profiles[d.owner]?.email || (d.owner ? "?" : "—");
+    return `<tr data-mac="${esc(d.mac)}">
+      <td><span class="mono">${esc(d.mac)}</span>${d.note ? `<div style="color:var(--muted);font-size:12px">${esc(d.note)}</div>` : ""}</td>
+      <td><span class="badge b-${st}">${esc(statusLabel(st))}</span></td>
+      <td>${esc(exp)}</td>
+      <td title="${esc(d.app_version || "")}">${esc(fmtAgo(d.last_seen))}</td>
+      <td>${playlistCell(d)}</td>
+      <td class="admin-only ${me.role === "admin" ? "" : "hidden"}">${esc(owner)}</td>
+      <td><div class="actions">
+        <button class="small primary" data-act="year">${t("a_year")}</button>
+        <button class="small" data-act="lifetime">${t("a_lifetime")}</button>
+        <button class="small" data-act="playlist">${t("a_playlist")}</button>
+        <button class="small" data-act="note">${t("a_note")}</button>
+        <button class="small ${d.blocked ? "" : "danger"}" data-act="block">${t(d.blocked ? "a_unblock" : "a_block")}</button>
+        <button class="small ghost" data-act="code" title="${esc(t("a_code_tip"))}">${t("a_code")}</button>
+        ${me.role === "admin" ? `<button class="small ghost" data-act="delete">${t("a_delete")}</button>` : ""}
+      </div></td></tr>`;
+  }).join("");
+}
+$("search").addEventListener("input", renderDevices);
+$("filter").addEventListener("change", renderDevices);
+$("reload").addEventListener("click", loadDevices);
+
+async function rpc(name, args) {
+  const { data, error } = await sb.rpc(name, args);
+  if (error) throw new Error(I18N.serverError(error.message));
+  return data;
+}
+
+async function refreshMe() {
+  const { data } = await sb.from("profiles").select("*").eq("id", me.id).single();
+  if (data) { me = data; renderWho(); updateCost(); }
+}
+
+$("devices").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const mac = btn.closest("tr").dataset.mac;
+  const d = devices.find((x) => x.mac === mac);
+  try {
+    switch (btn.dataset.act) {
+      case "year":
+      case "lifetime": {
+        const planText = t(btn.dataset.act === "year" ? "plan_year" : "plan_lifetime");
+        const cost = me.role === "admin" ? 0 : (btn.dataset.act === "year" ? settings.credits_year : settings.credits_lifetime);
+        const q = cost ? t("q_activate_cost", { mac, plan: planText, cost: I18N.credits(cost) }) : t("q_activate", { mac, plan: planText });
+        if (!confirm(q)) return;
+        await rpc("panel_activate", { p_mac: mac, p_plan: btn.dataset.act });
+        await refreshMe();
+        break;
+      }
+      case "block":
+        if (!confirm(t(d.blocked ? "q_unblock" : "q_block", { mac }))) return;
+        await rpc("panel_set_blocked", { p_mac: mac, p_blocked: !d.blocked });
+        break;
+      case "note": {
+        const note = prompt(t("q_note"), d.note || "");
+        if (note === null) return;
+        await rpc("panel_set_note", { p_mac: mac, p_note: note });
+        break;
+      }
+      case "code":
+        if (!confirm(t("q_code", { mac }))) return;
+        await rpc("panel_reset_code", { p_mac: mac });
+        break;
+      case "delete":
+        if (!confirm(t("q_delete", { mac }))) return;
+        await rpc("panel_delete_device", { p_mac: mac });
+        break;
+      case "playlist":
+        return openPlaylist(d);
+    }
+    await loadDevices();
+  } catch (err) { alert(err.message); }
+});
+
+// ------------------------------------------------------------ Playlist
+let plType = "m3u", plDevice = null;
+function setPlType(type) {
+  plType = type;
+  document.querySelectorAll("#plSeg button").forEach((x) => x.classList.toggle("on", x.dataset.type === type));
+  $("plM3u").classList.toggle("hidden", type !== "m3u");
+  $("plXtream").classList.toggle("hidden", type !== "xtream");
+}
+document.querySelectorAll("#plSeg button").forEach((b) => b.addEventListener("click", () => setPlType(b.dataset.type)));
+function openPlaylist(d) {
+  plDevice = d;
+  const p = d.tv_playlist || d.playlist || {};
+  $("plMac").textContent = d.mac;
+  setPlType(p.type || "m3u");
+  $("plUrl").value = p.url || ""; $("plEpg").value = p.epg || "";
+  $("plServer").value = p.server || ""; $("plUser").value = p.user || ""; $("plPass").value = p.pass || "";
+  $("plMsg").className = "msg";
+  $("plDialog").showModal();
+}
+$("plClose").addEventListener("click", () => $("plDialog").close());
+$("plSave").addEventListener("click", async () => {
+  let p;
+  if (plType === "m3u") p = { type: "m3u", url: $("plUrl").value.trim(), epg: $("plEpg").value.trim() || null };
+  else {
+    let server = $("plServer").value.trim();
+    if (server && !/^https?:\/\//i.test(server)) server = "http://" + server;
+    p = { type: "xtream", server, user: $("plUser").value.trim(), pass: $("plPass").value.trim() };
+  }
+  try {
+    await rpc("panel_set_playlist", { p_mac: plDevice.mac, p_playlist: p });
+    msg("plMsg", t("pl_sent"), true);
+    loadDevices();
+  } catch (err) { msg("plMsg", err.message, false); }
+});
+$("plClear").addEventListener("click", async () => {
+  if (!confirm(t("pl_q_remove"))) return;
+  try { await rpc("panel_set_playlist", { p_mac: plDevice.mac, p_playlist: null }); $("plDialog").close(); loadDevices(); }
+  catch (err) { msg("plMsg", err.message, false); }
+});
+
+// ------------------------------------------------------------ Activer
+macInput($("actMac"));
+document.querySelectorAll("#planSeg button").forEach((b) => b.addEventListener("click", () => {
+  plan = b.dataset.plan;
+  document.querySelectorAll("#planSeg button").forEach((x) => x.classList.toggle("on", x === b));
+  updateCost();
+}));
+function updateCost() {
+  if (!settings || !me) return;
+  const cost = plan === "year" ? settings.credits_year : settings.credits_lifetime;
+  $("costHelp").textContent = me.role === "admin" ? t("act_free") : t("act_cost", { cost: I18N.credits(cost), left: me.credits });
+}
+$("activateForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const mac = $("actMac").value.trim();
+  if (!/^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/.test(mac)) return msg("actMsg", t("act_bad_mac"), false);
+  try {
+    const st = await rpc("panel_activate", { p_mac: mac, p_plan: plan });
+    msg("actMsg", st.lifetime ? t("act_done_life", { mac })
+      : t("act_done_until", { mac, date: new Date(st.expires * 1000).toLocaleDateString(I18N.locale()) }), true);
+    $("actMac").value = "";
+    await refreshMe();
+    loadDevices();
+  } catch (err) { msg("actMsg", err.message, false); }
+});
+
+// ------------------------------------------------------------ Revendeurs
+async function loadResellers() {
+  await loadProfiles();
+  const owned = {};
+  devices.forEach((d) => { if (d.owner) owned[d.owner] = (owned[d.owner] || 0) + 1; });
+  const list = Object.values(profiles);
+  $("resellers").innerHTML = list.map((p) => `<tr data-id="${p.id}">
+    <td>${esc(p.email)}</td>
+    <td><span class="badge b-${p.role}">${esc(roleLabel(p.role))}</span></td>
+    <td><b>${p.role === "admin" ? "∞" : p.credits}</b></td>
+    <td>${owned[p.id] || 0}</td>
+    <td>${fmtDate(p.created_at)}</td>
+    <td>${p.id === me.id ? `<span style="color:var(--muted)">${t("res_you")}</span>` : `<div class="actions">
+      ${p.role !== "reseller" ? `<button class="small primary" data-act="approve">${t("res_approve")}</button>` : ""}
+      <button class="small" data-act="credits">${t("res_add")}</button>
+      <button class="small" data-act="remove">${t("res_remove")}</button>
+      ${p.role !== "disabled" ? `<button class="small danger" data-act="disable">${t("res_disable")}</button>` : ""}
+    </div>`}</td></tr>`).join("");
+}
+$("resellers").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const p = profiles[btn.closest("tr").dataset.id];
+  try {
+    if (btn.dataset.act === "approve") await rpc("panel_update_reseller", { p_id: p.id, p_role: "reseller", p_add_credits: 0 });
+    if (btn.dataset.act === "disable") {
+      if (!confirm(t("res_q_disable", { email: p.email }))) return;
+      await rpc("panel_update_reseller", { p_id: p.id, p_role: "disabled", p_add_credits: 0 });
+    }
+    if (btn.dataset.act === "credits" || btn.dataset.act === "remove") {
+      const n = parseInt(prompt(t(btn.dataset.act === "credits" ? "res_q_add" : "res_q_remove"), "10"), 10);
+      if (!n || n < 0) return;
+      await rpc("panel_update_reseller", { p_id: p.id, p_role: p.role === "admin" ? "reseller" : p.role, p_add_credits: btn.dataset.act === "credits" ? n : -n });
+    }
+    loadResellers();
+  } catch (err) { alert(err.message); }
+});
+
+// ------------------------------------------------------------ Historique
+async function loadHistory() {
+  await loadProfiles();
+  const { data } = await sb.from("activations").select("*").order("at", { ascending: false }).limit(300);
+  const list = data || [];
+  $("historyEmpty").classList.toggle("hidden", list.length > 0);
+  $("history").innerHTML = list.map((a) => `<tr>
+    <td>${new Date(a.at).toLocaleString(I18N.locale())}</td>
+    <td class="mono">${esc(a.mac)}</td>
+    <td>${t(a.plan === "year" ? "one_year" : "lifetime")}</td>
+    <td>${a.credits}</td>
+    <td>${esc(profiles[a.by_user]?.email || (a.by_user === me.id ? me.email : "—"))}</td></tr>`).join("");
+}
+
+// ------------------------------------------------------------ Réglages
+function fillSettings() {
+  $("trialDays").value = settings.trial_days;
+  $("cYear").value = settings.credits_year;
+  $("cLife").value = settings.credits_lifetime;
+}
+$("settingsForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await rpc("panel_update_settings", {
+      p_trial_days: +$("trialDays").value, p_credits_year: +$("cYear").value, p_credits_lifetime: +$("cLife").value,
+    });
+    const { data } = await sb.from("settings").select("*").single();
+    settings = data;
+    updateCost();
+    msg("setMsg", t("set_saved"), true);
+  } catch (err) { msg("setMsg", err.message, false); }
+});
+
+start();
+</script>
+</body>
+</html>
