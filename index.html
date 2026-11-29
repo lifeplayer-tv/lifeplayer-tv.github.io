@@ -82,7 +82,7 @@
   <p class="notice" data-i18n-html="notice_html"></p>
 </div>
 
-<script src="i18n.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
 <script src="config.js?v=3"></script>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -113,6 +113,12 @@
     try { return new URL(/^https?:/.test(raw) ? raw : "http://" + raw).host; } catch { return ""; }
   }
   const netError = (err) => err.message === "Failed to fetch" ? t("net_error") : I18N.serverError(err.message);
+  // Réponses de la base : {"error": "bad_code" | "locked" | "bad_mac" | "bad_playlist"}
+  const ERRORS = { bad_code: "c_err_bad_code", locked: "c_err_locked", bad_mac: "c_err_mac", bad_playlist: "c_err_url" };
+  function checkAnswer(res, data) {
+    if (!res.ok) throw new Error(data.message || "Error " + res.status);
+    if (data && data.error) throw new Error(t(ERRORS[data.error] || "c_err_bad_code"));
+  }
 
   let lastLookup = "";
   async function lookup() {
@@ -131,7 +137,7 @@
         body: JSON.stringify({ p_mac: mac, p_code: code }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || "Error " + res.status);
+      checkAnswer(res, data);
       if (key !== lastLookup) return;
       lastData = data;
       showTv(data, true);
@@ -216,10 +222,7 @@
         headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey },
         body: JSON.stringify({ p_mac: mac, p_code: code, p_playlist: playlist }),
       });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.message || "Error " + res.status);
-      }
+      checkAnswer(res, await res.json().catch(() => ({})));
       show(t("c_sent"), true);
       // Vérifie au bout d'une minute que la télé a bien pris la nouvelle playlist
       setTimeout(() => { lastLookup = ""; lookup(); }, 70000);

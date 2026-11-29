@@ -52,6 +52,8 @@
       c_err_url: "Collez un lien qui commence par http:// ou https://",
       c_err_xtream: "Remplissez le serveur, l'identifiant et le mot de passe.",
       c_sent: "✓ Envoyé ! La télé charge la liste dans moins d'une minute (Life Player doit être ouvert).",
+      c_err_bad_code: "MAC ou code appareil incorrect. Ouvrez Life Player sur la télé pour les voir.",
+      c_err_locked: "Trop de codes incorrects pour cette télé. Par sécurité, réessayez dans 15 minutes.",
 
       // Panel : connexion
       l_title: "Connexion",
@@ -227,6 +229,8 @@
       c_err_url: "Paste a link starting with http:// or https://",
       c_err_xtream: "Fill in the server, username and password.",
       c_sent: "✓ Sent! The TV loads the playlist in less than a minute (Life Player must be open).",
+      c_err_bad_code: "Wrong MAC or device code. Open Life Player on the TV to see them.",
+      c_err_locked: "Too many wrong codes for this TV. For security, please try again in 15 minutes.",
 
       l_title: "Sign in",
       l_signup_title: "Create an account",
