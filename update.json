@@ -1,11 +1,11 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.2/LifePlayer.apk",
-  "sha256": "aa944d5261a8da6e888b1ab542d8886e79120c2dd63bcc6c421e18d2bd67e3c4",
-  "size": 6028731,
+  "versionCode": 5,
+  "versionName": "1.3",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.3/LifePlayer.apk",
+  "sha256": "f83ba4e0c207fe61f66ad51886a097f319a8c35992881966ce6c72004901a5c0",
+  "size": 6098527,
   "notes": {
-    "fr": "• Installation des mises à jour simplifiée\n• Appli plus légère et plus rapide à télécharger\n• Choix de la langue dans Réglages → Langue · Language",
-    "en": "• Simpler update installation\n• Lighter app, faster to download\n• Language choice in Settings → Langue · Language"
+    "fr": "• Nouvelle scène de démarrage et accueil et liste des chaînes redessinés\n• Nouvelles barres de lecture : infos des chaînes façon décodeur, 10 options pour les films et séries\n• Nom de la playlist, chargements et messages d\u0027erreur plus clairs\n• Reconnexion automatique après une coupure, la lecture reprend au même endroit\n• Second décodeur si un format vidéo est refusé\n• Codecs affichés dans le menu Audio et messages d'erreur plus clairs",
+    "en": "• New startup scene and redesigned home screen and channel list\n• New playback bars: receiver-style channel info, 10 options for movies and series\n• Playlist name, clearer loading screens and error messages\n• Automatic reconnection after a drop, playback resumes where it stopped\n• Second decoder when a video format is refused\n• Codecs shown in the Audio menu and clearer error messages"
   }
 }
