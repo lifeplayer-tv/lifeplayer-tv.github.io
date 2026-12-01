@@ -1,11 +1,11 @@
 {
-  "versionCode": 5,
-  "versionName": "1.3",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.3/LifePlayer.apk",
-  "sha256": "f83ba4e0c207fe61f66ad51886a097f319a8c35992881966ce6c72004901a5c0",
-  "size": 6098527,
+  "versionCode": 6,
+  "versionName": "1.4",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.4/LifePlayer.apk",
+  "sha256": "9fb915aaf0f27c294575036495d24ece8e0232e6b38165a2aeef1c56533465c9",
+  "size": 6101791,
   "notes": {
-    "fr": "• Nouvelle scène de démarrage et accueil et liste des chaînes redessinés\n• Nouvelles barres de lecture : infos des chaînes façon décodeur, 10 options pour les films et séries\n• Nom de la playlist, chargements et messages d\u0027erreur plus clairs\n• Reconnexion automatique après une coupure, la lecture reprend au même endroit\n• Second décodeur si un format vidéo est refusé\n• Codecs affichés dans le menu Audio et messages d'erreur plus clairs",
-    "en": "• New startup scene and redesigned home screen and channel list\n• New playback bars: receiver-style channel info, 10 options for movies and series\n• Playlist name, clearer loading screens and error messages\n• Automatic reconnection after a drop, playback resumes where it stopped\n• Second decoder when a video format is refused\n• Codecs shown in the Audio menu and clearer error messages"
+    "fr": "• Mise à jour plus fiable : nouveau bouton « Autre méthode » pour les télés où l'autorisation d'installer ne fonctionne pas (certaines Xiaomi)",
+    "en": "• More reliable updates: new « Other method » button for TVs where the install permission doesn't work (some Xiaomi)"
   }
 }
