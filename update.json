@@ -1,11 +1,11 @@
 {
-  "versionCode": 9,
-  "versionName": "1.7",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.7/LifePlayer.apk",
-  "sha256": "c3bb4d3674b56cf547f3bf832ec7f00b8e417820216ca9a2d3200b59b9849251",
-  "size": 6171843,
+  "versionCode": 10,
+  "versionName": "1.8",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.8/LifePlayer.apk",
+  "sha256": "156311876512243406de11ca82554c33362b72989da0f87cade161c181c702b0",
+  "size": 47415595,
   "notes": {
-    "fr": "• Version téléphone et tablette : interface tactile avec onglets, lecteur plein écran\n• Plusieurs playlists (jusqu'à 5) dans Réglages › Abonnement",
-    "en": "• Phone and tablet version: touch interface with tabs, full-screen player\n• Multiple playlists (up to 5) in Settings › Subscription"
+    "fr": "• Moteur VLC en secours pour les vidéos difficiles\n• OK pendant le direct : liste des chaînes\n• Nouvelle barre de lecture des films et séries\n• Accueil : dernière chaîne, dernier film et dernière série\n• Favoris propres à chaque playlist\n• Conditions d'utilisation dans les Réglages\n• La télé ne se met plus en veille pendant l'utilisation",
+    "en": "• VLC backup engine for hard-to-play videos\n• OK during live TV: channel list\n• New movie and series playback bar\n• Home: last channel, last movie and last series\n• Favorites specific to each playlist\n• Terms of use in Settings\n• The TV no longer goes to sleep while in use"
   }
 }
