@@ -51,6 +51,8 @@
       </div>
       <div class="msg" id="tvMsg"></div>
 
+      <h3 style="margin:18px 0 2px" data-i18n="c_add_title">Ajouter une playlist</h3>
+      <div style="color:var(--muted);font-size:13px" data-i18n="c_prefilled">La nouvelle playlist s'ajoute à celles de la télé (jusqu'à 5) et devient la playlist en cours.</div>
       <label for="plname" data-i18n="c_pl_name">Nom de la playlist (facultatif)</label>
       <input id="plname" maxlength="40" data-i18n-ph="c_pl_name_ph" placeholder="Ex. : Salon, Abonnement famille">
 
@@ -85,7 +87,7 @@
   <p class="notice" data-i18n-html="notice_html"></p>
 </div>
 
-<script src="i18n.js?v=7"></script>
+<script src="i18n.js?v=8"></script>
 <script src="config.js?v=3"></script>
 <script>
   const $ = (id) => document.getElementById(id);
@@ -162,22 +164,16 @@
       blocked: [t("c_blocked"), "b-blocked"],
     }[d.status] || [d.status, "b-pending"];
     $("tvAccess").innerHTML = `<span class="badge ${access[1]}">${esc(access[0])}</span>`;
+    // Toutes les playlists de la télé (la télé envoie la playlist en cours + la liste complète)
     const p = d.tv_playlist;
-    $("tvPlaylist").innerHTML = p
-      ? `<b>${esc(p.name || t(p.type === "xtream" ? "xtream_codes" : "m3u_link"))}</b> · ${esc(hostOf(p))}`
+    const key = (x) => !x ? "" : x.type === "xtream" ? ["x", x.server, x.user, x.pass].join("|") : ["m", x.url].join("|");
+    const all = p ? (Array.isArray(p.list) && p.list.length ? p.list : [p]) : [];
+    const label = (x) => `<b>${esc(x.name || t(x.type === "xtream" ? "xtream_codes" : "m3u_link"))}</b> · ${esc(hostOf(x))}`;
+    $("tvPlaylist").innerHTML = all.length
+      ? all.map((x) => `<div>${label(x)}${key(x) === key(p) ? ` <span class="badge b-active">${esc(t("c_current"))}</span>` : ""}</div>`).join("")
       : `<span style="color:var(--muted)">${esc(t("c_none_yet"))}</span>`;
-    $("tvSeen").textContent = t("c_seen", { ago: I18N.ago(d.last_seen ? d.last_seen * 1000 : 0) }) + (p ? "  ·  " + t("c_prefilled") : "");
+    $("tvSeen").textContent = t("c_seen", { ago: I18N.ago(d.last_seen ? d.last_seen * 1000 : 0) });
     $("tv").classList.remove("hidden");
-    // Pré-remplit le formulaire avec la playlist actuelle (sans écraser une saisie en cours)
-    if (p && prefill) {
-      const typing = $("url").value || $("server").value || $("user").value || $("pass").value;
-      if (!typing) {
-        setType(p.type);
-        $("plname").value = p.name || "";
-        if (p.type === "m3u") { $("url").value = p.url || ""; $("epg").value = p.epg || ""; }
-        else { $("server").value = p.server || ""; $("user").value = p.user || ""; $("pass").value = p.pass || ""; }
-      }
-    }
   }
   $("mac").addEventListener("input", lookup);
   $("code").addEventListener("input", lookup);
