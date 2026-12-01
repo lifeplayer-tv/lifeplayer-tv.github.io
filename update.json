@@ -1,11 +1,11 @@
 {
-  "versionCode": 7,
-  "versionName": "1.5",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.5/LifePlayer.apk",
-  "sha256": "35d23e0482b8f5d3e491413c72c5c2116c195d016932b33c82f85e7340a15395",
-  "size": 6103155,
+  "versionCode": 8,
+  "versionName": "1.6",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.6/LifePlayer.apk",
+  "sha256": "3784a4ebf3f6cba11a4dee281b151b6edf4af31c04b3c7fd2a3d3a71d26195dc",
+  "size": 6123951,
   "notes": {
-    "fr": "• Mise à jour plus fiable : « Autre méthode » passe par l'appli Downloader pour les télés où l'autorisation d'installer ne fonctionne pas (certaines Xiaomi)",
-    "en": "• More reliable updates: « Other method » uses the Downloader app on TVs where the install permission doesn't work (some Xiaomi)"
+    "fr": "• Plusieurs playlists : ajoutez une 2e, 3e playlist (jusqu'à 5) et passez de l'une à l'autre dans Réglages › Abonnement",
+    "en": "• Multiple playlists: add a 2nd, 3rd playlist (up to 5) and switch between them in Settings › Subscription"
   }
 }
