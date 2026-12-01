@@ -1,11 +1,11 @@
 {
-  "versionCode": 8,
-  "versionName": "1.6",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.6/LifePlayer.apk",
-  "sha256": "3784a4ebf3f6cba11a4dee281b151b6edf4af31c04b3c7fd2a3d3a71d26195dc",
-  "size": 6123951,
+  "versionCode": 9,
+  "versionName": "1.7",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.7/LifePlayer.apk",
+  "sha256": "c3bb4d3674b56cf547f3bf832ec7f00b8e417820216ca9a2d3200b59b9849251",
+  "size": 6171843,
   "notes": {
-    "fr": "• Plusieurs playlists : ajoutez une 2e, 3e playlist (jusqu'à 5) et passez de l'une à l'autre dans Réglages › Abonnement",
-    "en": "• Multiple playlists: add a 2nd, 3rd playlist (up to 5) and switch between them in Settings › Subscription"
+    "fr": "• Version téléphone et tablette : interface tactile avec onglets, lecteur plein écran\n• Plusieurs playlists (jusqu'à 5) dans Réglages › Abonnement",
+    "en": "• Phone and tablet version: touch interface with tabs, full-screen player\n• Multiple playlists (up to 5) in Settings › Subscription"
   }
 }
