@@ -1,11 +1,11 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.4/LifePlayer.apk",
-  "sha256": "9fb915aaf0f27c294575036495d24ece8e0232e6b38165a2aeef1c56533465c9",
-  "size": 6101791,
+  "versionCode": 7,
+  "versionName": "1.5",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.5/LifePlayer.apk",
+  "sha256": "35d23e0482b8f5d3e491413c72c5c2116c195d016932b33c82f85e7340a15395",
+  "size": 6103155,
   "notes": {
-    "fr": "• Mise à jour plus fiable : nouveau bouton « Autre méthode » pour les télés où l'autorisation d'installer ne fonctionne pas (certaines Xiaomi)",
-    "en": "• More reliable updates: new « Other method » button for TVs where the install permission doesn't work (some Xiaomi)"
+    "fr": "• Mise à jour plus fiable : « Autre méthode » passe par l'appli Downloader pour les télés où l'autorisation d'installer ne fonctionne pas (certaines Xiaomi)",
+    "en": "• More reliable updates: « Other method » uses the Downloader app on TVs where the install permission doesn't work (some Xiaomi)"
   }
 }
