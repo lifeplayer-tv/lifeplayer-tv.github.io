@@ -1,11 +1,11 @@
 {
-  "versionCode": 10,
-  "versionName": "1.8",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.8/LifePlayer.apk",
-  "sha256": "156311876512243406de11ca82554c33362b72989da0f87cade161c181c702b0",
-  "size": 47415595,
+  "versionCode": 11,
+  "versionName": "1.9",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.9/LifePlayer.apk",
+  "sha256": "c22e992504609fafc54629101d9c38cdeba4994094bd6187545d455c6d5fb307",
+  "size": 47425011,
   "notes": {
-    "fr": "• Moteur VLC en secours pour les vidéos difficiles\n• OK pendant le direct : liste des chaînes\n• Nouvelle barre de lecture des films et séries\n• Accueil : dernière chaîne, dernier film et dernière série\n• Favoris propres à chaque playlist\n• Conditions d'utilisation dans les Réglages\n• La télé ne se met plus en veille pendant l'utilisation",
-    "en": "• VLC backup engine for hard-to-play videos\n• OK during live TV: channel list\n• New movie and series playback bar\n• Home: last channel, last movie and last series\n• Favorites specific to each playlist\n• Terms of use in Settings\n• The TV no longer goes to sleep while in use"
+    "fr": "• TV en direct : groupe « Récemment regardés »\n• Films et séries : « Poursuivre la lecture », reprise là où vous vous êtes arrêté\n• Films et séries : « Récemment ajoutés »\n• Bouton « Épisode suivant » réparé (▲ depuis la barre, ou CH+)",
+    "en": "• Live TV: “Recently watched” group\n• Movies and series: “Continue watching”, resume where you left off\n• Movies and series: “Recently added”\n• “Next episode” button fixed (▲ from the bar, or CH+)"
   }
 }
