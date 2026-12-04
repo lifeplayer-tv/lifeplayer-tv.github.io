@@ -1,11 +1,11 @@
 {
-  "versionCode": 13,
-  "versionName": "2.1",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.1/LifePlayer.apk",
-  "sha256": "d62c34343025e38affbca047641f53663fdf601f44c2ab3a61807eb89edc0233",
-  "size": 47442015,
+  "versionCode": 14,
+  "versionName": "2.2",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.2/LifePlayer.apk",
+  "sha256": "6d0c70eddab437888fa10931d876c686b1f1f045b8b895e2e4bcfcab8897f596",
+  "size": 47445219,
   "notes": {
-    "fr": "• Retour depuis une liste de films, séries ou chaînes : retour direct au groupe, sans remonter la liste\n• ◀ sur la 1re colonne d'affiches : retour direct aux groupes",
-    "en": "• Back from a list of movies, series or channels: straight back to the group, no need to scroll up\n• ◀ on the first column of posters: straight back to the groups"
+    "fr": "• Nouvelle barre premium dans Films et Séries\n• Titres propres : la langue du fournisseur (« NL| », « FR - »…) devient une étiquette\n• Titres affichés en entier sur les fiches",
+    "en": "• New premium bar in Movies and Series\n• Clean titles: the provider's language prefix (“NL|”, “FR -”…) becomes a label\n• Full titles on the detail pages"
   }
 }
