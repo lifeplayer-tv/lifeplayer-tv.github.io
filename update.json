@@ -1,11 +1,11 @@
 {
-  "versionCode": 14,
-  "versionName": "2.2",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.2/LifePlayer.apk",
-  "sha256": "6d0c70eddab437888fa10931d876c686b1f1f045b8b895e2e4bcfcab8897f596",
-  "size": 47445219,
+  "versionCode": 15,
+  "versionName": "2.3",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.3/LifePlayer.apk",
+  "sha256": "c742dac13220a56d3cf4d00a2704f756b69b2a9a7f1be4cdaa62d168d9bcde38",
+  "size": 47448079,
   "notes": {
-    "fr": "• Nouvelle barre premium dans Films et Séries\n• Titres propres : la langue du fournisseur (« NL| », « FR - »…) devient une étiquette\n• Titres affichés en entier sur les fiches",
-    "en": "• New premium bar in Movies and Series\n• Clean titles: the provider's language prefix (“NL|”, “FR -”…) becomes a label\n• Full titles on the detail pages"
+    "fr": "• Mise à jour directe dans l'appli : un bouton, puis « Installer »\n• La première fois, l'autorisation s'ouvre toute seule et l'installation reprend au retour\n• Télé pleine : message clair et accès au réglage Stockage\n• Le fichier de mise à jour est supprimé après l'installation",
+    "en": "• Direct in-app update: one button, then “Install”\n• The first time, the permission screen opens by itself and the installation resumes when you come back\n• Full TV: clear message and shortcut to Storage settings\n• The update file is deleted after installation"
   }
 }
