@@ -1,11 +1,11 @@
 {
-  "versionCode": 12,
-  "versionName": "2.0",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.0/LifePlayer.apk",
-  "sha256": "3e0f80fc4d506eabd5a28cd2eb61262e5883ec1006cdd0160fcdbffa3f0d2709",
-  "size": 47438771,
+  "versionCode": 13,
+  "versionName": "2.1",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.1/LifePlayer.apk",
+  "sha256": "d62c34343025e38affbca047641f53663fdf601f44c2ab3a61807eb89edc0233",
+  "size": 47442015,
   "notes": {
-    "fr": "• Ouverture instantanée : les listes sont gardées sur la télé\n• Épisode suivant automatique avec compte à rebours\n• « Passer l'intro » au début des épisodes\n• Langue audio et sous-titres mémorisés par série\n• Signaler une chaîne ou une vidéo en panne\n• Zapping plus rapide",
-    "en": "• Instant start: lists are kept on the TV\n• Automatic next episode with countdown\n• “Skip intro” at the start of episodes\n• Audio language and subtitles remembered per series\n• Report a channel or video that doesn't work\n• Faster zapping"
+    "fr": "• Retour depuis une liste de films, séries ou chaînes : retour direct au groupe, sans remonter la liste\n• ◀ sur la 1re colonne d'affiches : retour direct aux groupes",
+    "en": "• Back from a list of movies, series or channels: straight back to the group, no need to scroll up\n• ◀ on the first column of posters: straight back to the groups"
   }
 }
