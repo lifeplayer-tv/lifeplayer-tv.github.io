@@ -65,6 +65,7 @@
       <button data-tab="activate" data-i18n="t_activate">Activer une télé</button>
       <button data-tab="resellers" class="admin-only" data-i18n="t_resellers">Revendeurs</button>
       <button data-tab="history" data-i18n="t_history">Historique</button>
+      <button data-tab="reports" data-i18n="t_reports">Pannes signalées</button>
       <button data-tab="settings" class="admin-only" data-i18n="t_settings">Réglages</button>
     </div>
 
@@ -136,6 +137,23 @@
       <div id="historyEmpty" class="empty hidden" data-i18n="hist_empty"></div>
     </section>
 
+    <section id="tab-reports" class="card hidden">
+      <h2 data-i18n="rep_title">Pannes signalées depuis les télés</h2>
+      <p class="muted" data-i18n="rep_help"></p>
+      <div class="toolbar" style="margin: 10px 0">
+        <label style="display:inline-flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="repShowDone" style="width:auto"> <span data-i18n="rep_show_done"></span></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th data-i18n="hist_date"></th><th data-i18n="rep_what"></th><th data-i18n="rep_category"></th><th data-i18n="rep_playlist"></th><th>MAC</th><th data-i18n="rep_reason"></th><th></th>
+          </tr></thead>
+          <tbody id="reports"></tbody>
+        </table>
+      </div>
+      <div id="reportsEmpty" class="empty hidden" data-i18n="rep_empty"></div>
+    </section>
+
     <section id="tab-settings" class="card hidden" style="max-width: 560px">
       <h2 data-i18n="t_settings">Réglages</h2>
       <form id="settingsForm">
@@ -184,7 +202,7 @@
   <div class="msg" id="plMsg"></div>
 </dialog>
 
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=3"></script>
 <script>
@@ -238,6 +256,7 @@ document.addEventListener("langchange", () => {
   renderDevices();
   if (!$("tab-resellers").classList.contains("hidden")) loadResellers();
   if (!$("tab-history").classList.contains("hidden")) loadHistory();
+  if (!$("tab-reports").classList.contains("hidden")) loadReports();
 });
 
 // ------------------------------------------------------------ Connexion
@@ -307,6 +326,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
   document.querySelectorAll("section[id^=tab-]").forEach((s) => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
   if (b.dataset.tab === "resellers") loadResellers();
   if (b.dataset.tab === "history") loadHistory();
+  if (b.dataset.tab === "reports") loadReports();
   if (b.dataset.tab === "settings") fillSettings();
 }));
 
@@ -586,6 +606,39 @@ async function loadHistory() {
     <td>${a.credits}</td>
     <td>${esc(profiles[a.by_user]?.email || (a.by_user === me.id ? me.email : "—"))}</td></tr>`).join("");
 }
+
+// ------------------------------------------------------------ Pannes signalées
+async function loadReports() {
+  let q = sb.from("reports").select("*").order("created_at", { ascending: false }).limit(300);
+  if (!$("repShowDone").checked) q = q.eq("done", false);
+  const { data, error } = await q;
+  if (error) {   // table pas encore créée (mise à jour 5 de la base non appliquée)
+    $("reports").innerHTML = "";
+    $("reportsEmpty").textContent = t("rep_not_ready");
+    $("reportsEmpty").classList.remove("hidden");
+    return;
+  }
+  const list = data || [];
+  $("reportsEmpty").textContent = t("rep_empty");
+  $("reportsEmpty").classList.toggle("hidden", list.length > 0);
+  $("reports").innerHTML = list.map((r) => `<tr data-id="${r.id}" style="${r.done ? "opacity:.55" : ""}">
+    <td>${new Date(r.created_at).toLocaleString(I18N.locale())}</td>
+    <td><b>${esc(r.title)}</b><div class="muted">${t(r.kind === "live" ? "rep_k_live" : r.kind === "episode" ? "rep_k_episode" : "rep_k_movie")}</div></td>
+    <td>${esc(r.category || "—")}</td>
+    <td>${esc(r.playlist || "—")}</td>
+    <td class="mono">${esc(r.mac)}</td>
+    <td class="muted" style="max-width:320px">${esc(r.reason || "")}</td>
+    <td><button class="small ghost" data-done="${r.done ? "0" : "1"}">${t(r.done ? "rep_reopen" : "rep_mark_done")}</button></td></tr>`).join("");
+}
+$("repShowDone").addEventListener("change", loadReports);
+$("reports").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-done]");
+  if (!btn) return;
+  try {
+    await rpc("panel_report_done", { p_id: +btn.closest("tr").dataset.id, p_done: btn.dataset.done === "1" });
+    loadReports();
+  } catch (err) { alert(err.message); }
+});
 
 // ------------------------------------------------------------ Réglages
 function fillSettings() {

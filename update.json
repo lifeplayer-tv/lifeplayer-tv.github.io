@@ -1,11 +1,11 @@
 {
-  "versionCode": 11,
-  "versionName": "1.9",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v1.9/LifePlayer.apk",
-  "sha256": "c22e992504609fafc54629101d9c38cdeba4994094bd6187545d455c6d5fb307",
-  "size": 47425011,
+  "versionCode": 12,
+  "versionName": "2.0",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.0/LifePlayer.apk",
+  "sha256": "3e0f80fc4d506eabd5a28cd2eb61262e5883ec1006cdd0160fcdbffa3f0d2709",
+  "size": 47438771,
   "notes": {
-    "fr": "• TV en direct : groupe « Récemment regardés »\n• Films et séries : « Poursuivre la lecture », reprise là où vous vous êtes arrêté\n• Films et séries : « Récemment ajoutés »\n• Bouton « Épisode suivant » réparé (▲ depuis la barre, ou CH+)",
-    "en": "• Live TV: “Recently watched” group\n• Movies and series: “Continue watching”, resume where you left off\n• Movies and series: “Recently added”\n• “Next episode” button fixed (▲ from the bar, or CH+)"
+    "fr": "• Ouverture instantanée : les listes sont gardées sur la télé\n• Épisode suivant automatique avec compte à rebours\n• « Passer l'intro » au début des épisodes\n• Langue audio et sous-titres mémorisés par série\n• Signaler une chaîne ou une vidéo en panne\n• Zapping plus rapide",
+    "en": "• Instant start: lists are kept on the TV\n• Automatic next episode with countdown\n• “Skip intro” at the start of episodes\n• Audio language and subtitles remembered per series\n• Report a channel or video that doesn't work\n• Faster zapping"
   }
 }
