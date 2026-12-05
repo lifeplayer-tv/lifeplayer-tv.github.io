@@ -1,14 +1,14 @@
 {
-  "versionCode": 18,
-  "versionName": "2.6",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.6/LifePlayer.apk",
-  "sha256": "6d118cc864e2f10c442df199046f1f850ca03ef90abef4f8b3aa1ee490785fef",
+  "versionCode": 19,
+  "versionName": "2.7",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.7/LifePlayer.apk",
+  "sha256": "22f564200b44542b0b95d3a0ec731e00b54e77752f2626c3533d2080c9edb5f4",
   "size": 44770463,
-  "url_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.6/LifePlayer-arm64.apk",
-  "sha256_arm64": "11a77e4eca536c2905501be3d72c570b008a685b27657e0f97b7e6416d37189e",
+  "url_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.7/LifePlayer-arm64.apk",
+  "sha256_arm64": "145e320e20aead1935e8b69b5b4d77ebe7736153b7ac861a1515ab3190b38bc3",
   "size_arm64": 57560725,
   "notes": {
-    "fr": "• Noms de chaînes plus propres : le pays du fournisseur (« FR| ») devient une petite étiquette",
-    "en": "• Cleaner channel names: the provider's country (“FR|”) becomes a small label"
+    "fr": "• La liste des chaînes (touche OK pendant le direct) ne se referme plus toute seule et s'ouvre directement sur la chaîne en cours",
+    "en": "• The channel list (OK during live TV) no longer closes by itself and opens right on the current channel"
   }
 }
