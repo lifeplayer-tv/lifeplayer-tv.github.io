@@ -1,14 +1,14 @@
 {
-  "versionCode": 19,
-  "versionName": "2.7",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.7/LifePlayer.apk",
-  "sha256": "22f564200b44542b0b95d3a0ec731e00b54e77752f2626c3533d2080c9edb5f4",
+  "versionCode": 20,
+  "versionName": "2.8",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.8/LifePlayer.apk",
+  "sha256": "0613518d1eb2ad9db7fce714dc39f4e2b29e656bc711f375fd8b50be2a5f4eb2",
   "size": 44770463,
-  "url_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.7/LifePlayer-arm64.apk",
-  "sha256_arm64": "145e320e20aead1935e8b69b5b4d77ebe7736153b7ac861a1515ab3190b38bc3",
+  "url_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.8/LifePlayer-arm64.apk",
+  "sha256_arm64": "02f69e76a13c55fa9d9fc3ae4f61ac3c11bef3207e3d5682d4103c854977e2ed",
   "size_arm64": 57560725,
   "notes": {
-    "fr": "• La liste des chaînes (touche OK pendant le direct) ne se referme plus toute seule et s'ouvre directement sur la chaîne en cours",
-    "en": "• The channel list (OK during live TV) no longer closes by itself and opens right on the current channel"
+    "fr": "• Noms de chaînes encore plus propres : « FR 4K- TF1 » devient « TF1 » avec l'étiquette « FR 4K »",
+    "en": "• Even cleaner channel names: “FR 4K- TF1” becomes “TF1” with a “FR 4K” label"
   }
 }
