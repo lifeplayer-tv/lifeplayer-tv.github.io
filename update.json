@@ -1,11 +1,14 @@
 {
-  "versionCode": 16,
-  "versionName": "2.4",
-  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.4/LifePlayer.apk",
-  "sha256": "9af55082a1951318b04a3b6962a866be7c8375b18290574f2f29bf04e799eb58",
-  "size": 47448039,
+  "versionCode": 17,
+  "versionName": "2.5",
+  "url": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.5/LifePlayer.apk",
+  "sha256": "c1cdf9e24f1006f9f3f3e28d25400bf347492bcc4f5186e3fdb4eb702f42b389",
+  "size": 44770463,
+  "url_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.5/LifePlayer-arm64.apk",
+  "sha256_arm64": "985a89aaa9ab0ea6184dfba81444340bbe76243e58802b8c704ec0d1b562269e",
+  "size_arm64": 57560725,
   "notes": {
-    "fr": "• Mise à jour encore plus simple : après l'autorisation, Retour revient dans Life Player et l'installation se lance toute seule",
-    "en": "• Even simpler update: after allowing, Back returns to Life Player and the installation starts by itself"
+    "fr": "• Life Player prend deux fois moins de place sur la télé (environ 45 Mo au lieu de 86)\n• Titres sans préfixe de langue sur la tuile Films de l'accueil",
+    "en": "• Life Player takes half the space on the TV (about 45 MB instead of 86)\n• Titles without language prefix on the home Movies tile"
   }
 }
