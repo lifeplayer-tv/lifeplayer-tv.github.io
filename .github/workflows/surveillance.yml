@@ -1,0 +1,24 @@
+# Surveille le serveur lifeplayertv.com toutes les 10 minutes.
+# S'il ne répond pas (3 essais), la vérification échoue et GitHub envoie un e-mail.
+# Pendant la panne, les applis 2.9+ passent toutes seules sur ce site de secours (GitHub Pages).
+name: Surveillance du serveur
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  serveur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: lifeplayertv.com répond
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /tmp/u.json -w '%{http_code}' --max-time 20 "https://lifeplayertv.com/update.json?t=$(date +%s)") || code=000
+            if [ "$code" = 200 ] && grep -q versionCode /tmp/u.json; then echo "Serveur OK"; exit 0; fi
+            echo "Essai $i : HTTP $code"
+            sleep 60
+          done
+          echo "::error::Le serveur lifeplayertv.com ne répond pas. Les applis utilisent le site de secours GitHub."
+          exit 1
