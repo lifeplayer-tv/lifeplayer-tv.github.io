@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Life Player · Ajouter votre playlist</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="site" data-page="playlist">
 
@@ -27,29 +27,33 @@
   </div>
 </header>
 
-<main class="site-wrap page-narrow">
+<main class="site-wrap page-login">
   <!-- Étape 1 : connexion à la télé (MAC + code) -->
-  <div class="card" id="loginCard">
-    <div class="login-ico">📺</div>
-    <h1 data-i18n="c_login_title">Connexion à votre télé</h1>
-    <p class="help" data-i18n="c_login_intro"></p>
-    <ol class="steps">
-      <li data-i18n-html="c_step1_html"></li>
-      <li data-i18n="c_login_step2"></li>
-    </ol>
+  <div class="card login-card" id="loginCard">
+    <div class="login-top">
+      <img class="login-art" src="img/tv-link.svg" alt="">
+      <div class="login-text">
+        <h1 data-i18n="c_login_title">Connexion à votre télé</h1>
+        <p class="login-intro" data-i18n="c_login_intro"></p>
+        <ol class="login-steps">
+          <li data-i18n-html="c_step1_html"></li>
+          <li data-i18n="c_login_step2"></li>
+        </ol>
+      </div>
+    </div>
     <form id="login" autocomplete="off">
       <div class="row">
         <div>
           <label for="mac" data-i18n="mac">Adresse MAC</label>
           <input id="mac" class="mono" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" required>
         </div>
-        <div style="flex: 0 1 170px">
+        <div class="login-code">
           <label for="code" data-i18n="code">Code appareil</label>
           <input id="code" class="mono" placeholder="123456" inputmode="numeric" maxlength="6" required>
         </div>
       </div>
-      <div style="margin-top: 18px">
-        <button class="primary" type="submit" id="loginBtn" style="width: 100%" data-i18n="c_login_btn">Se connecter</button>
+      <div class="login-go">
+        <button class="primary login-btn" type="submit" id="loginBtn" data-i18n="c_login_btn">Se connecter</button>
       </div>
       <div class="msg" id="loginMsg"></div>
     </form>

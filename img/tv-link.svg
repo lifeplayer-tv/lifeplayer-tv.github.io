@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8494"/><stop offset=".35" stop-color="#3a3440"/><stop offset="1" stop-color="#16121b"/></linearGradient>
+    <radialGradient id="scr" cx=".55" cy=".5" r=".75"><stop offset="0" stop-color="#b03fd6"/><stop offset=".45" stop-color="#5b1c86"/><stop offset="1" stop-color="#1d0a30"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7bff" stop-opacity=".75"/><stop offset="1" stop-color="#ff7bff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e8d8"/><stop offset="1" stop-color="#b9ab95"/></linearGradient>
+    <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="122" cy="204" rx="92" ry="11" fill="url(#sh)"/>
+  <!-- pied -->
+  <rect x="104" y="160" width="30" height="22" rx="3" fill="#2a2430"/>
+  <path d="M58 184 Q58 176 68 176 L172 176 Q182 176 182 184 L182 192 Q182 198 172 198 L68 198 Q58 198 58 192 Z" fill="url(#base)"/>
+  <path d="M60 182 L180 182" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+  <!-- écran (légère perspective) -->
+  <path d="M14 18 L212 34 Q222 35 222 45 L222 150 Q222 160 212 160 L14 170 Q6 170 6 162 L6 26 Q6 18 14 18 Z" fill="url(#frame)"/>
+  <path d="M20 30 L208 44 L208 148 L20 158 Z" fill="url(#scr)"/>
+  <path d="M20 30 L110 37 L50 156 L20 158 Z" fill="#fff" opacity=".07"/>
+  <!-- maillons lumineux -->
+  <circle cx="114" cy="96" r="58" fill="url(#glow)"/>
+  <g transform="rotate(-45 114 96)" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round">
+    <rect x="70" y="80" width="50" height="32" rx="16"/>
+    <rect x="108" y="80" width="50" height="32" rx="16"/>
+  </g>
+  <g transform="rotate(-45 114 96)" fill="none" stroke="#f4c9ff" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <rect x="70" y="80" width="50" height="32" rx="16"/>
+    <rect x="108" y="80" width="50" height="32" rx="16"/>
+  </g>
+</svg>
