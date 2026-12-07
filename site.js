@@ -37,6 +37,29 @@
   waText();
   document.addEventListener("langchange", waText);
 
+  // Durée de l'essai : réglée dans le panel, les textes du site la suivent (7 par défaut, mémorisée pour éviter un saut)
+  // Les textes d'origine (site-i18n.js → window.SITE_TEXTS) disent « 7 jours » / « 7 days » : on remplace ce 7.
+  const TRIAL_KEYS = ["tr_sub", "pl_7days", "fq5_a"];
+  const applyTrial = (d) => {
+    if (!(d > 0 && d < 1000) || !window.SITE_TEXTS) return;
+    document.querySelectorAll("[data-trial-days]").forEach((el) => { el.textContent = d; });
+    const dict = {};
+    for (const l in SITE_TEXTS) {
+      dict[l] = {};
+      for (const k of TRIAL_KEYS) {
+        const s = SITE_TEXTS[l][k];
+        if (s) dict[l][k] = s.replace(/\b7(?=[  -](jours|days?)\b)/g, d);
+      }
+    }
+    I18N.add(dict);
+  };
+  try { const saved = +localStorage.getItem("lp_trial_days"); if (saved && saved !== 7) applyTrial(saved); } catch {}
+  const cfg = window.LIFE_CONFIG || { url: "https://olxlnhsimhptsadztobg.supabase.co", anonKey: "sb_publishable_m4e4f9yWDgwswfqFZ6e_xA_IeRx8lgk" };
+  fetch(cfg.url + "/rest/v1/rpc/public_trial_days", { method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey }, body: "{}" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (typeof d === "number") { try { localStorage.setItem("lp_trial_days", d); } catch {} applyTrial(d); } })
+    .catch(() => {});
+
   // En-tête qui se détache du fond au défilement
   const head = document.querySelector(".site-head");
   const onScroll = () => head && head.classList.toggle("scrolled", window.scrollY > 8);

@@ -1,5 +1,5 @@
 // Life Player · textes du site public (accueil, activation, en-tête et pied de page)
-I18N.add({
+window.SITE_TEXTS = {
   fr: {
     // En-tête et pied de page
     n_home: "Accueil", n_playlist: "Ajouter votre playlist", n_activation: "Activation", n_faq: "Questions",
@@ -217,4 +217,5 @@ I18N.add({
     a_no_reseller: "No reseller yet? Message us from the “Contact us” page.",
     a_status_unknown: "Enter the MAC and code to see the TV's status.",
   },
-});
+};
+I18N.add(window.SITE_TEXTS);
