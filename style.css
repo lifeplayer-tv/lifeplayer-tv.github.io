@@ -552,3 +552,10 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
 }
 @media (max-width: 860px) { .wa-float { width: 60px; height: 60px; padding: 0; } .wa-float svg { width: 34px; height: 34px; } }
 .logo-tile .lt-logo { mix-blend-mode: multiply; }
+
+/* v14 — Playlist : connexion à la télé avant l'ajout */
+.login-ico { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; margin-bottom: 10px;
+  background: linear-gradient(135deg, #3a1d6e, #1b0f2e); border: 1px solid #5a3a90; }
+.tv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tv-mac { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: .5px; }
+.btn-small { padding: 8px 14px; font-size: 14px; cursor: pointer; }
