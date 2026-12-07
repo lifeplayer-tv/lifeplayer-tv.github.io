@@ -34,7 +34,7 @@
       // Page client
       c_title: "Envoyer ma playlist",
       c_reseller: "Espace revendeur",
-      c_intro: "Votre télé reçoit la liste toute seule, en quelques secondes, même si vous n'êtes pas chez vous.",
+      c_intro: "Votre télé reçoit la liste toute seule, en quelques minutes au plus, même si vous n'êtes pas chez vous.",
       c_step1_html: "Ouvrez <b>Life Player</b> sur la télé : la <b>MAC</b> et le <b>code appareil</b> sont affichés sur l'accueil.",
       c_step2: "Recopiez-les ci-dessous, puis collez votre lien ou vos codes.",
       c_send: "Ajouter à ma télé",
@@ -56,7 +56,7 @@
       c_err_code: "Le code appareil fait 6 chiffres.",
       c_err_url: "Collez un lien qui commence par http:// ou https://",
       c_err_xtream: "Remplissez le serveur, l'identifiant et le mot de passe.",
-      c_sent: "✓ Ajoutée ! La télé l'ajoute à ses playlists dans moins d'une minute (Life Player doit être ouvert).",
+      c_sent: "✓ Ajoutée ! La télé l'ajoute à ses playlists en quelques minutes au plus (Life Player doit être ouvert ; le fermer puis le rouvrir accélère la réception).",
       c_err_bad_code: "MAC ou code appareil incorrect. Ouvrez Life Player sur la télé pour les voir.",
       c_err_locked: "Trop de codes incorrects pour cette télé. Par sécurité, réessayez dans 15 minutes.",
 
@@ -228,7 +228,7 @@
 
       c_title: "Send my playlist",
       c_reseller: "Reseller area",
-      c_intro: "Your TV receives the playlist by itself within seconds, even when you are away from home.",
+      c_intro: "Your TV receives the playlist by itself within a few minutes, even when you are away from home.",
       c_step1_html: "Open <b>Life Player</b> on the TV: the <b>MAC</b> and the <b>device code</b> are shown on the home screen.",
       c_step2: "Copy them below, then paste your link or your codes.",
       c_send: "Add to my TV",
@@ -250,7 +250,7 @@
       c_err_code: "The device code has 6 digits.",
       c_err_url: "Paste a link starting with http:// or https://",
       c_err_xtream: "Fill in the server, username and password.",
-      c_sent: "✓ Added! The TV adds it to its playlists in less than a minute (Life Player must be open).",
+      c_sent: "✓ Added! The TV adds it to its playlists within a few minutes (Life Player must be open; closing and reopening it speeds things up).",
       c_err_bad_code: "Wrong MAC or device code. Open Life Player on the TV to see them.",
       c_err_locked: "Too many wrong codes for this TV. For security, please try again in 15 minutes.",
 

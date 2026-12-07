@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Life Player · Panel</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="admin">
 
@@ -13,7 +13,7 @@
 <div id="loginView" class="wrap hidden">
   <header class="top">
     <img src="logo.png" alt="">
-    <div class="brand">Life <b>Player</b> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></div>
+    <a href="./" class="brand" style="text-decoration: none; color: inherit">Life <b>Player</b> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></a>
     <div class="spacer"></div>
     <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
   </header>
@@ -39,7 +39,7 @@
         <li><span class="num">3</span><span data-i18n-html="l_how3_html"></span></li>
       </ol>
       <p class="help" style="margin: 0 0 14px" data-i18n="l_how_trial"></p>
-      <a href="./" class="how-link" data-i18n="l_client_page">Page client →</a>
+      <a href="playlist.html" class="how-link" data-i18n="l_client_page">Page client →</a>
     </div>
   </div>
   <p class="notice" data-i18n-html="notice_panel_html"></p>
@@ -97,7 +97,7 @@
       <button class="ghost small burger" id="burger" aria-label="Menu">☰</button>
       <h1 id="pageTitle"></h1>
       <div class="spacer"></div>
-      <a href="./" class="ghost-link" target="_blank" rel="noopener" data-i18n="l_client_page_short">Page client ↗</a>
+      <a href="playlist.html" class="ghost-link" target="_blank" rel="noopener" data-i18n="l_client_page_short">Page client ↗</a>
     </header>
 
     <!-- ------------------------------------------------ Tableau de bord -->
@@ -374,6 +374,6 @@
 <script src="admin-i18n.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=3"></script>
-<script src="admin.js?v=2"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

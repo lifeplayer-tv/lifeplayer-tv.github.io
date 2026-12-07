@@ -145,7 +145,7 @@ document.querySelectorAll("[data-logout]").forEach((b) => b.addEventListener("cl
 
 async function start() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) { $("loginView").classList.remove("hidden"); renderLoginTexts(); return; }
+  if (!session) { if (location.hash === "#signup") signup = true; $("loginView").classList.remove("hidden"); renderLoginTexts(); return; }
   $("loginView").classList.add("hidden");
   const { data: prof, error } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
   if (error || !prof) { $("loginView").classList.remove("hidden"); msg("loginMsg", t("l_no_profile"), false); return; }
