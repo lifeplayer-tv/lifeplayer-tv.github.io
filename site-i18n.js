@@ -59,7 +59,7 @@ I18N.add({
     fq5_q: "Y a-t-il un essai gratuit ?",
     fq5_a: "Oui : l'essai de 7 jours démarre à la première ouverture de l'appli, sans inscription ni carte bancaire.",
     fq6_q: "Comment activer Life Player après l'essai ?",
-    fq6_a: "L'activation (1 an ou à vie) se fait auprès d'un revendeur Life Player : communiquez-lui l'adresse MAC de votre télé. Vous pouvez vérifier l'état de votre télé sur la page Activation.",
+    fq6_a: "L'activation (1 an pour 8 €, ou à vie pour 15 €) se fait auprès d'un revendeur Life Player : communiquez-lui l'adresse MAC de votre télé. Vous pouvez vérifier l'état de votre télé sur la page Activation.",
     fq7_q: "Mes identifiants sont-ils en sécurité ?",
     fq7_a: "Votre playlist n'est envoyée qu'à la télé dont vous donnez l'adresse MAC et le code. Le code empêche quelqu'un d'autre de modifier votre télé.",
 
@@ -95,6 +95,7 @@ I18N.add({
     a_plan_year: "1 an", a_plan_year_d: "Un an d'utilisation sur une télé, à partir de l'activation.",
     a_plan_life: "À vie", a_plan_life_d: "Activation définitive de la télé : vous ne payez qu'une fois.",
     a_plan_ask: "Tarif auprès de votre revendeur",
+    pl_per_year: "/ an", pl_7days: "7 jours", pl_nocard: "Sans carte bancaire", pl_once: "paiement unique", pl_via: "Activation auprès de votre revendeur",
     a_no_reseller: "Pas encore de revendeur ? Demandez à la personne qui vous a conseillé Life Player.",
     a_status_unknown: "Saisissez la MAC et le code pour voir l'état de la télé.",
   },
@@ -151,7 +152,7 @@ I18N.add({
     fq5_q: "Is there a free trial?",
     fq5_a: "Yes: the 7-day trial starts the first time you open the app, with no sign-up or credit card.",
     fq6_q: "How do I activate Life Player after the trial?",
-    fq6_a: "Activation (1 year or lifetime) is done through a Life Player reseller: give them your TV's MAC address. You can check your TV's status on the Activation page.",
+    fq6_a: "Activation (1 year for €8, or lifetime for €15) is done through a Life Player reseller: give them your TV's MAC address. You can check your TV's status on the Activation page.",
     fq7_q: "Are my credentials safe?",
     fq7_a: "Your playlist is only sent to the TV whose MAC address and code you enter. The code stops anyone else from changing your TV.",
 
@@ -186,6 +187,7 @@ I18N.add({
     a_plan_year: "1 year", a_plan_year_d: "One year of use on one TV, from activation.",
     a_plan_life: "Lifetime", a_plan_life_d: "Permanent activation of the TV: you only pay once.",
     a_plan_ask: "Price from your reseller",
+    pl_per_year: "/ year", pl_7days: "7 days", pl_nocard: "No credit card", pl_once: "one-time payment", pl_via: "Activation through your reseller",
     a_no_reseller: "No reseller yet? Ask the person who recommended Life Player to you.",
     a_status_unknown: "Enter the MAC and code to see the TV's status.",
   },

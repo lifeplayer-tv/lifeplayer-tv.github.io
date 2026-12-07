@@ -6,7 +6,7 @@
   <title>Life Player · Lecteur multimédia pour vos playlists IPTV</title>
   <meta name="description" content="Life Player lit vos playlists M3U et Xtream sur Android TV, box, Fire TV et téléphone : TV en direct, guide TV, films, séries, replay et radio. Aucun contenu inclus.">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>
     // QR code des télés : « /#mac=…&code=… » → page d'envoi de playlist (anciennes et nouvelles versions de l'appli)
     if (/(^#|&)mac=/.test(location.hash)) location.replace("playlist.html" + location.hash);
@@ -123,14 +123,14 @@
           <div class="plan-kicker" data-i18n="pl_k_trial">Pour découvrir</div>
           <div class="plan-name" data-i18n="a_plan_trial">Essai gratuit</div>
           <p data-i18n="a_plan_trial_d"></p>
-          <div class="plan-price" data-i18n="pl_free">Gratuit · 7 jours</div>
+          <div class="plan-amount"><b>0 €</b><span data-i18n="pl_7days">7 jours</span></div><div class="plan-price" data-i18n="pl_nocard"></div>
           <a href="playlist.html" class="btn btn-line" data-i18n="h_cta_playlist">Ajouter votre playlist</a>
         </div>
         <div class="plan">
           <div class="plan-kicker" data-i18n="pl_k_year">Un an</div>
           <div class="plan-name" data-i18n="a_plan_year">1 an</div>
           <p data-i18n="a_plan_year_d"></p>
-          <div class="plan-price" data-i18n="a_plan_ask"></div>
+          <div class="plan-amount"><b>8 €</b><span data-i18n="pl_per_year">/ an</span></div><div class="plan-price" data-i18n="pl_via"></div>
           <a href="activation.html" class="btn btn-line" data-i18n="pl_cta_year">Activer 1 an</a>
         </div>
         <div class="plan best">
@@ -138,7 +138,7 @@
           <div class="plan-kicker" data-i18n="pl_k_life">Une seule fois</div>
           <div class="plan-name" data-i18n="a_plan_life">À vie</div>
           <p data-i18n="a_plan_life_d"></p>
-          <div class="plan-price" data-i18n="a_plan_ask"></div>
+          <div class="plan-amount"><b>15 €</b><span data-i18n="pl_once">paiement unique</span></div><div class="plan-price" data-i18n="pl_via"></div>
           <a href="activation.html" class="btn btn-gold" data-i18n="pl_cta_life">Activer à vie</a>
         </div>
       </div>
@@ -193,7 +193,7 @@
 </footer>
 
 <script src="i18n.js?v=12"></script>
-<script src="site-i18n.js?v=2"></script>
+<script src="site-i18n.js?v=3"></script>
 <script src="site.js?v=1"></script>
 </body>
 </html>

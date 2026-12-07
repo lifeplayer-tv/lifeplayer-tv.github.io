@@ -489,4 +489,8 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
   .reseller-band { padding: 26px 22px; }
   .site-logo .brand { font-size: 18px; }
   .site-logo img { height: 34px; }
-}
+}.plan-amount { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 2px; }
+.plan-amount b { font-size: 38px; letter-spacing: -0.02em; color: #fff; }
+.plan.best .plan-amount b { color: var(--accent); }
+.plan-amount span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.plan-price { font-size: 13px; font-weight: 600; color: var(--muted); }
