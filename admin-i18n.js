@@ -69,7 +69,7 @@ I18N.add({
     ev_d_transfer: "{n} → {email}",
 
     // Changement d'hôte
-    host_help: "Votre fournisseur a changé d'adresse ? Remplacez l'ancien serveur par le nouveau dans toutes les playlists de vos télés, en une fois. Les télés appliquent le changement à leur prochaine connexion (Life Player 2.10 et plus).",
+    host_help: "Votre fournisseur a changé d'adresse ? Remplacez l'ancien serveur par le nouveau dans toutes les playlists de vos télés, en une fois. Les télés appliquent le changement à leur prochaine connexion (Life Player 2.9 et plus).",
     host_old: "Ancien serveur", host_new: "Nouveau serveur", host_btn: "Remplacer partout",
     host_list: "Serveurs utilisés par vos télés", host_use: "Choisir", host_none: "Aucune playlist connue pour l'instant.",
     host_preview: "{n} playlist(s) sur {tvs} télé(s) seront modifiées.", host_preview_none: "Aucune playlist n'utilise ce serveur.",
@@ -150,7 +150,7 @@ I18N.add({
     ev_d_host: "{old} → {new} · {n} playlist(s) on {tvs} TV(s)",
     ev_d_transfer: "{n} → {email}",
 
-    host_help: "Your provider changed its address? Replace the old server with the new one in all your TVs' playlists at once. TVs apply the change at their next connection (Life Player 2.10 and later).",
+    host_help: "Your provider changed its address? Replace the old server with the new one in all your TVs' playlists at once. TVs apply the change at their next connection (Life Player 2.9 and later).",
     host_old: "Old server", host_new: "New server", host_btn: "Replace everywhere",
     host_list: "Servers used by your TVs", host_use: "Pick", host_none: "No known playlist yet.",
     host_preview: "{n} playlist(s) on {tvs} TV(s) will be changed.", host_preview_none: "No playlist uses this server.",
