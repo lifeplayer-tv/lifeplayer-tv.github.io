@@ -6,7 +6,7 @@
   <title>Life Player · Lecteur multimédia pour vos playlists IPTV</title>
   <meta name="description" content="Life Player lit vos playlists M3U et Xtream sur Android TV, box, Fire TV et téléphone : TV en direct, guide TV, films, séries, replay et radio. Aucun contenu inclus.">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>
     // QR code des télés : « /#mac=…&code=… » → page d'envoi de playlist (anciennes et nouvelles versions de l'appli)
     if (/(^#|&)mac=/.test(location.hash)) location.replace("playlist.html" + location.hash);
@@ -21,13 +21,13 @@
       <a href="./" data-nav="home" data-i18n="n_home">Accueil</a>
       <a href="playlist.html" data-nav="playlist" data-i18n="n_playlist">Ajouter votre playlist</a>
       <a href="activation.html" data-nav="activation" data-i18n="n_activation">Activation</a>
-      <a href="./#faq" data-i18n="n_faq">Questions</a>
       <a href="admin.html" class="nav-reseller" data-i18n="n_reseller">Espace revendeur</a>
     </nav>
-    <div class="spacer"></div>
-    <a href="admin.html" class="btn-line head-reseller" data-i18n="n_reseller">Espace revendeur</a>
-    <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
-    <button class="site-burger" id="siteBurger" aria-label="Menu">☰</button>
+    <div class="site-actions">
+      <a href="admin.html" class="head-reseller" title="Espace revendeur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg><span data-i18n="n_reseller_short">Revendeur</span></a>
+      <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+      <button class="site-burger" id="siteBurger" aria-label="Menu">☰</button>
+    </div>
   </div>
 </header>
 
@@ -43,16 +43,16 @@
           <a href="playlist.html" class="btn btn-gold"><span>＋</span><span data-i18n="h_cta_playlist">Ajouter votre playlist</span></a>
           <a href="activation.html" class="btn btn-line"><span>✓</span><span data-i18n="h_cta_activation">Activer ma télé</span></a>
         </div>
-        <p class="hero-trial">✦ <span data-i18n="h_trial"></span></p>
+        <p class="hero-note"><span class="i">i</span><span data-i18n="h_note"></span></p>
       </div>
 
       <div class="avail card">
         <div class="avail-title" data-i18n="h_avail">Disponible sur</div>
-        <div class="devices">
-          <div class="device"><span class="dico">▣</span><span data-i18n="dev_androidtv">Android TV et box</span></div>
-          <div class="device"><span class="dico">▭</span><span data-i18n="dev_firetv">Fire TV Stick</span></div>
-          <div class="device"><span class="dico">▯</span><span data-i18n="dev_phone">Téléphones Android</span></div>
-          <div class="device soon"><span class="dico">▢</span><span><span data-i18n="dev_samsung">Samsung Smart TV</span> <em data-i18n="dev_soon">bientôt</em></span></div>
+        <div class="logo-tiles">
+          <div class="logo-tile"><img src="img/devices/android.png" alt="Android TV"><span data-i18n="dev_androidtv">Android TV et box</span></div>
+          <div class="logo-tile"><img src="img/devices/firestick.png" alt="Fire TV Stick"><span data-i18n="dev_firetv">Fire TV Stick</span></div>
+          <div class="logo-tile"><img src="img/devices/android.png" alt="Android"><span data-i18n="dev_phone">Téléphones Android</span></div>
+          <div class="logo-tile soon"><img src="img/devices/samsung.png" alt="Samsung Smart TV"><span><span data-i18n="dev_samsung">Samsung Smart TV</span> <em data-i18n="dev_soon">bientôt</em></span></div>
         </div>
         <div class="dl-box">
           <div class="dl-title" data-i18n="dl_title">Installer sur une box ou une Fire TV</div>
@@ -64,9 +64,27 @@
     </div>
   </section>
 
+  <!-- ======================================================== Avertissement -->
+  <section class="warn-band">
+    <div class="site-wrap warn-grid">
+      <div>
+        <div class="warn-tag">⚠ <span data-i18n="w_tag">Avertissement</span></div>
+        <h2 class="warn-title" data-i18n-html="w_title_html"></h2>
+        <p class="warn-text" data-i18n="w_text"></p>
+      </div>
+      <div class="warn-card">
+        <div class="warn-card-title" data-i18n="w_list_title"></div>
+        <ul class="warn-list">
+          <li data-i18n="w_l1"></li><li data-i18n="w_l2"></li><li data-i18n="w_l3"></li><li data-i18n="w_l4"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================================================== Fonctions -->
   <section class="section">
     <div class="site-wrap">
+      <div class="sec-bar"></div>
       <h2 class="sec-title" data-i18n="ft_title"></h2>
       <p class="sec-sub" data-i18n="ft_sub"></p>
       <div class="features">
@@ -82,70 +100,100 @@
     </div>
   </section>
 
-  <!-- ======================================================== Étapes -->
-  <section class="section alt">
-    <div class="site-wrap">
-      <h2 class="sec-title" data-i18n="st_title">Prêt en 3 étapes</h2>
-      <div class="steps3">
-        <div class="step"><span class="snum">1</span><h3 data-i18n="st1_t"></h3><p data-i18n="st1_d"></p></div>
-        <div class="step"><span class="snum">2</span><h3 data-i18n="st2_t"></h3><p data-i18n="st2_d"></p></div>
-        <div class="step"><span class="snum">3</span><h3 data-i18n="st3_t"></h3><p data-i18n="st3_d"></p></div>
+  <!-- ======================================================== Essai gratuit -->
+  <section class="site-wrap">
+    <div class="trial-band">
+      <div class="trial-seal"><b>7</b><span data-i18n="tr_days">jours</span></div>
+      <div class="trial-text">
+        <h2 data-i18n="tr_title">Envie d'essayer ?</h2>
+        <p class="gold" data-i18n="tr_sub"></p>
       </div>
-      <div class="center"><a href="playlist.html" class="btn btn-gold" data-i18n="st_cta">Commencer maintenant</a></div>
+      <a href="playlist.html" class="btn btn-gold"><span>＋</span><span data-i18n="h_cta_playlist">Ajouter votre playlist</span></a>
+    </div>
+  </section>
+
+  <!-- ======================================================== Formules -->
+  <section class="section">
+    <div class="site-wrap">
+      <div class="sec-bar"></div>
+      <h2 class="sec-title" data-i18n="a_plans">Formules</h2>
+      <p class="sec-sub" data-i18n="pl_sub"></p>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-kicker" data-i18n="pl_k_trial">Pour découvrir</div>
+          <div class="plan-name" data-i18n="a_plan_trial">Essai gratuit</div>
+          <p data-i18n="a_plan_trial_d"></p>
+          <div class="plan-price" data-i18n="pl_free">Gratuit · 7 jours</div>
+          <a href="playlist.html" class="btn btn-line" data-i18n="h_cta_playlist">Ajouter votre playlist</a>
+        </div>
+        <div class="plan">
+          <div class="plan-kicker" data-i18n="pl_k_year">Un an</div>
+          <div class="plan-name" data-i18n="a_plan_year">1 an</div>
+          <p data-i18n="a_plan_year_d"></p>
+          <div class="plan-price" data-i18n="a_plan_ask"></div>
+          <a href="activation.html" class="btn btn-line" data-i18n="pl_cta_year">Activer 1 an</a>
+        </div>
+        <div class="plan best">
+          <div class="plan-flag" data-i18n="pl_best">Le plus choisi</div>
+          <div class="plan-kicker" data-i18n="pl_k_life">Une seule fois</div>
+          <div class="plan-name" data-i18n="a_plan_life">À vie</div>
+          <p data-i18n="a_plan_life_d"></p>
+          <div class="plan-price" data-i18n="a_plan_ask"></div>
+          <a href="activation.html" class="btn btn-gold" data-i18n="pl_cta_life">Activer à vie</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ======================================================== Revendeurs -->
-  <section class="section">
-    <div class="site-wrap">
-      <div class="reseller-band">
-        <div>
-          <h2 data-i18n="rs_title">Vous êtes revendeur ?</h2>
-          <p data-i18n="rs_text"></p>
-        </div>
-        <a href="admin.html" class="btn btn-gold" data-i18n="rs_cta">Ouvrir l'espace revendeur</a>
+  <section class="site-wrap">
+    <div class="reseller-band">
+      <div class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg></div>
+      <div class="rs-text">
+        <h2 data-i18n="rs_title">Vous êtes revendeur ?</h2>
+        <p data-i18n="rs_text"></p>
       </div>
+      <a href="admin.html" class="btn btn-gold" data-i18n="rs_cta">Ouvrir l'espace revendeur</a>
     </div>
   </section>
 
   <!-- ======================================================== Questions -->
   <section class="section" id="faq">
-    <div class="site-wrap faq-wrap">
-      <h2 class="sec-title" data-i18n="fq_title">Questions fréquentes</h2>
-      <details class="faq"><summary data-i18n="fq1_q"></summary><p data-i18n="fq1_a"></p></details>
-      <details class="faq"><summary data-i18n="fq2_q"></summary><p data-i18n="fq2_a"></p></details>
-      <details class="faq"><summary data-i18n="fq3_q"></summary><p data-i18n="fq3_a"></p></details>
-      <details class="faq"><summary data-i18n="fq4_q"></summary><p data-i18n="fq4_a"></p></details>
-      <details class="faq"><summary data-i18n="fq5_q"></summary><p data-i18n="fq5_a"></p></details>
-      <details class="faq"><summary data-i18n="fq6_q"></summary><p data-i18n="fq6_a"></p></details>
-      <details class="faq"><summary data-i18n="fq7_q"></summary><p data-i18n="fq7_a"></p></details>
+    <div class="site-wrap faq-grid">
+      <div class="faq-side">
+        <div class="sec-bar left"></div>
+        <h2 data-i18n="fq_title">Questions fréquentes</h2>
+        <p class="muted" data-i18n="fq_side"></p>
+        <a href="activation.html" class="faq-link">✓ <span data-i18n="fq_side_link">Vérifier ma télé</span> →</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open><summary data-i18n="fq1_q"></summary><p data-i18n="fq1_a"></p></details>
+        <details class="faq"><summary data-i18n="fq2_q"></summary><p data-i18n="fq2_a"></p></details>
+        <details class="faq"><summary data-i18n="fq3_q"></summary><p data-i18n="fq3_a"></p></details>
+        <details class="faq"><summary data-i18n="fq4_q"></summary><p data-i18n="fq4_a"></p></details>
+        <details class="faq"><summary data-i18n="fq5_q"></summary><p data-i18n="fq5_a"></p></details>
+        <details class="faq"><summary data-i18n="fq6_q"></summary><p data-i18n="fq6_a"></p></details>
+        <details class="faq"><summary data-i18n="fq7_q"></summary><p data-i18n="fq7_a"></p></details>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="site-wrap foot-grid">
-    <div>
-      <a href="./" class="site-logo"><img src="logo.png" alt=""><span class="brand">Life <b>Player</b></span></a>
-      <p class="muted small" data-i18n="f_tagline"></p>
-    </div>
-    <div>
-      <div class="foot-title" data-i18n="f_pages">Pages</div>
-      <a href="./" data-i18n="n_home"></a><a href="playlist.html" data-i18n="n_playlist"></a><a href="activation.html" data-i18n="n_activation"></a><a href="./#faq" data-i18n="n_faq"></a>
-    </div>
-    <div>
-      <div class="foot-title" data-i18n="f_resellers">Revendeurs</div>
-      <a href="admin.html" data-i18n="f_login"></a><a href="admin.html#signup" data-i18n="f_become"></a>
-    </div>
+  <div class="site-wrap foot-row">
+    <div class="foot-left"><img src="logo.png" alt=""><span data-year></span></div>
+    <nav class="foot-links">
+      <a href="playlist.html" data-i18n="n_playlist"></a>
+      <a href="activation.html" data-i18n="n_activation"></a>
+      <a href="./#faq" data-i18n="n_faq"></a>
+      <a href="admin.html" data-i18n="n_reseller"></a>
+    </nav>
   </div>
-  <div class="site-wrap foot-bottom">
-    <p class="foot-notice" data-i18n="f_notice"></p>
-    <p class="muted small" data-year></p>
-  </div>
+  <div class="site-wrap"><p class="foot-notice" data-i18n="f_notice"></p></div>
 </footer>
 
 <script src="i18n.js?v=12"></script>
-<script src="site-i18n.js?v=1"></script>
+<script src="site-i18n.js?v=2"></script>
 <script src="site.js?v=1"></script>
 </body>
 </html>
