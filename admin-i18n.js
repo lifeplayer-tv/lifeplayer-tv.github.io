@@ -41,7 +41,7 @@ I18N.add({
     // Playlists
     pl_seen: "Télé vue {ago}", pl_never_seen: "Cette télé ne s'est encore jamais connectée.",
     pl_edit: "Modifier", pl_edit_title: "Modifier la playlist",
-    pl_edit_help: "La télé remplace cette playlist à sa prochaine connexion (moins d'une minute si Life Player est ouvert).",
+    pl_edit_help: "La télé remplace cette playlist à sa prochaine connexion (en général moins de 6 minutes si Life Player est ouvert).",
     pl_save_edit: "Enregistrer la modification", pl_cancel_edit: "Annuler la modification",
     pl_q_delete: "Supprimer « {p} » de la télé ?",
     pl_deleted: "Suppression envoyée. La télé l'applique à sa prochaine connexion.",
@@ -125,7 +125,7 @@ I18N.add({
 
     pl_seen: "TV seen {ago}", pl_never_seen: "This TV has never connected yet.",
     pl_edit: "Edit", pl_edit_title: "Edit the playlist",
-    pl_edit_help: "The TV replaces this playlist at its next connection (within a minute if Life Player is open).",
+    pl_edit_help: "The TV replaces this playlist at its next connection (usually within 6 minutes if Life Player is open).",
     pl_save_edit: "Save the change", pl_cancel_edit: "Cancel editing",
     pl_q_delete: "Delete “{p}” from the TV?",
     pl_deleted: "Deletion sent. The TV applies it at its next connection.",
