@@ -4,9 +4,11 @@
     "url":  "https://lifeplayertv.com/dl/v2.9/LifePlayer.apk",
     "sha256":  "92a017b1ef49d89b57aab62cb8f86ef3b2d216d412a94c2bc7995d4383fe26bd",
     "size":  44770611,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.9/LifePlayer.apk",
     "url_arm64":  "https://lifeplayertv.com/dl/v2.9/LifePlayer-arm64.apk",
     "sha256_arm64":  "15d96f75b59a9203e6d7489587c4ecab900b0572dc88b64d7e48254c3334db05",
     "size_arm64":  57560873,
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.9/LifePlayer-arm64.apk",
     "notes":  {
                   "fr":  "• Messages d'erreur plus clairs, sans code technique\n• Votre revendeur peut modifier ou supprimer une playlist à distance depuis le panel",
                   "en":  "• Clearer error messages, without technical codes\n• Your reseller can edit or delete a playlist remotely from the panel"
