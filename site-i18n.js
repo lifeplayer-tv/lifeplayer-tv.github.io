@@ -63,7 +63,7 @@ I18N.add({
     fq7_q: "Mes identifiants sont-ils en sécurité ?",
     fq7_a: "Votre playlist n'est envoyée qu'à la télé dont vous donnez l'adresse MAC et le code. Le code empêche quelqu'un d'autre de modifier votre télé.",
 
-    n_reseller_short: "Revendeur", n_contact: "Nous contacter",
+    n_reseller_short: "Revendeur", n_contact: "Nous contacter", wa_float: "Besoin d'aide ?",
     c2_title: "Nous contacter",
     c2_intro: "Une question sur l'installation, l'activation ou votre playlist ? Écrivez-nous sur WhatsApp.",
     c2_wa_title: "WhatsApp",
@@ -169,7 +169,7 @@ I18N.add({
     fq7_q: "Are my credentials safe?",
     fq7_a: "Your playlist is only sent to the TV whose MAC address and code you enter. The code stops anyone else from changing your TV.",
 
-    n_reseller_short: "Reseller", n_contact: "Contact us",
+    n_reseller_short: "Reseller", n_contact: "Contact us", wa_float: "Need help?",
     c2_title: "Contact us",
     c2_intro: "A question about installation, activation or your playlist? Message us on WhatsApp.",
     c2_wa_title: "WhatsApp",
