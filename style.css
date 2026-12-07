@@ -494,3 +494,19 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
 .plan.best .plan-amount b { color: var(--accent); }
 .plan-amount span { color: var(--muted); font-size: 14px; font-weight: 600; }
 .plan-price { font-size: 13px; font-weight: 600; color: var(--muted); }
+/* Page contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 18px 0 56px; align-items: start; }
+.contact-grid .card + .card { margin-top: 0; }
+.contact-wa { text-align: center; border-color: rgba(37, 211, 102, 0.4); background: linear-gradient(170deg, rgba(37, 211, 102, 0.09), var(--panel) 55%); }
+.wa-ico { width: 72px; height: 72px; margin: 4px auto 6px; border-radius: 22px; display: grid; place-items: center; background: #25d366; box-shadow: 0 14px 34px rgba(37, 211, 102, 0.3); }
+.wa-ico svg { width: 42px; height: 42px; fill: #fff; }
+.wa-number { font-size: 24px; font-weight: 800; color: #fff; margin: 6px 0 16px; letter-spacing: 0.02em; }
+.btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #25d366; color: #062b15; border: 0; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.25); }
+.btn-wa:hover { background: #2ee673; color: #062b15; }
+.contact-wa .btn-wa { width: 100%; max-width: 320px; }
+.contact-wa .help { margin: 12px 0 0; }
+.contact-tips { margin: 6px 0 16px; padding-left: 20px; color: #d8cce6; line-height: 1.6; }
+.contact-tips li { margin: 8px 0; }
+.contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.faq-wa { margin: 4px 0 14px; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
