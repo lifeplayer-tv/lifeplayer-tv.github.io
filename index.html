@@ -117,12 +117,15 @@
     const raw = p.type === "xtream" ? p.server : p.url;
     try { return new URL(/^https?:/.test(raw) ? raw : "http://" + raw).host; } catch { return ""; }
   }
-  const netError = (err) => err.message === "Failed to fetch" ? t("net_error") : I18N.serverError(err.message);
+  // Jamais de code ni de message technique pour le client
+  const netError = (err) => err instanceof TypeError ? t("net_error")
+    : I18N.isServerMessage(err.message) ? I18N.serverError(err.message)
+    : err.userMessage ? err.message : t("c_err_server");
   // Réponses de la base : {"error": "bad_code" | "locked" | "bad_mac" | "bad_playlist"}
   const ERRORS = { bad_code: "c_err_bad_code", locked: "c_err_locked", bad_mac: "c_err_mac", bad_playlist: "c_err_url" };
   function checkAnswer(res, data) {
-    if (!res.ok) throw new Error(data.message || "Error " + res.status);
-    if (data && data.error) throw new Error(t(ERRORS[data.error] || "c_err_bad_code"));
+    if (!res.ok) throw new Error(data && data.message || "");
+    if (data && data.error) throw Object.assign(new Error(t(ERRORS[data.error] || "c_err_bad_code")), { userMessage: true });
   }
 
   let lastLookup = "";

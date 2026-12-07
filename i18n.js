@@ -15,7 +15,8 @@
       user: "Identifiant",
       pass: "Mot de passe",
       not_configured: "Le site n'est pas encore configuré (config.js).",
-      net_error: "Connexion impossible. Vérifiez votre Internet.",
+      net_error: "Connexion impossible. Vérifiez votre connexion Internet, puis réessayez.",
+      c_err_server: "Le service est momentanément indisponible. Réessayez dans quelques minutes.",
       never: "jamais",
       just_now: "à l'instant",
       ago_min: "il y a {n} min",
@@ -209,7 +210,8 @@
       user: "Username",
       pass: "Password",
       not_configured: "This site is not configured yet (config.js).",
-      net_error: "Cannot connect. Check your Internet connection.",
+      net_error: "Cannot connect. Check your Internet connection, then try again.",
+      c_err_server: "The service is temporarily unavailable. Try again in a few minutes.",
       never: "never",
       just_now: "just now",
       ago_min: "{n} min ago",
@@ -452,6 +454,8 @@
       return t("ago_d", { n: Math.round(m / 1440) });
     },
     serverError(msg) { return lang === "en" ? (SERVER_EN[msg] || msg) : msg; },
+    /** Vrai si le message vient du panel et est rédigé pour le client (sinon : erreur technique à ne pas montrer). */
+    isServerMessage(msg) { return Object.prototype.hasOwnProperty.call(SERVER_EN, msg); },
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => apply());
