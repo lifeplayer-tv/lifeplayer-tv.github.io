@@ -6,7 +6,7 @@
   <title>Life Player · Lecteur multimédia pour vos playlists IPTV</title>
   <meta name="description" content="Life Player lit vos playlists M3U et Xtream sur Android TV, box, Fire TV et téléphone : TV en direct, guide TV, films, séries, replay et radio. Aucun contenu inclus.">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script>
     // QR code des télés : « /#mac=…&code=… » → page d'envoi de playlist (anciennes et nouvelles versions de l'appli)
     if (/(^#|&)mac=/.test(location.hash)) location.replace("playlist.html" + location.hash);
@@ -50,10 +50,10 @@
       <div class="avail card">
         <div class="avail-title" data-i18n="h_avail">Disponible sur</div>
         <div class="logo-tiles">
-          <div class="logo-tile"><img src="img/devices/android.png" alt="Android TV"><span data-i18n="dev_androidtv">Android TV et box</span></div>
-          <div class="logo-tile"><img src="img/devices/firestick.png" alt="Fire TV Stick"><span data-i18n="dev_firetv">Fire TV Stick</span></div>
-          <div class="logo-tile"><img src="img/devices/android.png" alt="Android"><span data-i18n="dev_phone">Téléphones Android</span></div>
-          <div class="logo-tile soon"><img src="img/devices/samsung.png" alt="Samsung Smart TV"><span><span data-i18n="dev_samsung">Samsung Smart TV</span> <em data-i18n="dev_soon">bientôt</em></span></div>
+          <div class="logo-tile"><div class="lt-text"><img class="lt-logo" src="img/devices/android.png" alt="Android TV"><span data-i18n="dev_androidtv">Android TV et box</span></div><img class="lt-art" src="img/devices/art-box.svg" alt=""></div>
+          <div class="logo-tile"><div class="lt-text"><img class="lt-logo" src="img/devices/firestick.png" alt="Fire TV Stick"><span data-i18n="dev_firetv">Fire TV Stick</span></div><img class="lt-art" src="img/devices/art-stick.svg" alt=""></div>
+          <div class="logo-tile"><div class="lt-text"><img class="lt-logo" src="img/devices/android.png" alt="Android"><span data-i18n="dev_phone">Téléphones Android</span></div><img class="lt-art" src="img/devices/art-phone.svg" alt=""></div>
+          <div class="logo-tile soon"><div class="lt-text"><img class="lt-logo" src="img/devices/samsung.png" alt="Samsung Smart TV"><span><span data-i18n="dev_samsung">Samsung Smart TV</span> <em data-i18n="dev_soon">bientôt</em></span></div><img class="lt-art" src="img/devices/art-tv.svg" alt=""></div>
         </div>
         <div class="dl-box">
           <div class="dl-title" data-i18n="dl_title">Installer sur une box ou une Fire TV</div>

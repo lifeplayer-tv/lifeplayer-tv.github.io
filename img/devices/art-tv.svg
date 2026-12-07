@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a8f"/><stop offset="0.45" stop-color="#6a1fb8"/><stop offset="0.8" stop-color="#e0458f"/><stop offset="1" stop-color="#ff9b4a"/></linearGradient>
+    <radialGradient id="glow" cx="0.55" cy="0.55" r="0.45"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ad8ff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient>
+    <radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2a1146" stop-opacity="0.35"/><stop offset="1" stop-color="#2a1146" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="82" cy="110" rx="62" ry="7" fill="url(#sh)"/>
+  <path d="M38 96 L30 110 M126 96 L134 110" stroke="#1a1720" stroke-width="4" stroke-linecap="round"/>
+  <rect x="8" y="10" width="148" height="88" rx="5" fill="#141118"/>
+  <rect x="12" y="14" width="140" height="80" rx="2" fill="url(#scr)"/>
+  <rect x="12" y="14" width="140" height="80" rx="2" fill="url(#glow)"/>
+  <!-- logo de lecture abstrait (pas de marque) -->
+  <g transform="translate(82 54)">
+    <circle r="20" fill="#fff" opacity="0.15"/>
+    <path d="M-7 -11 L13 0 L-7 11 Z" fill="url(#p1)"/>
+    <path d="M-12 -6 L2 2 L-12 10 Z" fill="url(#p2)" opacity="0.85"/>
+  </g>
+  <path d="M12 14 L70 14 L30 94 L12 94 Z" fill="#fff" opacity="0.06"/>
+</svg>

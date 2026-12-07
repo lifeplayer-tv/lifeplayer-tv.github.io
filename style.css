@@ -521,3 +521,34 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
   .wa-float-label { display: none; }
   .site-foot { padding-bottom: 84px; }
 }
+/* Carte « Disponible sur » v13 : logo + illustration d'appareil */
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.avail { padding: 26px 24px 24px; border-radius: 26px; border: 1px solid rgba(190, 140, 255, 0.45); background: linear-gradient(165deg, #3b1670 0%, #24103f 55%, #1a0b2e 100%); box-shadow: 0 0 0 1px rgba(150, 90, 255, 0.15), 0 0 40px rgba(140, 70, 255, 0.25), 0 30px 80px rgba(0, 0, 0, 0.5); }
+.avail-title { color: #f3ead8; font-size: 15px; letter-spacing: 0.22em; margin-bottom: 18px; }
+.logo-tiles { gap: 14px; }
+.logo-tile { flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; min-height: 118px; padding: 14px 10px 14px 16px; border-radius: 20px; background: linear-gradient(155deg, #ffffff 0%, #f3ecff 55%, #e6d9ff 100%); border: 2px solid #c9a8ff; box-shadow: 0 0 0 3px rgba(150, 90, 255, 0.18), 0 0 22px rgba(160, 100, 255, 0.35), inset 0 1px 0 #fff; overflow: hidden; }
+.logo-tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px rgba(150, 90, 255, 0.3), 0 0 30px rgba(170, 110, 255, 0.55), inset 0 1px 0 #fff; }
+.lt-text { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1 1 auto; }
+.logo-tile .lt-logo { width: 100%; max-width: 150px; height: 46px; object-fit: contain; object-position: left center; margin-left: -6px; }
+.logo-tile span { color: #3a1d6e; font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+.logo-tile em { font-size: 11px; padding: 2px 9px; box-shadow: 0 2px 6px rgba(200, 140, 0, 0.35); }
+.logo-tile .lt-art { flex: 0 0 auto; width: 46%; max-width: 128px; height: auto; filter: drop-shadow(0 8px 10px rgba(40, 10, 80, 0.25)); }
+.logo-tile.soon .lt-logo { opacity: 1; }
+.dl-box { border-radius: 18px; border: 1.5px dashed rgba(190, 140, 255, 0.55); background: rgba(20, 8, 38, 0.45); padding: 18px; }
+.dl-title { font-size: 19px; }
+.dl-code { border-radius: 14px; padding: 10px 10px 10px 16px; border-color: #5a3a8c; box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5); }
+.dl-code .mono { font-size: 15px; }
+.dl-code .btn-mini { padding: 9px 18px; font-size: 14px; font-weight: 800; border-radius: 10px; background: linear-gradient(180deg, #8a4fe0, #5a24b8); box-shadow: 0 4px 12px rgba(90, 36, 184, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.dl-link { color: var(--accent); font-size: 15px; }
+/* Bouton WhatsApp plus présent */
+.wa-float { height: 64px; padding: 0 26px 0 16px; font-size: 18px; gap: 12px; background: linear-gradient(180deg, #3ee87a 0%, #19b553 100%); color: #fff; border: 2px solid rgba(255, 255, 255, 0.35); text-shadow: 0 1px 2px rgba(0, 60, 20, 0.35); }
+.wa-float:hover { background: linear-gradient(180deg, #4ff08a 0%, #1fc25c 100%); color: #fff; }
+.wa-float svg { width: 36px; height: 36px; flex-basis: 36px; }
+@media (max-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .avail { max-width: 640px; } }
+@media (max-width: 600px) {
+  .logo-tiles { grid-template-columns: minmax(0, 1fr); }
+  .logo-tile { min-height: 104px; }
+  .logo-tile .lt-art { width: 40%; }
+}
+@media (max-width: 860px) { .wa-float { width: 60px; height: 60px; padding: 0; } .wa-float svg { width: 34px; height: 34px; } }
+.logo-tile .lt-logo { mix-blend-mode: multiply; }
