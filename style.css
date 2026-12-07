@@ -559,3 +559,9 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
 .tv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tv-mac { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: .5px; }
 .btn-small { padding: 8px 14px; font-size: 14px; cursor: pointer; }
+/* Page Confidentialité */
+.legal h2 { font-size: 19px; margin: 22px 0 8px; color: var(--accent); }
+.legal p, .legal li { line-height: 1.65; color: #ddd3ee; }
+.legal ul { padding-left: 20px; margin: 0; }
+.legal li { margin: 6px 0; }
+.legal a { color: var(--accent); }
