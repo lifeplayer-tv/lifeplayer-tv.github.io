@@ -5,661 +5,375 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Life Player · Panel</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<div class="wrap">
+<body class="admin">
+
+<!-- ================================================================ Connexion -->
+<div id="loginView" class="wrap hidden">
   <header class="top">
     <img src="logo.png" alt="">
     <div class="brand">Life <b>Player</b> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></div>
     <div class="spacer"></div>
-    <div id="who" class="who hidden"></div>
-    <button id="logout" class="ghost small hidden" data-i18n="logout">Se déconnecter</button>
     <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
   </header>
-
-  <!-- Connexion : formulaire à gauche, fonctionnement à droite, avertissement en bas -->
-  <div id="login" class="hidden">
-    <div class="login-grid">
-      <div class="card">
-        <h1 id="loginTitle" data-i18n="l_title">Connexion</h1>
-        <p class="help" id="loginHelp" data-i18n="l_help">Espace administrateur et revendeurs.</p>
-        <form id="loginForm">
-          <label for="email" data-i18n="l_email">E-mail</label>
-          <input id="email" type="email" autocomplete="username" required>
-          <label for="password" data-i18n="pass">Mot de passe</label>
-          <input id="password" type="password" autocomplete="current-password" minlength="8" required>
-          <button class="primary" type="submit" id="loginBtn" style="width: 100%; margin-top: 20px" data-i18n="l_login">Se connecter</button>
-          <p class="help" style="margin: 14px 0 0">
-            <a href="#" id="toggleSignup" data-i18n="l_to_signup">Pas encore de compte ? Créer un compte revendeur</a>
-          </p>
-          <div class="msg" id="loginMsg"></div>
-        </form>
-      </div>
-
-      <div class="card how">
-        <h2 data-i18n="l_how">Comment ça marche</h2>
-        <ol class="how-steps">
-          <li><span class="num">1</span><span data-i18n-html="l_how1_html"></span></li>
-          <li><span class="num">2</span><span data-i18n-html="l_how2_html"></span></li>
-          <li><span class="num">3</span><span data-i18n-html="l_how3_html"></span></li>
-        </ol>
-        <p class="help" style="margin: 0 0 14px" data-i18n="l_how_trial"></p>
-        <a href="./" class="how-link" data-i18n="l_client_page">Page client →</a>
-      </div>
+  <div class="login-grid">
+    <div class="card">
+      <h1 id="loginTitle" data-i18n="l_title">Connexion</h1>
+      <p class="help" id="loginHelp" data-i18n="l_help">Espace administrateur et revendeurs.</p>
+      <form id="loginForm">
+        <label for="email" data-i18n="l_email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password" data-i18n="pass">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <button class="primary" type="submit" id="loginBtn" style="width: 100%; margin-top: 20px" data-i18n="l_login">Se connecter</button>
+        <p class="help" style="margin: 14px 0 0"><a href="#" id="toggleSignup" data-i18n="l_to_signup"></a></p>
+        <div class="msg" id="loginMsg"></div>
+      </form>
     </div>
-    <p class="notice" data-i18n-html="notice_panel_html"></p>
+    <div class="card how">
+      <h2 data-i18n="l_how">Comment ça marche</h2>
+      <ol class="how-steps">
+        <li><span class="num">1</span><span data-i18n-html="l_how1_html"></span></li>
+        <li><span class="num">2</span><span data-i18n-html="l_how2_html"></span></li>
+        <li><span class="num">3</span><span data-i18n-html="l_how3_html"></span></li>
+      </ol>
+      <p class="help" style="margin: 0 0 14px" data-i18n="l_how_trial"></p>
+      <a href="./" class="how-link" data-i18n="l_client_page">Page client →</a>
+    </div>
   </div>
+  <p class="notice" data-i18n-html="notice_panel_html"></p>
+</div>
 
-  <!-- En attente / désactivé -->
-  <div id="waiting" class="card narrow hidden" style="margin: 40px auto; text-align: center">
+<!-- ================================================================ Compte en attente -->
+<div id="waitingView" class="wrap hidden">
+  <div class="card narrow" style="margin: 60px auto; text-align: center">
+    <img src="logo.png" alt="" style="height: 56px">
     <h1 data-i18n="w_title">Compte en attente</h1>
     <p class="help" id="waitingText"></p>
-  </div>
-
-  <!-- Panel -->
-  <div id="app" class="hidden">
-    <div class="stats" id="stats"></div>
-    <div class="tabs" id="tabs">
-      <button data-tab="devices" class="on" data-i18n="t_devices">Appareils</button>
-      <button data-tab="activate" data-i18n="t_activate">Activer une télé</button>
-      <button data-tab="resellers" class="admin-only" data-i18n="t_resellers">Revendeurs</button>
-      <button data-tab="history" data-i18n="t_history">Historique</button>
-      <button data-tab="reports" data-i18n="t_reports">Pannes signalées</button>
-      <button data-tab="settings" class="admin-only" data-i18n="t_settings">Réglages</button>
-    </div>
-
-    <section id="tab-devices" class="card">
-      <div class="row" style="margin-bottom: 14px">
-        <input id="search" data-i18n-ph="search" style="flex: 3 1 260px">
-        <select id="filter" style="flex: 1 1 160px">
-          <option value="" data-i18n="f_all">Tous les statuts</option>
-          <option value="active" data-i18n="f_active">Actifs</option>
-          <option value="trial" data-i18n="f_trial">En essai</option>
-          <option value="expired" data-i18n="f_expired">Expirés</option>
-          <option value="blocked" data-i18n="f_blocked">Bloqués</option>
-        </select>
-        <button class="ghost" id="reload" style="flex: 0 0 auto" data-i18n="refresh">⟳ Actualiser</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th>MAC</th><th data-i18n="h_status"></th><th data-i18n="h_expires"></th><th data-i18n="h_seen"></th>
-            <th data-i18n="h_playlist"></th><th class="admin-only" data-i18n="h_reseller"></th><th data-i18n="h_actions"></th>
-          </tr></thead>
-          <tbody id="devices"></tbody>
-        </table>
-      </div>
-      <div id="devicesEmpty" class="empty hidden" data-i18n="devices_empty"></div>
-    </section>
-
-    <section id="tab-activate" class="card hidden" style="max-width: 560px">
-      <h2 data-i18n="t_activate">Activer une télé</h2>
-      <p class="help" data-i18n="act_help"></p>
-      <form id="activateForm">
-        <label for="actMac" data-i18n="mac">Adresse MAC</label>
-        <input id="actMac" class="mono mac" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" required>
-        <label data-i18n="act_plan">Formule</label>
-        <div class="seg" id="planSeg">
-          <button type="button" data-plan="year" class="on" data-i18n="one_year">1 an</button>
-          <button type="button" data-plan="lifetime" data-i18n="lifetime">À vie</button>
-        </div>
-        <p class="help" id="costHelp" style="margin-top: 10px"></p>
-        <button class="primary" type="submit" data-i18n="act_btn">Activer</button>
-        <div class="msg" id="actMsg"></div>
-      </form>
-    </section>
-
-    <section id="tab-resellers" class="card hidden">
-      <h2 data-i18n="t_resellers">Revendeurs</h2>
-      <p class="help" data-i18n="res_help"></p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th data-i18n="l_email"></th><th data-i18n="res_role"></th><th data-i18n="res_credits"></th>
-            <th data-i18n="res_tvs"></th><th data-i18n="res_created"></th><th data-i18n="h_actions"></th>
-          </tr></thead>
-          <tbody id="resellers"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="tab-history" class="card hidden">
-      <h2 data-i18n="hist_title">Historique des activations</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th data-i18n="hist_date"></th><th>MAC</th><th data-i18n="hist_plan"></th><th data-i18n="res_credits"></th><th data-i18n="hist_by"></th>
-          </tr></thead>
-          <tbody id="history"></tbody>
-        </table>
-      </div>
-      <div id="historyEmpty" class="empty hidden" data-i18n="hist_empty"></div>
-    </section>
-
-    <section id="tab-reports" class="card hidden">
-      <h2 data-i18n="rep_title">Pannes signalées depuis les télés</h2>
-      <p class="muted" data-i18n="rep_help"></p>
-      <div class="toolbar" style="margin: 10px 0">
-        <label style="display:inline-flex;align-items:center;gap:8px;margin:0"><input type="checkbox" id="repShowDone" style="width:auto"> <span data-i18n="rep_show_done"></span></label>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th data-i18n="hist_date"></th><th data-i18n="rep_what"></th><th data-i18n="rep_category"></th><th data-i18n="rep_playlist"></th><th>MAC</th><th data-i18n="rep_reason"></th><th></th>
-          </tr></thead>
-          <tbody id="reports"></tbody>
-        </table>
-      </div>
-      <div id="reportsEmpty" class="empty hidden" data-i18n="rep_empty"></div>
-    </section>
-
-    <section id="tab-settings" class="card hidden" style="max-width: 560px">
-      <h2 data-i18n="t_settings">Réglages</h2>
-      <form id="settingsForm">
-        <label for="trialDays" data-i18n="set_trial"></label>
-        <input id="trialDays" type="number" min="0" max="365">
-        <div class="row">
-          <div><label for="cYear" data-i18n="set_year"></label><input id="cYear" type="number" min="0"></div>
-          <div><label for="cLife" data-i18n="set_life"></label><input id="cLife" type="number" min="0"></div>
-        </div>
-        <div style="margin-top: 18px"><button class="primary" type="submit" data-i18n="set_save">Enregistrer</button></div>
-        <div class="msg" id="setMsg"></div>
-      </form>
-    </section>
+    <button class="ghost" data-logout data-i18n="logout">Se déconnecter</button>
   </div>
 </div>
 
-<!-- Fenêtre playlist -->
-<dialog id="plDialog">
-  <h2><span data-i18n="pl_title">Playlists de</span> <span id="plMac" class="mono"></span></h2>
-  <div style="color:var(--muted);font-size:13px;margin-top:4px" data-i18n="pl_on_tv">Sur la télé</div>
-  <div id="plList" style="margin:6px 0 14px"></div>
-  <h3 style="margin:8px 0 2px" data-i18n="pl_add_title">Ajouter une playlist</h3>
-  <div style="color:var(--muted);font-size:13px" data-i18n="pl_add_help">Elle s'ajoute à celles de la télé (jusqu'à 5) et devient la playlist en cours.</div>
-  <label for="plName" data-i18n="c_pl_name">Nom de la playlist (facultatif)</label>
-  <input id="plName" maxlength="40" data-i18n-ph="c_pl_name_ph" placeholder="Ex. : Salon, Abonnement famille">
-  <div class="seg" id="plSeg">
-    <button type="button" data-type="m3u" class="on" data-i18n="m3u_link">Lien M3U</button>
-    <button type="button" data-type="xtream" data-i18n="xtream_codes">Codes Xtream</button>
-  </div>
-  <div id="plM3u">
-    <label for="plUrl" data-i18n="m3u_link">Lien M3U</label><input id="plUrl">
-    <label for="plEpg" data-i18n="pl_epg">Guide TV (facultatif)</label><input id="plEpg">
-  </div>
-  <div id="plXtream" class="hidden">
-    <label for="plServer" data-i18n="server">Serveur</label><input id="plServer" placeholder="http://example.com:8080">
-    <div class="row">
-      <div><label for="plUser" data-i18n="user">Identifiant</label><input id="plUser"></div>
-      <div><label for="plPass" data-i18n="pass">Mot de passe</label><input id="plPass"></div>
+<!-- ================================================================ Panel -->
+<div id="appView" class="layout hidden">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <img src="logo.png" alt="">
+      <div class="brand">Life <b>Player</b></div>
+      <button class="ghost small side-close" id="sideClose" aria-label="×">✕</button>
     </div>
-  </div>
+    <div class="credit-card" id="creditCard">
+      <div class="l" data-i18n="nav_credits_card">Crédits</div>
+      <div class="n" id="creditValue">0</div>
+    </div>
+    <nav id="nav">
+      <div class="nav-title" data-i18n="nav_customers">Clients</div>
+      <a data-page="dashboard"><span class="ico">◧</span><span data-i18n="p_dashboard">Tableau de bord</span></a>
+      <a data-page="customers"><span class="ico">☰</span><span data-i18n="p_customers">Clients</span></a>
+      <a data-page="check"><span class="ico">⌕</span><span data-i18n="p_check">Vérifier une MAC</span></a>
+      <a data-page="activity"><span class="ico">↻</span><span data-i18n="p_activity">Activité</span></a>
+      <a data-page="hosts"><span class="ico">⇄</span><span data-i18n="p_hosts">Changement d'hôte</span></a>
+      <a data-page="reports"><span class="ico">⚑</span><span data-i18n="p_reports">Pannes signalées</span><span class="nav-badge hidden" id="repBadge"></span></a>
+      <div class="nav-title" data-i18n="nav_credits">Crédits</div>
+      <a data-page="balance"><span class="ico">▤</span><span data-i18n="p_balance">Solde et historique</span></a>
+      <a data-page="transfer"><span class="ico">⇢</span><span data-i18n="p_transfer">Transférer des crédits</span></a>
+      <div class="nav-title admin-only" data-i18n="nav_admin">Administration</div>
+      <a data-page="resellers" class="admin-only"><span class="ico">♟</span><span data-i18n="p_resellers">Revendeurs</span></a>
+      <a data-page="settings" class="admin-only"><span class="ico">⚙</span><span data-i18n="p_settings">Réglages</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="who" id="who"></div>
+      <div class="row" style="gap: 8px; margin-top: 10px">
+        <div class="lang" style="flex: 0 0 auto"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+        <button class="ghost small" data-logout data-i18n="logout" style="flex: 1 1 auto">Se déconnecter</button>
+      </div>
+    </div>
+  </aside>
+  <div class="side-shade" id="sideShade"></div>
+
+  <main class="main">
+    <header class="main-head">
+      <button class="ghost small burger" id="burger" aria-label="Menu">☰</button>
+      <h1 id="pageTitle"></h1>
+      <div class="spacer"></div>
+      <a href="./" class="ghost-link" target="_blank" rel="noopener" data-i18n="l_client_page_short">Page client ↗</a>
+    </header>
+
+    <!-- ------------------------------------------------ Tableau de bord -->
+    <section class="page" id="page-dashboard">
+      <div class="stats" id="dashStats"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2 data-i18n="d_activations">Activations des 30 derniers jours</h2>
+          <div class="bars" id="dashBars"></div>
+          <div class="muted small" id="dashBarsNote"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="d_platforms">Appareils par système</h2>
+          <div id="dashPlatforms"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="d_expiring">Expirent dans les 7 jours</h2><a href="#" data-goto="customers" data-filter="soon" data-i18n="see_all">Tout voir →</a></div>
+          <div id="dashSoon"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="d_recent">Vues récemment</h2><a href="#" data-goto="customers" data-i18n="see_all">Tout voir →</a></div>
+          <div id="dashRecent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ Clients -->
+    <section class="page" id="page-customers">
+      <div class="toolbar">
+        <div class="search"><span>⌕</span><input id="search" data-i18n-ph="search_mac" autocomplete="off"></div>
+        <select id="platform" class="auto">
+          <option value="" data-i18n="pf_all">Tous les systèmes</option>
+          <option value="android">Android</option>
+          <option value="samsung">Samsung</option>
+          <option value="unknown" data-i18n="pf_unknown">Jamais connecté</option>
+        </select>
+        <button class="primary" id="btnActivate"><span>✓</span><span data-i18n="b_activate">Activer</span></button>
+        <button id="btnNew"><span>＋</span><span data-i18n="b_new_client">Nouveau client</span></button>
+        <button class="ghost" id="btnExport"><span>⤓</span><span data-i18n="b_export">Exporter</span></button>
+      </div>
+      <div class="toolbar">
+        <div class="pills" id="pills"></div>
+        <div class="spacer"></div>
+        <div class="seg" id="viewSeg">
+          <button type="button" data-view="list" class="on"><span>☰</span> <span data-i18n="v_list">Liste</span></button>
+          <button type="button" data-view="cards"><span>▦</span> <span data-i18n="v_cards">Cartes</span></button>
+        </div>
+      </div>
+      <div class="card flush" id="listWrap">
+        <div class="table-wrap">
+          <table class="clients">
+            <thead><tr>
+              <th data-i18n="h_device">Appareil</th>
+              <th data-i18n="h_note">Note</th>
+              <th data-i18n="h_subscription">Abonnement</th>
+              <th data-i18n="h_last_seen">Dernière connexion</th>
+              <th data-i18n="h_playlist">Playlist</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="clientRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cards hidden" id="clientCards"></div>
+      <div id="clientsEmpty" class="empty hidden"></div>
+    </section>
+
+    <!-- ------------------------------------------------ Vérifier une MAC -->
+    <section class="page" id="page-check">
+      <div class="card" style="max-width: 640px">
+        <p class="help" data-i18n="chk_help">Vérifiez l'état d'une télé avant de l'activer.</p>
+        <form id="checkForm" class="row" style="align-items: flex-end">
+          <div style="flex: 3 1 260px"><label for="chkMac" data-i18n="mac">Adresse MAC</label><input id="chkMac" class="mono mac" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" required></div>
+          <button class="primary" type="submit" style="flex: 0 0 auto" data-i18n="chk_btn">Vérifier</button>
+        </form>
+        <div id="chkResult"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ Activité -->
+    <section class="page" id="page-activity">
+      <div class="toolbar">
+        <div class="search"><span>⌕</span><input id="actSearch" data-i18n-ph="act_search" autocomplete="off"></div>
+        <select id="actType" class="auto">
+          <option value="" data-i18n="act_all">Toutes les actions</option>
+          <option value="activate" data-i18n="ev_activate">Activation</option>
+          <option value="playlist" data-i18n="act_f_playlist">Playlists</option>
+          <option value="block" data-i18n="act_f_block">Blocages</option>
+          <option value="credits" data-i18n="act_f_credits">Crédits</option>
+        </select>
+        <button class="ghost" id="actReload" data-i18n="refresh">⟳ Actualiser</button>
+      </div>
+      <div class="card flush">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="hist_date">Date</th><th data-i18n="h_action">Action</th><th>MAC</th><th data-i18n="h_detail">Détail</th><th class="admin-only" data-i18n="hist_by">Par</th></tr></thead>
+            <tbody id="actRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="actEmpty" class="empty hidden" data-i18n="act_empty">Aucune activité pour l'instant.</div>
+    </section>
+
+    <!-- ------------------------------------------------ Changement d'hôte -->
+    <section class="page" id="page-hosts">
+      <div class="card" style="max-width: 720px">
+        <p class="help" data-i18n="host_help">Votre fournisseur a changé d'adresse ? Remplacez l'ancien serveur par le nouveau dans toutes les playlists de vos télés, en une fois. Les télés appliquent le changement à leur prochaine connexion.</p>
+        <form id="hostForm">
+          <label for="hostOld" data-i18n="host_old">Ancien serveur</label>
+          <input id="hostOld" list="hostList" placeholder="ancien-serveur.com:8080" autocomplete="off" required>
+          <datalist id="hostList"></datalist>
+          <label for="hostNew" data-i18n="host_new">Nouveau serveur</label>
+          <input id="hostNew" placeholder="http://nouveau-serveur.com:8080" autocomplete="off" required>
+          <p class="help" id="hostPreview" style="margin-top: 12px"></p>
+          <button class="primary" type="submit" data-i18n="host_btn">Remplacer partout</button>
+          <div class="msg" id="hostMsg"></div>
+        </form>
+      </div>
+      <div class="card" style="max-width: 720px">
+        <h2 data-i18n="host_list">Serveurs utilisés par vos télés</h2>
+        <div id="hostTable"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ Pannes signalées -->
+    <section class="page" id="page-reports">
+      <p class="help" data-i18n="rep_help"></p>
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="repShowDone"> <span data-i18n="rep_show_done"></span></label>
+      </div>
+      <div class="card flush">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="hist_date"></th><th data-i18n="rep_what"></th><th data-i18n="rep_category"></th><th data-i18n="rep_playlist"></th><th>MAC</th><th data-i18n="rep_reason"></th><th></th></tr></thead>
+            <tbody id="repRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="repEmpty" class="empty hidden" data-i18n="rep_empty"></div>
+    </section>
+
+    <!-- ------------------------------------------------ Solde -->
+    <section class="page" id="page-balance">
+      <div class="stats" id="balStats"></div>
+      <div class="card flush">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="hist_date">Date</th><th class="admin-only" data-i18n="bal_account">Compte</th><th data-i18n="bal_op">Opération</th><th data-i18n="h_detail">Détail</th><th class="num" data-i18n="bal_delta">Crédits</th><th class="num" data-i18n="bal_after">Solde</th></tr></thead>
+            <tbody id="balRows"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="balEmpty" class="empty hidden" data-i18n="bal_empty">Aucun mouvement de crédits pour l'instant.</div>
+    </section>
+
+    <!-- ------------------------------------------------ Transfert -->
+    <section class="page" id="page-transfer">
+      <div class="card" style="max-width: 560px">
+        <p class="help" id="trHelp"></p>
+        <form id="trForm">
+          <label for="trEmail" data-i18n="tr_email">E-mail du revendeur</label>
+          <input id="trEmail" type="email" list="trList" autocomplete="off" required>
+          <datalist id="trList"></datalist>
+          <label for="trAmount" data-i18n="tr_amount">Nombre de crédits</label>
+          <input id="trAmount" type="number" min="1" max="100000" step="1" value="1" required>
+          <div style="margin-top: 18px"><button class="primary" type="submit" data-i18n="tr_btn">Transférer</button></div>
+          <div class="msg" id="trMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ Revendeurs -->
+    <section class="page" id="page-resellers">
+      <p class="help" data-i18n="res_help"></p>
+      <div class="card flush">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th data-i18n="l_email"></th><th data-i18n="res_role"></th><th class="num" data-i18n="res_credits"></th><th class="num" data-i18n="res_tvs"></th><th data-i18n="res_created"></th><th></th></tr></thead>
+            <tbody id="resRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ Réglages -->
+    <section class="page" id="page-settings">
+      <div class="card" style="max-width: 560px">
+        <form id="settingsForm">
+          <label for="trialDays" data-i18n="set_trial"></label>
+          <input id="trialDays" type="number" min="0" max="365">
+          <div class="row">
+            <div><label for="cYear" data-i18n="set_year"></label><input id="cYear" type="number" min="0"></div>
+            <div><label for="cLife" data-i18n="set_life"></label><input id="cLife" type="number" min="0"></div>
+          </div>
+          <div style="margin-top: 18px"><button class="primary" type="submit" data-i18n="set_save">Enregistrer</button></div>
+          <div class="msg" id="setMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <p class="notice" data-i18n-html="notice_panel_html"></p>
+  </main>
+</div>
+
+<!-- ================================================================ Menu « ⋯ » d'un client -->
+<div class="menu hidden" id="rowMenu"></div>
+
+<!-- ================================================================ Fenêtre : activer / nouveau client -->
+<dialog id="actDialog">
+  <h2 id="actTitle"></h2>
+  <form id="actForm" method="dialog">
+    <label for="actMac" data-i18n="mac">Adresse MAC</label>
+    <input id="actMac" class="mono mac" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" required>
+    <div id="actMacInfo" class="muted small" style="margin-top: 6px"></div>
+    <label data-i18n="act_plan">Formule</label>
+    <div class="seg" id="planSeg">
+      <button type="button" data-plan="year" class="on" data-i18n="one_year">1 an</button>
+      <button type="button" data-plan="lifetime" data-i18n="lifetime">À vie</button>
+    </div>
+    <p class="help" id="costHelp" style="margin: 10px 0 0"></p>
+    <div id="newExtra" class="hidden">
+      <label for="newNote" data-i18n="h_note">Note</label>
+      <input id="newNote" maxlength="200" data-i18n-ph="note_ph">
+      <label class="check" style="margin-top: 14px"><input type="checkbox" id="newWithPl"> <span data-i18n="new_with_pl">Envoyer aussi une playlist</span></label>
+      <div id="newPl" class="hidden"></div>
+    </div>
+    <div class="row" style="margin-top: 18px">
+      <button class="primary" type="submit" id="actSubmit" data-i18n="act_btn">Activer</button>
+      <button class="ghost" type="button" data-close data-i18n="pl_close">Fermer</button>
+    </div>
+    <div class="msg" id="actMsg"></div>
+  </form>
+</dialog>
+
+<!-- ================================================================ Fenêtre : playlists d'une télé -->
+<dialog id="plDialog" class="wide">
+  <h2><span data-i18n="pl_title">Playlists de</span> <span id="plMac" class="mono"></span></h2>
+  <div class="muted small" id="plSeen"></div>
+  <div id="plList" class="pl-list"></div>
+  <h3 id="plFormTitle" data-i18n="pl_add_title">Ajouter une playlist</h3>
+  <div class="muted small" id="plFormHelp"></div>
+  <div id="plForm"></div>
   <div class="row" style="margin-top: 18px">
-    <button class="primary" id="plSave" data-i18n="pl_send">Envoyer à la télé</button>
-    <button class="danger" id="plClear" data-i18n="pl_remove">Retirer</button>
-    <button class="ghost" id="plClose" data-i18n="pl_close">Fermer</button>
+    <button class="primary" id="plSave" data-i18n="pl_send">Ajouter à la télé</button>
+    <button class="ghost hidden" id="plCancelEdit" data-i18n="pl_cancel_edit">Annuler la modification</button>
+    <button class="danger hidden" id="plClear" data-i18n="pl_remove">Annuler l'envoi</button>
+    <button class="ghost" data-close data-i18n="pl_close">Fermer</button>
   </div>
   <div class="msg" id="plMsg"></div>
 </dialog>
 
-<script src="i18n.js?v=10"></script>
+<!-- Modèle du formulaire de playlist (copié dans les fenêtres) -->
+<template id="plTpl">
+  <label data-i18n="c_pl_name">Nom de la playlist (facultatif)</label>
+  <input data-f="name" maxlength="40" data-i18n-ph="c_pl_name_ph">
+  <div class="seg" data-f="seg" style="margin-top: 14px">
+    <button type="button" data-type="m3u" class="on" data-i18n="m3u_link">Lien M3U</button>
+    <button type="button" data-type="xtream" data-i18n="xtream_codes">Codes Xtream</button>
+  </div>
+  <div data-f="m3u">
+    <label data-i18n="m3u_link">Lien M3U</label><input data-f="url" autocomplete="off">
+    <label data-i18n="pl_epg">Guide TV (facultatif)</label><input data-f="epg" autocomplete="off">
+  </div>
+  <div data-f="xtream" class="hidden">
+    <label data-i18n="server">Serveur</label><input data-f="server" placeholder="http://example.com:8080" autocomplete="off">
+    <div class="row">
+      <div><label data-i18n="user">Identifiant</label><input data-f="user" autocomplete="off"></div>
+      <div><label data-i18n="pass">Mot de passe</label><input data-f="pass" autocomplete="off"></div>
+    </div>
+  </div>
+</template>
+
+<script src="i18n.js?v=11"></script>
+<script src="admin-i18n.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=3"></script>
-<script>
-const $ = (id) => document.getElementById(id);
-const { t } = I18N;
-const cfg = window.LIFE_CONFIG || {};
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmtDate = (d) => d ? new Date(d).toLocaleDateString(I18N.locale()) : "—";
-const fmtAgo = (d) => I18N.ago(d ? new Date(d).getTime() : 0);
-function msg(id, text, ok) { const m = $(id); m.textContent = text; m.className = "msg show " + (ok ? "ok" : "err"); }
-function macInput(el) {
-  el.addEventListener("input", () => {
-    const hex = el.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
-    el.value = hex.match(/.{1,2}/g)?.join(":") ?? "";
-  });
-}
-
-if (!cfg.url || !cfg.anonKey) {
-  document.body.innerHTML = `<div class="wrap narrow"><div class="card" style="margin-top:40px"><p class="help">${t("not_configured")}</p></div></div>`;
-  throw new Error("config manquante");
-}
-const sb = supabase.createClient(cfg.url, cfg.anonKey);
-
-let me = null, settings = null, devices = [], profiles = {}, signup = false, plan = "year";
-
-function deviceStatus(d) {
-  const now = Date.now();
-  if (d.blocked) return "blocked";
-  if (d.lifetime) return "active";
-  if (d.expires_at && new Date(d.expires_at) > now) return "active";
-  if (new Date(d.trial_ends) > now) return "trial";
-  return "expired";
-}
-const statusLabel = (s) => t("st_" + s);
-const roleLabel = (r) => t("r_" + r);
-
-// ------------------------------------------------------------ Langue
-function renderLoginTexts() {
-  $("loginTitle").textContent = t(signup ? "l_signup_title" : "l_title");
-  $("loginBtn").textContent = t(signup ? "l_signup" : "l_login");
-  $("toggleSignup").textContent = t(signup ? "l_to_login" : "l_to_signup");
-  $("loginHelp").textContent = t(signup ? "l_signup_help" : "l_help");
-}
-document.addEventListener("langchange", () => {
-  renderLoginTexts();
-  if (!me) return;
-  renderWho();
-  if (me.role === "pending" || me.role === "disabled") $("waitingText").textContent = t(me.role === "pending" ? "w_pending" : "w_disabled");
-  updateCost();
-  renderStats();
-  renderDevices();
-  if (!$("tab-resellers").classList.contains("hidden")) loadResellers();
-  if (!$("tab-history").classList.contains("hidden")) loadHistory();
-  if (!$("tab-reports").classList.contains("hidden")) loadReports();
-});
-
-// ------------------------------------------------------------ Connexion
-$("toggleSignup").addEventListener("click", (e) => {
-  e.preventDefault();
-  signup = !signup;
-  renderLoginTexts();
-  $("password").autocomplete = signup ? "new-password" : "current-password";
-});
-
-$("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const email = $("email").value.trim(), password = $("password").value;
-  $("loginBtn").disabled = true;
-  try {
-    if (signup) {
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) throw error;
-      if (!data.session) return msg("loginMsg", t("l_created"), true);
-    } else {
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-    }
-    await start();
-  } catch (err) {
-    const m = err.message || String(err);
-    msg("loginMsg", /Invalid login/i.test(m) ? t("l_bad") : /not confirmed/i.test(m) ? t("l_unconfirmed") : m, false);
-  } finally {
-    $("loginBtn").disabled = false;
-  }
-});
-
-$("logout").addEventListener("click", async () => { await sb.auth.signOut(); location.reload(); });
-
-// ------------------------------------------------------------ Démarrage
-function renderWho() {
-  $("who").innerHTML = `<b>${esc(me.email)}</b> · ${roleLabel(me.role)}` +
-    (me.role === "reseller" ? ` · <b style="color:var(--accent)">${esc(I18N.credits(me.credits))}</b>` : "");
-}
-
-async function start() {
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) { $("login").classList.remove("hidden"); renderLoginTexts(); return; }
-  $("login").classList.add("hidden");
-  const { data: prof, error } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
-  if (error || !prof) { msg("loginMsg", t("l_no_profile"), false); $("login").classList.remove("hidden"); return; }
-  me = prof;
-  renderWho();
-  $("who").classList.remove("hidden");
-  $("logout").classList.remove("hidden");
-  if (me.role === "pending" || me.role === "disabled") {
-    $("waitingText").textContent = t(me.role === "pending" ? "w_pending" : "w_disabled");
-    $("waiting").classList.remove("hidden");
-    return;
-  }
-  document.querySelectorAll(".admin-only").forEach((el) => el.classList.toggle("hidden", me.role !== "admin"));
-  $("app").classList.remove("hidden");
-  const { data: s } = await sb.from("settings").select("*").single();
-  settings = s;
-  updateCost();
-  await loadDevices();
-}
-
-// ------------------------------------------------------------ Onglets
-document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section[id^=tab-]").forEach((s) => s.classList.toggle("hidden", s.id !== "tab-" + b.dataset.tab));
-  if (b.dataset.tab === "resellers") loadResellers();
-  if (b.dataset.tab === "history") loadHistory();
-  if (b.dataset.tab === "reports") loadReports();
-  if (b.dataset.tab === "settings") fillSettings();
-}));
-
-// ------------------------------------------------------------ Appareils
-async function loadProfiles() {
-  if (me.role !== "admin") return;
-  const { data } = await sb.from("profiles").select("*").order("created_at");
-  profiles = Object.fromEntries((data || []).map((p) => [p.id, p]));
-}
-
-function renderStats() {
-  const count = (s) => devices.filter((d) => deviceStatus(d) === s).length;
-  $("stats").innerHTML = [
-    [devices.length, t("s_tvs")], [count("active"), t("s_active")], [count("trial"), t("s_trial")],
-    [count("expired") + count("blocked"), t("s_expired")],
-    ...(me.role === "reseller" ? [[me.credits, t("s_credits")]] : []),
-  ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
-}
-
-async function loadDevices() {
-  await loadProfiles();
-  const { data, error } = await sb.from("devices").select("*").order("last_seen", { ascending: false, nullsFirst: false });
-  if (error) return alert(error.message);
-  devices = data || [];
-  renderStats();
-  renderDevices();
-}
-
-function playlistLabel(p) {
-  if (!p) return '<span style="color:var(--muted)">—</span>';
-  try {
-    const raw = p.type === "xtream" ? p.server : p.url;
-    const host = new URL(/^https?:/.test(raw) ? raw : "http://" + raw).host;
-    return p.name ? "<b>" + esc(p.name) + "</b> · " + esc(host) : esc((p.type === "xtream" ? "Xtream · " : "M3U · ") + host);
-  } catch { return p.type === "xtream" ? "Xtream" : "M3U"; }
-}
-
-// Identité d'une playlist (sans son nom ni la liste jointe) pour comparer
-function plKey(p) {
-  if (!p) return "";
-  return p.type === "xtream" ? ["x", p.server, p.user, p.pass].join("|") : ["m", p.url].join("|");
-}
-// Playlists enregistrées sur la télé (la télé envoie la playlist en cours + la liste complète)
-function tvPlaylists(d) {
-  const cur = d.tv_playlist;
-  if (!cur) return [];
-  return Array.isArray(cur.list) && cur.list.length ? cur.list : [cur];
-}
-// Une playlist envoyée depuis le site que la télé n'a pas encore prise
-function isWaiting(d) {
-  if (!d.playlist) return false;
-  const sentAt = d.playlist_at ? new Date(d.playlist_at) : null;
-  const tvAt = d.tv_playlist_at ? new Date(d.tv_playlist_at) : null;
-  const known = tvPlaylists(d).some((p) => plKey(p) === plKey(d.playlist));
-  return !known && (!tvAt || sentAt > tvAt);
-}
-// Cellule du tableau : playlist en cours (+ nombre d'autres), et celle en attente
-function playlistCell(d) {
-  const all = tvPlaylists(d);
-  if (!all.length && !d.playlist) return playlistLabel(null);
-  let html = d.tv_playlist ? playlistLabel(d.tv_playlist) : `<span style="color:var(--muted)">${esc(t("none_on_tv"))}</span>`;
-  if (all.length > 1) html += ` <span class="badge" title="${esc(all.map((p) => p.name || p.url || p.server || "").join("\n"))}">+${all.length - 1}</span>`;
-  if (isWaiting(d)) html += `<div style="color:var(--accent);font-size:12px">${t("sent_waiting", { p: playlistLabel(d.playlist) })}</div>`;
-  return html;
-}
-
-function renderDevices() {
-  if (!me) return;
-  const q = $("search").value.trim().toLowerCase();
-  const f = $("filter").value;
-  const list = devices.filter((d) => (!f || deviceStatus(d) === f) &&
-    (!q || d.mac.toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q)));
-  $("devicesEmpty").classList.toggle("hidden", list.length > 0);
-  $("devices").innerHTML = list.map((d) => {
-    const st = deviceStatus(d);
-    const exp = d.lifetime ? t("lifetime") : fmtDate(d.expires_at && new Date(d.expires_at) > new Date(d.trial_ends) ? d.expires_at : d.trial_ends);
-    const owner = profiles[d.owner]?.email || (d.owner ? "?" : "—");
-    return `<tr data-mac="${esc(d.mac)}">
-      <td><span class="mono">${esc(d.mac)}</span>${d.note ? `<div style="color:var(--muted);font-size:12px">${esc(d.note)}</div>` : ""}</td>
-      <td><span class="badge b-${st}">${esc(statusLabel(st))}</span></td>
-      <td>${esc(exp)}</td>
-      <td title="${esc(d.app_version || "")}">${esc(fmtAgo(d.last_seen))}</td>
-      <td>${playlistCell(d)}</td>
-      <td class="admin-only ${me.role === "admin" ? "" : "hidden"}">${esc(owner)}</td>
-      <td><div class="actions">
-        <button class="small primary" data-act="year">${t("a_year")}</button>
-        <button class="small" data-act="lifetime">${t("a_lifetime")}</button>
-        <button class="small" data-act="playlist">${t("a_playlist")}</button>
-        <button class="small" data-act="note">${t("a_note")}</button>
-        <button class="small ${d.blocked ? "" : "danger"}" data-act="block">${t(d.blocked ? "a_unblock" : "a_block")}</button>
-        <button class="small ghost" data-act="code" title="${esc(t("a_code_tip"))}">${t("a_code")}</button>
-        ${me.role === "admin" ? `<button class="small ghost" data-act="delete">${t("a_delete")}</button>` : ""}
-      </div></td></tr>`;
-  }).join("");
-}
-$("search").addEventListener("input", renderDevices);
-$("filter").addEventListener("change", renderDevices);
-$("reload").addEventListener("click", loadDevices);
-
-async function rpc(name, args) {
-  const { data, error } = await sb.rpc(name, args);
-  if (error) throw new Error(I18N.serverError(error.message));
-  return data;
-}
-
-async function refreshMe() {
-  const { data } = await sb.from("profiles").select("*").eq("id", me.id).single();
-  if (data) { me = data; renderWho(); updateCost(); }
-}
-
-$("devices").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-act]");
-  if (!btn) return;
-  const mac = btn.closest("tr").dataset.mac;
-  const d = devices.find((x) => x.mac === mac);
-  try {
-    switch (btn.dataset.act) {
-      case "year":
-      case "lifetime": {
-        const planText = t(btn.dataset.act === "year" ? "plan_year" : "plan_lifetime");
-        const cost = me.role === "admin" ? 0 : (btn.dataset.act === "year" ? settings.credits_year : settings.credits_lifetime);
-        const q = cost ? t("q_activate_cost", { mac, plan: planText, cost: I18N.credits(cost) }) : t("q_activate", { mac, plan: planText });
-        if (!confirm(q)) return;
-        await rpc("panel_activate", { p_mac: mac, p_plan: btn.dataset.act });
-        await refreshMe();
-        break;
-      }
-      case "block":
-        if (!confirm(t(d.blocked ? "q_unblock" : "q_block", { mac }))) return;
-        await rpc("panel_set_blocked", { p_mac: mac, p_blocked: !d.blocked });
-        break;
-      case "note": {
-        const note = prompt(t("q_note"), d.note || "");
-        if (note === null) return;
-        await rpc("panel_set_note", { p_mac: mac, p_note: note });
-        break;
-      }
-      case "code":
-        if (!confirm(t("q_code", { mac }))) return;
-        await rpc("panel_reset_code", { p_mac: mac });
-        break;
-      case "delete":
-        if (!confirm(t("q_delete", { mac }))) return;
-        await rpc("panel_delete_device", { p_mac: mac });
-        break;
-      case "playlist":
-        return openPlaylist(d);
-    }
-    await loadDevices();
-  } catch (err) { alert(err.message); }
-});
-
-// ------------------------------------------------------------ Playlist
-let plType = "m3u", plDevice = null;
-function setPlType(type) {
-  plType = type;
-  document.querySelectorAll("#plSeg button").forEach((x) => x.classList.toggle("on", x.dataset.type === type));
-  $("plM3u").classList.toggle("hidden", type !== "m3u");
-  $("plXtream").classList.toggle("hidden", type !== "xtream");
-}
-document.querySelectorAll("#plSeg button").forEach((b) => b.addEventListener("click", () => setPlType(b.dataset.type)));
-function openPlaylist(d) {
-  plDevice = d;
-  $("plMac").textContent = d.mac;
-  // Playlists déjà sur la télé (la playlist en cours est signalée)
-  const all = tvPlaylists(d);
-  const curKey = plKey(d.tv_playlist);
-  $("plList").innerHTML = all.length
-    ? all.map((p) => `<div style="padding:3px 0">• ${playlistLabel(p)}${plKey(p) === curKey ? ` <span class="badge b-active">${esc(t("c_current"))}</span>` : ""}</div>`).join("")
-    : `<span style="color:var(--muted)">${esc(t("none_on_tv"))}</span>`;
-  if (isWaiting(d)) $("plList").innerHTML += `<div style="color:var(--accent);font-size:12px">${t("sent_waiting", { p: playlistLabel(d.playlist) })}</div>`;
-  $("plClear").classList.toggle("hidden", !isWaiting(d));
-  // Formulaire vide : on ajoute une nouvelle playlist
-  setPlType("m3u");
-  ["plName", "plUrl", "plEpg", "plServer", "plUser", "plPass"].forEach((id) => { $(id).value = ""; });
-  $("plMsg").className = "msg";
-  $("plDialog").showModal();
-}
-$("plClose").addEventListener("click", () => $("plDialog").close());
-$("plSave").addEventListener("click", async () => {
-  let p;
-  if (plType === "m3u") p = { type: "m3u", url: $("plUrl").value.trim(), epg: $("plEpg").value.trim() || null };
-  else {
-    let server = $("plServer").value.trim();
-    if (server && !/^https?:\/\//i.test(server)) server = "http://" + server;
-    p = { type: "xtream", server, user: $("plUser").value.trim(), pass: $("plPass").value.trim() };
-  }
-  // Nom affiché sur la télé à la place de l'adresse du lien (facultatif)
-  const plName = $("plName").value.trim().slice(0, 40);
-  if (plName) p.name = plName;
-  try {
-    await rpc("panel_set_playlist", { p_mac: plDevice.mac, p_playlist: p });
-    msg("plMsg", t("pl_sent"), true);
-    loadDevices();
-  } catch (err) { msg("plMsg", err.message, false); }
-});
-$("plClear").addEventListener("click", async () => {
-  if (!confirm(t("pl_q_remove"))) return;
-  try { await rpc("panel_set_playlist", { p_mac: plDevice.mac, p_playlist: null }); $("plDialog").close(); loadDevices(); }
-  catch (err) { msg("plMsg", err.message, false); }
-});
-
-// ------------------------------------------------------------ Activer
-macInput($("actMac"));
-document.querySelectorAll("#planSeg button").forEach((b) => b.addEventListener("click", () => {
-  plan = b.dataset.plan;
-  document.querySelectorAll("#planSeg button").forEach((x) => x.classList.toggle("on", x === b));
-  updateCost();
-}));
-function updateCost() {
-  if (!settings || !me) return;
-  const cost = plan === "year" ? settings.credits_year : settings.credits_lifetime;
-  $("costHelp").textContent = me.role === "admin" ? t("act_free") : t("act_cost", { cost: I18N.credits(cost), left: me.credits });
-}
-$("activateForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const mac = $("actMac").value.trim();
-  if (!/^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/.test(mac)) return msg("actMsg", t("act_bad_mac"), false);
-  try {
-    const st = await rpc("panel_activate", { p_mac: mac, p_plan: plan });
-    msg("actMsg", st.lifetime ? t("act_done_life", { mac })
-      : t("act_done_until", { mac, date: new Date(st.expires * 1000).toLocaleDateString(I18N.locale()) }), true);
-    $("actMac").value = "";
-    await refreshMe();
-    loadDevices();
-  } catch (err) { msg("actMsg", err.message, false); }
-});
-
-// ------------------------------------------------------------ Revendeurs
-async function loadResellers() {
-  await loadProfiles();
-  const owned = {};
-  devices.forEach((d) => { if (d.owner) owned[d.owner] = (owned[d.owner] || 0) + 1; });
-  const list = Object.values(profiles);
-  $("resellers").innerHTML = list.map((p) => `<tr data-id="${p.id}">
-    <td>${esc(p.email)}</td>
-    <td><span class="badge b-${p.role}">${esc(roleLabel(p.role))}</span></td>
-    <td><b>${p.role === "admin" ? "∞" : p.credits}</b></td>
-    <td>${owned[p.id] || 0}</td>
-    <td>${fmtDate(p.created_at)}</td>
-    <td>${p.id === me.id ? `<span style="color:var(--muted)">${t("res_you")}</span>` : `<div class="actions">
-      ${p.role !== "reseller" ? `<button class="small primary" data-act="approve">${t("res_approve")}</button>` : ""}
-      <button class="small" data-act="credits">${t("res_add")}</button>
-      <button class="small" data-act="remove">${t("res_remove")}</button>
-      ${p.role !== "disabled" ? `<button class="small danger" data-act="disable">${t("res_disable")}</button>` : ""}
-    </div>`}</td></tr>`).join("");
-}
-$("resellers").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-act]");
-  if (!btn) return;
-  const p = profiles[btn.closest("tr").dataset.id];
-  try {
-    if (btn.dataset.act === "approve") await rpc("panel_update_reseller", { p_id: p.id, p_role: "reseller", p_add_credits: 0 });
-    if (btn.dataset.act === "disable") {
-      if (!confirm(t("res_q_disable", { email: p.email }))) return;
-      await rpc("panel_update_reseller", { p_id: p.id, p_role: "disabled", p_add_credits: 0 });
-    }
-    if (btn.dataset.act === "credits" || btn.dataset.act === "remove") {
-      const n = parseInt(prompt(t(btn.dataset.act === "credits" ? "res_q_add" : "res_q_remove"), "10"), 10);
-      if (!n || n < 0) return;
-      await rpc("panel_update_reseller", { p_id: p.id, p_role: p.role === "admin" ? "reseller" : p.role, p_add_credits: btn.dataset.act === "credits" ? n : -n });
-    }
-    loadResellers();
-  } catch (err) { alert(err.message); }
-});
-
-// ------------------------------------------------------------ Historique
-async function loadHistory() {
-  await loadProfiles();
-  const { data } = await sb.from("activations").select("*").order("at", { ascending: false }).limit(300);
-  const list = data || [];
-  $("historyEmpty").classList.toggle("hidden", list.length > 0);
-  $("history").innerHTML = list.map((a) => `<tr>
-    <td>${new Date(a.at).toLocaleString(I18N.locale())}</td>
-    <td class="mono">${esc(a.mac)}</td>
-    <td>${t(a.plan === "year" ? "one_year" : "lifetime")}</td>
-    <td>${a.credits}</td>
-    <td>${esc(profiles[a.by_user]?.email || (a.by_user === me.id ? me.email : "—"))}</td></tr>`).join("");
-}
-
-// ------------------------------------------------------------ Pannes signalées
-async function loadReports() {
-  let q = sb.from("reports").select("*").order("created_at", { ascending: false }).limit(300);
-  if (!$("repShowDone").checked) q = q.eq("done", false);
-  const { data, error } = await q;
-  if (error) {   // table pas encore créée (mise à jour 5 de la base non appliquée)
-    $("reports").innerHTML = "";
-    $("reportsEmpty").textContent = t("rep_not_ready");
-    $("reportsEmpty").classList.remove("hidden");
-    return;
-  }
-  const list = data || [];
-  $("reportsEmpty").textContent = t("rep_empty");
-  $("reportsEmpty").classList.toggle("hidden", list.length > 0);
-  $("reports").innerHTML = list.map((r) => `<tr data-id="${r.id}" style="${r.done ? "opacity:.55" : ""}">
-    <td>${new Date(r.created_at).toLocaleString(I18N.locale())}</td>
-    <td><b>${esc(r.title)}</b><div class="muted">${t(r.kind === "live" ? "rep_k_live" : r.kind === "episode" ? "rep_k_episode" : "rep_k_movie")}</div></td>
-    <td>${esc(r.category || "—")}</td>
-    <td>${esc(r.playlist || "—")}</td>
-    <td class="mono">${esc(r.mac)}</td>
-    <td class="muted" style="max-width:320px">${esc(r.reason || "")}</td>
-    <td><button class="small ghost" data-done="${r.done ? "0" : "1"}">${t(r.done ? "rep_reopen" : "rep_mark_done")}</button></td></tr>`).join("");
-}
-$("repShowDone").addEventListener("change", loadReports);
-$("reports").addEventListener("click", async (e) => {
-  const btn = e.target.closest("button[data-done]");
-  if (!btn) return;
-  try {
-    await rpc("panel_report_done", { p_id: +btn.closest("tr").dataset.id, p_done: btn.dataset.done === "1" });
-    loadReports();
-  } catch (err) { alert(err.message); }
-});
-
-// ------------------------------------------------------------ Réglages
-function fillSettings() {
-  $("trialDays").value = settings.trial_days;
-  $("cYear").value = settings.credits_year;
-  $("cLife").value = settings.credits_lifetime;
-}
-$("settingsForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  try {
-    await rpc("panel_update_settings", {
-      p_trial_days: +$("trialDays").value, p_credits_year: +$("cYear").value, p_credits_lifetime: +$("cLife").value,
-    });
-    const { data } = await sb.from("settings").select("*").single();
-    settings = data;
-    updateCost();
-    msg("setMsg", t("set_saved"), true);
-  } catch (err) { msg("setMsg", err.message, false); }
-});
-
-start();
-</script>
+<script src="admin.js?v=1"></script>
 </body>
 </html>

@@ -453,6 +453,12 @@
       if (m < 1440) return t("ago_h", { n: Math.round(m / 60) });
       return t("ago_d", { n: Math.round(m / 1440) });
     },
+    /** Ajoute des textes (ex. ceux du panel, dans admin-i18n.js) : { fr: {...}, en: {...} } */
+    add(dict, serverEn) {
+      for (const l in dict) Object.assign(DICT[l] || (DICT[l] = {}), dict[l]);
+      if (serverEn) Object.assign(SERVER_EN, serverEn);
+      apply();
+    },
     serverError(msg) { return lang === "en" ? (SERVER_EN[msg] || msg) : msg; },
     /** Vrai si le message vient du panel et est rédigé pour le client (sinon : erreur technique à ne pas montrer). */
     isServerMessage(msg) { return Object.prototype.hasOwnProperty.call(SERVER_EN, msg); },
