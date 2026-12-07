@@ -7,6 +7,7 @@ window.SITE_TEXTS = {
     f_tagline: "Votre lecteur multimédia, tout simplement intelligent.",
     f_pages: "Pages", f_resellers: "Revendeurs", f_become: "Devenir revendeur", f_login: "Se connecter au panel",
     f_rights: "© {y} Life Player. Tous droits réservés.",
+    f_pages: "Pages", f_resellers: "Revendeurs", f_panel: "Se connecter au panel", f_become: "Devenir revendeur",
     f_notice: "Life Player est uniquement un lecteur multimédia. Il ne fournit, n'héberge ni ne vend aucune chaîne ni aucun contenu : chaque utilisateur ajoute la playlist qu'il possède légalement.",
 
     // Accueil : en-tête de page
@@ -129,6 +130,7 @@ window.SITE_TEXTS = {
     f_tagline: "Your media player, simply smart.",
     f_pages: "Pages", f_resellers: "Resellers", f_become: "Become a reseller", f_login: "Sign in to the panel",
     f_rights: "© {y} Life Player. All rights reserved.",
+    f_pages: "Pages", f_resellers: "Resellers", f_panel: "Sign in to the panel", f_become: "Become a reseller",
     f_notice: "Life Player is only a media player. It does not provide, host or sell any channel or content: each user adds a playlist they legally own.",
 
     h_badge: "Media player · no content included",

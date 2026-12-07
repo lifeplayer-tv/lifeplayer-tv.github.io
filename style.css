@@ -604,3 +604,74 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
   .login-card input { height: 60px; font-size: 20px; }
   .login-card .login-btn { height: 64px; font-size: 24px; }
 }
+/* v17 — Page Activation (maquette) */
+.act-page .page-head h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 6px; }
+.act-page .page-head .sec-sub { max-width: 640px; margin: 0 auto; color: #d9c8ec; font-size: 17px; }
+.act-page .act-grid { gap: 26px; margin-top: 30px; }
+.act-card { position: relative; padding: 28px 32px 30px; border-radius: 22px; border: 1.5px solid rgba(190, 120, 255, 0.4);
+  background: linear-gradient(160deg, #3d1b52 0%, #2a1238 55%, #22102e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 26px rgba(160, 90, 255, 0.18), 0 22px 50px rgba(0, 0, 0, 0.5); }
+.act-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.act-head h2 { margin: 6px 0 8px; font-size: 30px; color: #f6ecd9; }
+.act-sub { margin: 0; color: #e0d2ef; font-size: 16px; }
+.act-art { width: 138px; flex: 0 0 138px; height: auto; margin: -8px -6px 0 0; }
+.act-art.act-key { width: 132px; flex-basis: 132px; margin-top: -4px; }
+.act-card label { color: #fff; font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+.act-fields { gap: 18px; }
+.act-fields .act-code { flex: 0 1 210px; }
+.act-card input { height: 52px; border-radius: 10px; font-size: 17px; letter-spacing: 1px; background: rgba(14, 5, 22, 0.7); border: 1.5px solid rgba(160, 110, 210, 0.35); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5); color: #fff; }
+.act-card input:focus { outline: none; border-color: var(--accent); }
+.act-status { margin-top: 18px; border-radius: 10px; background: rgba(14, 5, 22, 0.55); border: 1.5px solid rgba(160, 110, 210, 0.35); padding: 14px 18px; }
+.act-status-label { color: #fff; font-size: 16px; }
+.act-status .muted { color: #e0d2ef; }
+.act-steps { gap: 16px; margin: 0 0 18px; }
+.act-steps li { color: #ece2f7; font-size: 16.5px; }
+.act-steps b, .act-steps strong { color: #fff; }
+.act-steps .num { flex: 0 0 30px; height: 30px; font-size: 15px; background: linear-gradient(180deg, #ffe08a, #f2b630); box-shadow: 0 0 0 3px rgba(255, 200, 60, 0.18); }
+.act-note { margin: 0; color: #d4c4e6; font-size: 14.5px; }
+.act-plans-title { margin-top: 50px; font-size: clamp(32px, 4vw, 46px); }
+.act-plans { gap: 22px; margin: 24px 0 56px; }
+.act-plans .plan { padding: 26px 30px 28px; border-radius: 20px; border: 1.5px solid rgba(190, 120, 255, 0.35);
+  background: linear-gradient(160deg, #3b1a50 0%, #27113a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 20px 44px rgba(0, 0, 0, 0.45); transform: none; }
+.act-plans .plan.best { border: 2px solid #e8b54a; box-shadow: 0 0 26px rgba(232, 181, 74, 0.25), 0 20px 44px rgba(0, 0, 0, 0.45); background: linear-gradient(160deg, #46224a 0%, #2b1336 100%); }
+.act-plans .plan-name { font-size: 28px; color: #f6ecd9; padding-right: 90px; }
+.act-plans .plan p { color: #e0d2ef; font-size: 15.5px; padding-right: 90px; margin-bottom: 14px; }
+.plan-ico { position: absolute; top: 24px; right: 24px; width: 74px; height: auto; }
+.plan-ico-wide { width: 100px; top: 32px; }
+.act-plans .plan-amount b { font-size: 32px; }
+.act-plans .plan-price { color: var(--accent); font-size: 16px; font-weight: 800; }
+.act-plans .plan .btn { align-self: flex-start; padding: 12px 26px; border-radius: 12px; font-size: 17px; font-weight: 800; color: #fff;
+  background: linear-gradient(180deg, #4a2468, #2e1444); border: 1.5px solid rgba(190, 120, 255, 0.5); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+.act-plans .plan .btn:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 900px) {
+  .act-page .act-grid { grid-template-columns: minmax(0, 1fr); }
+  .act-plans { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .act-card { padding: 22px 18px 24px; }
+  .act-art { width: 96px; flex-basis: 96px; }
+  .act-head h2 { font-size: 24px; }
+  .act-fields { flex-direction: column; }
+  .act-fields > *, .act-fields .act-code { flex: 0 0 auto; width: 100%; }
+  .act-plans .plan { padding: 22px 20px; }
+  .plan-ico { width: 58px; right: 18px; } .plan-ico-wide { width: 78px; }
+}
+
+/* v17 — Pied de page en colonnes */
+.site-foot { padding: 44px 0 20px; border-top: 1px solid rgba(190, 120, 255, 0.35); background: linear-gradient(180deg, #160a22, #0a0510); }
+.foot-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 30px; align-items: start; }
+.foot-brand .site-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.foot-brand .site-logo img { height: 40px; }
+.foot-brand .brand { font-size: 28px; }
+.foot-brand p { margin: 14px 0 0; color: #e0d2ef; font-size: 16px; }
+.foot-col { display: flex; flex-direction: column; gap: 8px; }
+.foot-col h4 { margin: 0 0 6px; color: #c9a8ff; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.foot-col a { color: #f0e8f8; text-decoration: none; font-size: 16px; }
+.foot-col a:hover { color: var(--accent); }
+.foot-bottom { margin-top: 30px; padding-top: 16px; border-top: 1px solid #1f1430; text-align: center; }
+.foot-copy { color: var(--muted); font-size: 13.5px; }
+.site-foot .foot-bottom .foot-notice { margin: 8px auto 0; padding: 0; border: 0; max-width: 820px; }
+@media (max-width: 760px) {
+  .foot-cols { grid-template-columns: 1fr 1fr; }
+  .foot-brand { grid-column: 1 / -1; }
+}

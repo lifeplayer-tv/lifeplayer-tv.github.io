@@ -6,7 +6,7 @@
   <title>Life Player · Lecteur multimédia pour vos playlists IPTV</title>
   <meta name="description" content="Life Player lit vos playlists M3U et Xtream sur Android TV, box, Fire TV et téléphone : TV en direct, guide TV, films, séries, replay et radio. Aucun contenu inclus.">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script>
     // QR code des télés : « /#mac=…&code=… » → page d'envoi de playlist (anciennes et nouvelles versions de l'appli)
     if (/(^#|&)mac=/.test(location.hash)) location.replace("playlist.html" + location.hash);
@@ -148,7 +148,7 @@
 
   <!-- ======================================================== Revendeurs -->
   <section class="site-wrap">
-    <div class="reseller-band">
+    <div class="reseller-band" id="revendeur">
       <div class="rs-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg></div>
       <div class="rs-text">
         <h2 data-i18n="rs_title">Vous êtes revendeur ?</h2>
@@ -182,22 +182,34 @@
 </main>
 
 <footer class="site-foot">
-  <div class="site-wrap foot-row">
-    <div class="foot-left"><img src="logo.png" alt=""><span data-year></span></div>
-    <nav class="foot-links">
-      <a href="playlist.html" data-i18n="n_playlist"></a>
-      <a href="activation.html" data-i18n="n_activation"></a>
-      <a href="./#faq" data-i18n="n_faq"></a>
-      <a href="contact.html" data-i18n="n_contact"></a>
-      <a href="privacy.html" data-i18n="n_privacy"></a>
-      <a href="admin.html" data-i18n="n_reseller"></a>
+  <div class="site-wrap foot-cols">
+    <div class="foot-brand">
+      <a href="./" class="site-logo"><img src="logo.png" alt=""><span class="brand">Life <b>Player</b></span></a>
+      <p data-i18n="f_tagline">Votre lecteur multimédia, tout simplement intelligent.</p>
+    </div>
+    <nav class="foot-col">
+      <h4 data-i18n="f_pages">Pages</h4>
+      <a href="./" data-i18n="n_home">Accueil</a>
+      <a href="playlist.html" data-i18n="n_playlist">Ajouter votre playlist</a>
+      <a href="activation.html" data-i18n="n_activation">Activation</a>
+      <a href="./#faq" data-i18n="n_faq">Questions</a>
+      <a href="contact.html" data-i18n="n_contact">Nous contacter</a>
+      <a href="privacy.html" data-i18n="n_privacy">Confidentialité</a>
+    </nav>
+    <nav class="foot-col">
+      <h4 data-i18n="f_resellers">Revendeurs</h4>
+      <a href="admin.html" data-i18n="f_panel">Se connecter au panel</a>
+      <a href="./#revendeur" data-i18n="f_become">Devenir revendeur</a>
     </nav>
   </div>
-  <div class="site-wrap"><p class="foot-notice" data-i18n="f_notice"></p></div>
+  <div class="site-wrap foot-bottom">
+    <span class="foot-copy" data-year></span>
+    <p class="foot-notice" data-i18n="f_notice"></p>
+  </div>
 </footer>
 
 <script src="i18n.js?v=12"></script>
-<script src="site-i18n.js?v=8"></script>
+<script src="site-i18n.js?v=9"></script>
 <script src="site.js?v=3"></script>
 </body>
 </html>

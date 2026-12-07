@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Life Player · Activation</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body class="site" data-page="activation">
 
@@ -27,7 +27,7 @@
   </div>
 </header>
 
-<main class="site-wrap">
+<main class="site-wrap act-page">
   <div class="page-head">
     <h1 data-i18n="a_title">Activation</h1>
     <p class="sec-sub" data-i18n="a_intro"></p>
@@ -35,51 +35,62 @@
 
   <div class="act-grid">
     <!-- Vérification de la télé -->
-    <div class="card">
-      <h2 data-i18n="a_check">Vérifier ma télé</h2>
-      <p class="help" data-i18n="a_check_help"></p>
-      <div class="row">
+    <div class="card act-card">
+      <div class="act-head">
+        <div>
+          <h2 data-i18n="a_check">Vérifier ma télé</h2>
+          <p class="act-sub" data-i18n="a_check_help"></p>
+        </div>
+        <img class="act-art" src="img/act/tv-check.svg" alt="">
+      </div>
+      <div class="row act-fields">
         <div>
           <label for="mac" data-i18n="mac">Adresse MAC</label>
           <input id="mac" class="mono" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" autocomplete="off">
         </div>
-        <div style="flex: 0 1 160px">
+        <div class="act-code">
           <label for="code" data-i18n="code">Code appareil</label>
           <input id="code" class="mono" placeholder="123456" inputmode="numeric" maxlength="6" autocomplete="off">
         </div>
       </div>
-      <div id="tv" class="tvcard">
-        <div class="tvrow"><span class="tvlabel" data-i18n="c_tv_access">Accès Life Player</span><span id="tvAccess"></span></div>
+      <div id="tv" class="tvcard act-status">
+        <div class="tvrow"><span class="act-status-label" data-i18n="c_tv_access">Accès Life Player</span><span id="tvAccess"></span></div>
         <div id="tvSeen" class="tvseen"></div>
       </div>
       <div class="msg" id="tvMsg"></div>
     </div>
 
     <!-- Comment activer -->
-    <div class="card">
-      <h2 data-i18n="a_how">Comment activer</h2>
-      <ol class="how-steps">
+    <div class="card act-card">
+      <div class="act-head">
+        <h2 data-i18n="a_how">Comment activer</h2>
+        <img class="act-art act-key" src="img/act/key-play.svg" alt="">
+      </div>
+      <ol class="how-steps act-steps">
         <li><span class="num">1</span><span data-i18n-html="a_how1_html"></span></li>
         <li><span class="num">2</span><span data-i18n-html="a_how2_html"></span></li>
         <li><span class="num">3</span><span data-i18n-html="a_how3_html"></span></li>
       </ol>
-      <p class="help small" style="margin: 0" data-i18n="a_no_reseller"></p>
+      <p class="act-note" data-i18n="a_no_reseller"></p>
     </div>
   </div>
 
-  <h2 class="sec-title" style="margin-top: 40px" data-i18n="a_plans">Formules</h2>
-  <div class="plans">
+  <h2 class="sec-title act-plans-title" data-i18n="a_plans">Formules</h2>
+  <div class="plans act-plans">
     <div class="plan">
+      <img class="plan-ico" src="img/act/ic-play.svg" alt="">
       <div class="plan-name" data-i18n="a_plan_trial">Essai gratuit</div>
       <p data-i18n="a_plan_trial_d"></p>
       <a href="playlist.html" class="btn btn-line" data-i18n="h_cta_playlist">Ajouter votre playlist</a>
     </div>
     <div class="plan">
+      <img class="plan-ico" src="img/act/ic-calendar.svg" alt="">
       <div class="plan-name" data-i18n="a_plan_year">1 an</div>
       <p data-i18n="a_plan_year_d"></p>
       <div class="plan-amount"><b>8 €</b><span data-i18n="pl_per_year">/ an</span></div><div class="plan-price" data-i18n="pl_via"></div>
     </div>
     <div class="plan best">
+      <img class="plan-ico plan-ico-wide" src="img/act/ic-infinity.svg" alt="">
       <div class="plan-name" data-i18n="a_plan_life">À vie</div>
       <p data-i18n="a_plan_life_d"></p>
       <div class="plan-amount"><b>15 €</b><span data-i18n="pl_once">paiement unique</span></div><div class="plan-price" data-i18n="pl_via"></div>
@@ -88,22 +99,34 @@
 </main>
 
 <footer class="site-foot">
-  <div class="site-wrap foot-row">
-    <div class="foot-left"><img src="logo.png" alt=""><span data-year></span></div>
-    <nav class="foot-links">
-      <a href="playlist.html" data-i18n="n_playlist"></a>
-      <a href="activation.html" data-i18n="n_activation"></a>
-      <a href="./#faq" data-i18n="n_faq"></a>
-      <a href="contact.html" data-i18n="n_contact"></a>
-      <a href="privacy.html" data-i18n="n_privacy"></a>
-      <a href="admin.html" data-i18n="n_reseller"></a>
+  <div class="site-wrap foot-cols">
+    <div class="foot-brand">
+      <a href="./" class="site-logo"><img src="logo.png" alt=""><span class="brand">Life <b>Player</b></span></a>
+      <p data-i18n="f_tagline">Votre lecteur multimédia, tout simplement intelligent.</p>
+    </div>
+    <nav class="foot-col">
+      <h4 data-i18n="f_pages">Pages</h4>
+      <a href="./" data-i18n="n_home">Accueil</a>
+      <a href="playlist.html" data-i18n="n_playlist">Ajouter votre playlist</a>
+      <a href="activation.html" data-i18n="n_activation">Activation</a>
+      <a href="./#faq" data-i18n="n_faq">Questions</a>
+      <a href="contact.html" data-i18n="n_contact">Nous contacter</a>
+      <a href="privacy.html" data-i18n="n_privacy">Confidentialité</a>
+    </nav>
+    <nav class="foot-col">
+      <h4 data-i18n="f_resellers">Revendeurs</h4>
+      <a href="admin.html" data-i18n="f_panel">Se connecter au panel</a>
+      <a href="./#revendeur" data-i18n="f_become">Devenir revendeur</a>
     </nav>
   </div>
-  <div class="site-wrap"><p class="foot-notice" data-i18n="f_notice"></p></div>
+  <div class="site-wrap foot-bottom">
+    <span class="foot-copy" data-year></span>
+    <p class="foot-notice" data-i18n="f_notice"></p>
+  </div>
 </footer>
 
 <script src="i18n.js?v=12"></script>
-<script src="site-i18n.js?v=8"></script>
+<script src="site-i18n.js?v=9"></script>
 <script src="site.js?v=3"></script>
 <script src="config.js?v=3"></script>
 <script>
