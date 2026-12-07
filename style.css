@@ -675,3 +675,66 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
   .foot-cols { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
 }
+
+/* v18 — Harmonisation des tailles (toutes les pages publiques) */
+.hero-title { font-size: clamp(34px, 4.4vw, 52px); }
+.hero-text { font-size: 17px; }
+.page-head h1, .act-page .page-head h1, .login-text h1 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.12; }
+.page-head .sec-sub, .act-page .page-head .sec-sub { font-size: 16px; }
+.sec-title, .act-plans-title { font-size: clamp(24px, 2.8vw, 32px); }
+.sec-sub { font-size: 16px; }
+.act-plans-title { margin-top: 40px; }
+.faq-side h2 { font-size: clamp(24px, 2.8vw, 32px); }
+.reseller-band h2, .trial-text h2 { font-size: 23px; }
+.trial-text p { font-size: 17px; }
+.warn-title { font-size: clamp(19px, 2vw, 23px); }
+.plan-name, .act-plans .plan-name { font-size: 21px; }
+.plan-amount b, .act-plans .plan-amount b { font-size: 32px; }
+.act-plans .plan p { font-size: 15px; }
+.act-plans .plan-price { font-size: 14.5px; }
+.act-plans .plan .btn { font-size: 15.5px; padding: 11px 22px; }
+
+/* Ajouter votre playlist */
+.page-login { max-width: 920px; padding-top: 32px; padding-bottom: 48px; min-height: 0; }
+.login-card { padding: 30px 34px 32px; border-radius: 26px; }
+.login-top { gap: 26px; margin-bottom: 24px; }
+.login-art { width: 170px; flex-basis: 170px; }
+.login-intro { font-size: 16px; margin-bottom: 10px; }
+.login-steps { font-size: 15.5px; }
+.login-steps li { margin: 4px 0; }
+.login-card label { font-size: 15px; margin-bottom: 8px; }
+.login-card .row { gap: 18px; }
+.login-card .login-code { flex: 0 1 240px; }
+.login-card input { height: 54px; font-size: 18px; letter-spacing: 1.5px; border-radius: 12px; padding: 0 18px; }
+.login-go { margin-top: 22px; }
+.login-card .login-btn { height: 56px; font-size: 19px; border-radius: 14px; }
+
+/* Activation */
+.act-head h2 { font-size: 23px; }
+.act-sub { font-size: 15px; }
+.act-card label { font-size: 15px; }
+.act-card input { height: 50px; font-size: 16px; }
+.act-status-label { font-size: 15px; }
+.act-steps li { font-size: 15.5px; }
+.act-note { font-size: 14px; }
+
+/* Confidentialité : largeur de lecture */
+.page-narrow { max-width: 760px; }
+
+/* Pied de page */
+.foot-brand .brand { font-size: 23px; }
+.foot-brand p { font-size: 15px; }
+.foot-col a { font-size: 15px; }
+.foot-col h4 { font-size: 13.5px; }
+
+@media (max-width: 760px) {
+  .page-login { padding-top: 20px; }
+  .login-card { padding: 22px 18px 24px; border-radius: 22px; }
+  .login-art { width: 120px; }
+  .login-text h1 { font-size: 28px; }
+  .login-steps { font-size: 15px; }
+  .login-card label { font-size: 14.5px; }
+  .login-card input { height: 52px; font-size: 17px; }
+  .login-card .login-btn { height: 54px; font-size: 18px; }
+  .act-head h2 { font-size: 21px; }
+}
