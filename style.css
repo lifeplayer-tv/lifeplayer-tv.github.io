@@ -1279,3 +1279,46 @@ body.admin .notice { font-size: 14px; margin-top: 28px; }
 /* v28 — Police unique : Inter partout (identité de marque commune avec l'appli) */
 body.site h1, body.site h2, body.site h3, body.admin h1, body.admin h2, body.admin .main-head h1, body.admin dialog h2 { font-weight: 800; letter-spacing: -0.025em; }
 body.admin .stat .n, body.admin .credit-card .n, body.site .plan-amount b, body.site .trial-seal b { font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* v29 — Relief 3D « diamant » : titres en or massif, cartes taillées, boutons en relief, fond à grille diamant */
+:root {
+  --gold-3d: linear-gradient(180deg, #fff7dc 0%, #f8e7b0 16%, #e2b85a 44%, #a86f1c 58%, #e9c877 80%, #fff1c8 100%);
+  --facet: conic-gradient(from 30deg, #f8e7b0, #6b4510 12.5%, #f3d690 25%, #4e310a 37.5%, #f8e7b0 50%, #7a4f12 62.5%, #f1d48a 75%, #4e310a 87.5%, #f8e7b0);
+  --card-base: #0d0715;
+}
+/* Fond : grille diamant très discrète */
+html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(45deg, rgba(226, 184, 90, 0.045) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(226, 184, 90, 0.045) 0 1px, transparent 1px 34px);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 85%); mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 85%); }
+
+/* Titres : or massif en relief */
+body.site h1, body.site h2, body.admin h1, body.admin h2, body.admin .stat.gold .n, body.admin .credit-card .n, body.site .plan-amount b {
+  background-image: var(--gold-3d); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #6b4510) drop-shadow(0 2px 0 #3a2508) drop-shadow(0 7px 12px rgba(0, 0, 0, 0.55)); }
+
+/* Cartes : bordure taillée en diamant + reflet diagonal + relief */
+body.site :is(.feature, .step, .card, .faq details, .warn-card, .dl-box), body.admin :is(.card, .stat, .check-card, .pl-item) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(115deg, transparent 36%, rgba(255, 240, 205, 0.07) 46%, transparent 56%) padding-box,
+    linear-gradient(var(--glass), var(--glass)) padding-box,
+    linear-gradient(var(--card-base), var(--card-base)) padding-box,
+    var(--facet) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.2), inset 0 -3px 8px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(0, 0, 0, 0.6), 0 24px 48px -20px rgba(0, 0, 0, 0.9);
+  transition: transform .25s ease, box-shadow .25s ease; }
+body.site :is(.feature, .step, .card, .warn-card):hover, body.admin :is(.stat, .check-card, .pl-item):hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.3), inset 0 -3px 8px rgba(0, 0, 0, 0.45), 0 3px 0 rgba(0, 0, 0, 0.6), 0 30px 56px -18px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(248, 231, 176, 0.15); }
+body.admin .card.flush { background-clip: padding-box, padding-box, padding-box, border-box; }
+
+/* Boutons dorés : relief métal */
+body.site .btn-gold, body.site .login-card .login-btn, body.site[data-page="playlist"] #plCard button.primary, body.admin button.primary {
+  background-image: var(--gold-3d); color: #241503;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -3px 0 rgba(120, 75, 15, 0.55), 0 4px 0 #5c3a0c, 0 12px 22px -8px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 0 rgba(255, 245, 215, 0.55); }
+body.site .btn-gold:active, body.site .login-card .login-btn:active, body.site[data-page="playlist"] #plCard button.primary:active, body.admin button.primary:active {
+  transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(120, 75, 15, 0.5), 0 1px 0 #5c3a0c, 0 6px 12px -6px rgba(0, 0, 0, 0.7); }
+@media (prefers-reduced-motion: reduce) { body.site *, body.admin * { transition: none !important; } }
