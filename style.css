@@ -836,16 +836,14 @@ body.site .foot-col a:hover { color: var(--gold-1); }
 body.site .act-plans .plan .btn { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--gold-line); color: var(--ivory); box-shadow: none; }
 body.site .act-plans .plan .btn:hover { border-color: var(--gold-2); color: var(--gold-1); background: var(--gold-soft); }
 
-/* v20 — Polices auto-hébergées (OFL) : Inter + Playfair Display */
+/* v20 — Police auto-hébergée (OFL) : Inter (police unique de la marque depuis v28) */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/playfair-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 800; font-display: swap; src: url(fonts/playfair-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 body.site { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 body.site h1, body.site h2, body.site .hero-title, body.site .sec-title, body.site .plan-name, body.site .warn-title, body.site .faq-side h2 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.01em; }
+  font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; }
 body.site .hero-title { line-height: 1.08; }
-body.site .plan-amount b, body.site .trial-seal b { font-family: "Playfair Display", Georgia, serif; }
+body.site .plan-amount b, body.site .trial-seal b { font-family: "Inter", system-ui, sans-serif; }
 
 /* v21 — En-tête premium : plus grand, plus lisible, indicateur doré */
 body.site .site-head { transition: background 0.3s, box-shadow 0.3s; }
@@ -911,7 +909,7 @@ body.site .foot-brand .site-logo { gap: 14px; }
 body.site .foot-brand .site-logo img { height: 58px; }
 body.site .foot-brand .brand { font-size: 31px; letter-spacing: -0.01em; }
 body.site .foot-brand p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #d9cfe6; max-width: 380px;
-  font-family: "Playfair Display", Georgia, serif; font-style: normal; font-weight: 600; }
+  font-family: "Inter", system-ui, sans-serif; font-style: normal; font-weight: 600; }
 body.site .foot-col { gap: 14px; }
 body.site .foot-col h4 { font-size: 14px; font-weight: 800; letter-spacing: 0.22em; color: var(--gold-2); margin: 6px 0 8px; }
 body.site .foot-col a { position: relative; align-self: flex-start; font-size: 17px; font-weight: 500; color: #ece4f5; padding-bottom: 2px; transition: color 0.2s; }
@@ -1114,7 +1112,7 @@ body.site[data-page="playlist"] #plCard .tvlabel { font-size: 15.5px; }
 body.site[data-page="playlist"] #plCard .tv-head .tvlabel { font-size: 13px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-2); }
 body.site[data-page="playlist"] #plCard .tvcard { padding: 18px 22px; border-radius: 16px; margin-top: 18px; }
 body.site[data-page="playlist"] #plCard .tvseen { font-size: 14px; }
-body.site[data-page="playlist"] #plCard h3 { font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 700; color: var(--ivory); margin: 30px 0 6px !important; }
+body.site[data-page="playlist"] #plCard h3 { font-family: "Inter", system-ui, sans-serif; font-size: 26px; font-weight: 700; color: var(--ivory); margin: 30px 0 6px !important; }
 body.site[data-page="playlist"] #plCard h3 + div { font-size: 15.5px !important; line-height: 1.55; }
 body.site[data-page="playlist"] #plCard label { margin-top: 20px; }
 body.site[data-page="playlist"] #plCard .btn-small { font-size: 15px; padding: 10px 18px; border-radius: 999px; }
@@ -1131,7 +1129,7 @@ body.site[data-page="privacy"] .page-head h1 { font-size: clamp(34px, 4vw, 48px)
 body.site[data-page="privacy"] .page-head .sec-sub { font-size: 16px; color: var(--gold-2); letter-spacing: 0.04em; margin-bottom: 40px; }
 body.site[data-page="privacy"] .card.legal { padding: 52px 60px 56px; border-radius: 28px; }
 body.site[data-page="privacy"] .legal > :first-child { margin-top: 0; }
-body.site[data-page="privacy"] .legal h2 { position: relative; font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 700;
+body.site[data-page="privacy"] .legal h2 { position: relative; font-family: "Inter", system-ui, sans-serif; font-size: 25px; font-weight: 700;
   color: var(--ivory); margin: 42px 0 14px; padding-top: 30px; border-top: 1px solid rgba(226, 184, 90, 0.14); font-variant-numeric: lining-nums; }
 body.site[data-page="privacy"] .legal h2::before { content: ""; position: absolute; left: 0; top: -1px; width: 48px; height: 2px; background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); }
 body.site[data-page="privacy"] .legal > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -1159,7 +1157,7 @@ body.admin {
   background: radial-gradient(900px 520px at 90% -10%, rgba(120, 50, 190, 0.22), transparent 62%), radial-gradient(700px 500px at 10% 110%, rgba(226, 184, 90, 0.05), transparent 70%), #06030a;
   background-attachment: fixed; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15.5px; -webkit-font-smoothing: antialiased;
 }
-body.admin h1, body.admin h2, body.admin .main-head h1, body.admin dialog h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--ivory); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+body.admin h1, body.admin h2, body.admin .main-head h1, body.admin dialog h2 { font-family: "Inter", system-ui, sans-serif; font-weight: 700; color: var(--ivory); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
 body.admin h2 { font-size: 21px; margin-bottom: 16px; }
 body.admin .brand b { background: linear-gradient(100deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -1172,7 +1170,7 @@ body.admin .card { padding: 26px 28px; border-radius: 20px; }
 body.admin .card.flush { padding: 0; }
 body.admin dialog { border-radius: 22px; background: linear-gradient(rgba(18, 9, 28, 0.98), rgba(18, 9, 28, 0.98)) padding-box, linear-gradient(150deg, rgba(248, 231, 176, 0.5), rgba(140, 80, 210, 0.3) 45%, rgba(226, 184, 90, 0.2)) border-box; }
 body.admin .stat { border-radius: 18px; padding: 20px 22px; }
-body.admin .stat .n { font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-variant-numeric: lining-nums; }
+body.admin .stat .n { font-family: "Inter", system-ui, sans-serif; font-size: 34px; font-variant-numeric: lining-nums; }
 body.admin .stat .l { font-size: 14px; }
 body.admin .stat.gold { background: linear-gradient(150deg, rgba(60, 40, 20, 0.95), rgba(16, 8, 24, 0.97) 60%) padding-box, linear-gradient(160deg, var(--gold-1), var(--gold-3) 55%, rgba(226, 184, 90, 0.25)) border-box; }
 body.admin .stat[data-goto]:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(226, 184, 90, 0.35), 0 20px 50px rgba(0, 0, 0, 0.45); }
@@ -1189,7 +1187,7 @@ body.admin .credit-card { border-radius: 18px; padding: 16px 18px; margin-bottom
   background: linear-gradient(150deg, rgba(70, 46, 18, 0.95), rgba(20, 10, 30, 0.97) 65%) padding-box, linear-gradient(160deg, var(--gold-1), var(--gold-3) 55%, rgba(226, 184, 90, 0.2)) border-box;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
 body.admin .credit-card .l { color: var(--gold-2); font-size: 12.5px; letter-spacing: 0.18em; }
-body.admin .credit-card .n { font-family: "Playfair Display", Georgia, serif; font-size: 38px; font-variant-numeric: lining-nums;
+body.admin .credit-card .n { font-family: "Inter", system-ui, sans-serif; font-size: 38px; font-variant-numeric: lining-nums;
   background: linear-gradient(100deg, var(--gold-1), var(--gold-2) 50%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 body.admin .nav-title { color: var(--gold-2); font-size: 12px; letter-spacing: 0.2em; margin: 20px 12px 8px; opacity: 0.85; }
 body.admin #nav { gap: 3px; }
@@ -1277,3 +1275,7 @@ body.admin .notice { font-size: 14px; margin-top: 28px; }
   body.admin header.top .brand { font-size: 22px; }
   body.admin header.top img { height: 42px; }
 }
+
+/* v28 — Police unique : Inter partout (identité de marque commune avec l'appli) */
+body.site h1, body.site h2, body.site h3, body.admin h1, body.admin h2, body.admin .main-head h1, body.admin dialog h2 { font-weight: 800; letter-spacing: -0.025em; }
+body.admin .stat .n, body.admin .credit-card .n, body.site .plan-amount b, body.site .trial-seal b { font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
