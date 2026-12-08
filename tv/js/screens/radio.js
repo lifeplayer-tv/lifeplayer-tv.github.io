@@ -281,11 +281,11 @@
   var M = 24, BAR_Y = 126, BAR_H = 84, INFO_Y = BAR_Y + BAR_H + 8, TOP = INFO_Y + 48, BOTTOM = 1080 - M;
   var COLH = BOTTOM - TOP;
   var L = 122 + M;                                 // place pour la barre d'icônes
-  var GEN = { x: L, w: 380 };
-  var STA = { x: GEN.x + GEN.w + M, w: 680 };
+  var GEN = { x: L, w: 440 };                      // comme Android : genres 230 dp, radios 390 dp
+  var STA = { x: GEN.x + GEN.w + M, w: 760 };
   var NOW = { x: STA.x + STA.w + M };
   NOW.w = 1920 - M - NOW.x;
-  var LIST_PAD = 12, LIST_TITLE = 46;
+  var LIST_PAD = 12, LIST_TITLE = 0;              // pas de titre de colonne (comme Android)
   var LISTH = COLH - LIST_PAD * 2 - LIST_TITLE;
   var ALL_ID = '__all';
   var AUDIO_RECT = { x: 0, y: 0, w: 1, h: 1 };   // son seul : la zone vidéo reste cachée sous l'en-tête
@@ -297,8 +297,8 @@
       '.ra-bar { position:absolute; left:' + L + 'px; right:' + M + 'px; top:' + BAR_Y + 'px; height:' + BAR_H + 'px; display:flex; align-items:center; gap:16px; }',
       '.ra-bar .ra-spacer { flex:1; }',
       '.ra-bar .tab .count.off { display:none; }',
-      '.ra-info { position:absolute; left:' + (L + 8) + 'px; right:' + M + 'px; top:' + INFO_Y + 'px; height:40px; display:flex; align-items:center; color:var(--muted); font-size:22px; white-space:nowrap; overflow:hidden; }',
-      '.ra-info .ra-count { color:var(--accent); font-weight:700; margin-right:48px; }',
+      '.ra-info { position:absolute; left:' + (L + 8) + 'px; right:' + M + 'px; top:' + INFO_Y + 'px; height:40px; display:flex; align-items:center; color:var(--muted); font-size:26px; white-space:nowrap; overflow:hidden; }',
+      '.ra-info .ra-count { margin-right:48px; }',
       '.ra-col { position:absolute; top:' + TOP + 'px; height:' + COLH + 'px; padding:' + LIST_PAD + 'px; }',
       '.ra-coltitle { height:' + LIST_TITLE + 'px; display:flex; align-items:center; gap:12px; padding:0 8px; font-size:22px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }',
       '.ra-coltitle .ra-sub { color:var(--accent); text-transform:none; letter-spacing:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }',
@@ -324,7 +324,21 @@
       '.ra-now .ra-err { color:var(--danger); font-size:26px; line-height:1.4; white-space:pre-line; }',
       '.ra-eq { height:' + EQ_H + 'px; display:flex; align-items:flex-end; gap:9px; }',
       '.ra-eq > div { width:14px; border-radius:5px; background:var(--accent); transition:height .2s; }',
-      '.ra-eq > div.alt { background:var(--violet-light); }'
+      '.ra-eq > div.alt { background:var(--violet-light); }',
+      /* ---- comme Android ---- */
+      '.ra-coltitle { display:none; }',
+      '.ra-bar .tab { font-size:32px; padding:16px 30px; }',
+      '.ra-bar .btn { font-size:32px; padding:18px 34px; }',
+      '.ra-gen .row-item { height:88px; }',
+      /* lignes de radio : simples, dorées au focus, violettes pour la radio en écoute */
+      '.ra-screen .ra-row, body.lp-diamond .ra-screen .ra-row { height:112px; border:0 !important; border-radius:16px; background:transparent !important; box-shadow:none !important; padding:12px 16px !important; }',
+      '.ra-screen .ra-row:after, .ra-screen .ra-row:before { display:none !important; }',
+      '.ra-screen .ra-row.selected, body.lp-diamond .ra-screen .ra-row.selected { background:#4a1f73 !important; }',
+      '.ra-screen .ra-row.focused, body.lp-diamond .ra-screen .ra-row.focused { background:var(--accent) !important; color:var(--on-accent); }',
+      '.ra-screen .ra-row.focused .ra-meta.muted { color:rgba(26,11,46,.75); }',
+      '.ra-row .ra-name { font-size:30px; }',
+      '.ra-row .ra-meta { font-size:23px; margin-top:8px; }',
+      '.ra-row .ra-logo { margin-right:12px; }'
     ].join('\n');
     document.head.appendChild(el('style#css-radio', { text: css }));
   }
@@ -392,19 +406,19 @@
 
     /* --- colonne 1 : genres */
     s.genList = new UI.VList({
-      height: LISTH, rowH: 88, items: [],
+      height: LISTH, rowH: 104, items: [],
       idOf: function (g) { return g.id; },
       render: function (g, i, st) { return UI.categoryRow(g.name, g.count, st); },
       onFocus: function (g) { selectGenre(g.id); },
       onSelect: function (g) { selectGenre(g.id); if (s.stations.length) Nav.focus(s.staList); }
     });
-    root.appendChild(el('div.panel.ra-col', { style: { left: GEN.x + 'px', width: GEN.w + 'px' } }, [
+    root.appendChild(el('div.panel.ra-col.ra-gen', { style: { left: GEN.x + 'px', width: GEN.w + 'px' } }, [
       el('div.ra-coltitle', { text: T('ra_genres') }), s.genList.el
     ]));
 
     /* --- colonne 2 : radios */
     s.staList = new UI.VList({
-      height: LISTH, rowH: 96, items: [],
+      height: LISTH, rowH: 124, items: [],
       idOf: function (st) { return st.id; },
       render: stationRow,
       empty: emptyStations,
@@ -438,7 +452,7 @@
     var onAir = !!V.now && V.now.id === st.id;
     var fav = isFav(st);
     return el('div.row-item.ra-row' + (state.focused ? '.focused' : '') + (onAir ? '.selected' : ''), { style: { padding: '10px 16px' } }, [
-      stationLogo(st, 64),
+      stationLogo(st, 84),
       el('div', { style: { flex: '1', minWidth: '0' } }, [
         el('div.ra-name.ellipsis', { text: st.name }),
         el('div.ra-meta.ellipsis.muted', { text: metaLine(st) })
@@ -604,7 +618,11 @@
     var s = S;
     if (!s) return;
     var active = s.pstate === 'playing' || s.pstate === 'buffering';
-    if (!V.now) { s.actionIc.textContent = '▶'; s.actionT.textContent = T('ra_live_tv'); }
+    // Comme Android : pas de bouton tant qu'aucune radio n'est choisie (« TV en direct » est dans la barre d'icônes)
+    var showAct = !!V.now;
+    s.action.style.display = showAct ? '' : 'none';
+    s.action.classList.toggle('focusable', showAct);
+    if (!V.now) { s.actionIc.textContent = '▶'; s.actionT.textContent = T('ra_listen'); }
     else if (active) { s.actionIc.textContent = '❚❚'; s.actionT.textContent = T('ra_pause'); }
     else { s.actionIc.textContent = '▶'; s.actionT.textContent = T('ra_listen'); }
     s.staList.selectedId = V.now ? V.now.id : undefined;
