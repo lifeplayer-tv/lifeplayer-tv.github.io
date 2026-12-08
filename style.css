@@ -1337,7 +1337,7 @@ header.top > img { height: 42px !important; filter: drop-shadow(0 0 14px rgba(13
 #waitingView img { height: 72px !important; }
 .brand { text-transform: uppercase; font-weight: 700 !important; letter-spacing: 0.08em !important;
   background: linear-gradient(180deg, #FFF4CF 0%, #F2D27E 30%, #E2B85A 55%, #A86F1C 82%, #E9C877 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
+  -webkit-background-clip: text; background-clip: text; color: transparent !important; }
 .brand b { font-weight: 700; background: linear-gradient(180deg, #FFFFFF 0%, #F4EFE6 50%, #CFC6BA 82%, #F6F1EA 100%) !important;
   -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
 body.site .site-logo .brand { font-size: 21px !important; }
@@ -1346,4 +1346,4 @@ header.top .brand { font-size: 19px !important; }
 @media (max-width: 720px) {
   body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 36px !important; }
   body.site .site-logo .brand { font-size: 16px !important; }
-}
+}header.top .brand > span { -webkit-text-fill-color: currentColor; color: var(--muted) !important; }
