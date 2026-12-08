@@ -6,6 +6,17 @@ var UI = (function () {
   /** En-tête : logo, nom, rubrique, expiration et heure */
   function header(section, right) {
     var clock = el('div.clock', { text: U.hhmm(Date.now()) });
+    // Comme Android : « Playlist <nom>   Accès <état> » à droite de l'en-tête
+    if (right === undefined) {
+      try {
+        var pl = (typeof Api !== 'undefined' && App.state.source) ? Api.label(App.state.source) : '';
+        var acc = (typeof Panel !== 'undefined' && Panel.label) ? Panel.label() : '';
+        right = el('div.hinfo', null, [
+          pl ? el('span.k', { text: T('ho_bar_playlist') }) : null, pl ? el('span.v', { text: pl }) : null,
+          acc ? el('span.k', { text: T('ho_bar_access') }) : null, acc ? el('span.a', { text: acc }) : null
+        ]);
+      } catch (e) { right = null; }
+    }
     var h = el('div.header', null, [
       el('img.mark', { src: 'img/logo_mark.png', alt: '' }),
       el('img.word', { src: 'img/logo_word.png', alt: 'Life Player' }),
@@ -173,8 +184,9 @@ var UI = (function () {
   function poster(item, st, fav) {
     var t = U.splitTitle(item.name);
     var img = el('div.img', item.logo ? { style: { backgroundImage: 'url("' + item.logo.replace(/"/g, '%22') + '")' } } : { text: (t.title || '?').slice(0, 2).toUpperCase() });
-    if (item.rating && Number(item.rating) > 0) img.appendChild(el('span.rating', { text: '★ ' + Number(item.rating).toFixed(1) }));
-    if (fav) img.appendChild(el('span.fav', { text: '♥' }));
+    // Comme Android : note « ★ 8 » en haut à gauche, cœur dans un carré en haut à droite, langue en bas à gauche
+    if (item.rating && Number(item.rating) > 0) img.appendChild(el('span.rating', { text: '★ ' + Math.round(Number(item.rating)) }));
+    img.appendChild(el('span.fav' + (fav ? '.on' : ''), { text: fav ? '♥' : '♡' }));
     // Langue / pays du fournisseur (« NL| … ») : petite étiquette sur l'affiche, titre propre dessous
     if (t.tag) img.appendChild(el('span.lang', { text: t.tag }));
     return el('div.poster' + (st.focused ? '.focused' : ''), null, [img, el('div.title', { text: t.title })]);
@@ -198,12 +210,12 @@ var UI = (function () {
   /** Ligne de catégorie */
   /** Ligne de catégorie. warn (facultatif) : courte alerte affichée en rouge à la place du total. */
   function categoryRow(label, count, st, warn) {
-    var sub = null;
-    if (warn) sub = el('div.ellipsis', { text: '⚠ ' + warn, style: { fontSize: '20px', marginTop: '4px', fontWeight: '700', color: st.focused ? '#a3001b' : 'var(--danger)' } });
-    else if (count !== null && count !== undefined) sub = el('div.muted', { text: T('ui_total', { n: count }), style: { fontSize: '20px', marginTop: '4px' } });
-    return el('div.row-item' + (st.focused ? '.focused' : '') + (st.selected ? '.selected' : ''), { style: { display: 'block', opacity: warn && !st.focused ? '.75' : '1' } }, [
-      el('div.ellipsis', { text: label, style: { fontSize: '26px', fontWeight: '600' } }),
-      sub
+    // Comme Android : nom sur une ligne, nombre à droite (doré quand le groupe est ouvert)
+    var sub = warn ? el('div.ellipsis', { text: '⚠ ' + warn, style: { fontSize: '20px', marginTop: '4px', fontWeight: '700', color: st.focused ? '#a3001b' : 'var(--danger)' } }) : null;
+    var hasCount = count !== null && count !== undefined;
+    return el('div.row-item.cat-row' + (st.focused ? '.focused' : '') + (st.selected ? '.selected' : ''), { style: { opacity: warn && !st.focused ? '.75' : '1' } }, [
+      el('div', { style: { flex: '1', minWidth: '0' } }, [el('div.ellipsis.cat-name', { text: label }), sub]),
+      hasCount ? el('span.cat-count', { text: String(count) }) : null
     ]);
   }
 

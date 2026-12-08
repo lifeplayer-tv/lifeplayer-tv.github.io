@@ -283,7 +283,7 @@ body { font-family: "Inter", "SamsungOne", "Roboto", Arial, sans-serif; color: #
 
 /* ---------- Relief 3D « diamant » ---------- */
 /* Titres en or massif : dégradé découpé dans le texte + ombre portée */
-#stage .home .tile .name, #stage .home .clock .h, #stage .header .clock, #stage .lux-title, #stage .lp-lt, #stage #intro .intro-brand b {
+#stage .home .tile .name, #stage .home .clock .h, #stage .header .clock, #stage .lux-title, #stage .lp-lt, #stage #intro .intro-brand b, #stage .sh-title {
   background-image: linear-gradient(180deg, #fff7dc 0%, #f8e7b0 16%, #e2b85a 44%, #a86f1c 58%, #e9c877 80%, #fff1c8 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6)); filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6));
@@ -332,7 +332,7 @@ body.lp-diamond #stage, body.lp-diamond .lp-dark, body.lp-diamond .lp-dark .head
 body.lp-diamond .lp-dark .header { border-bottom-color: #2a2232; }
 body.lp-diamond .lp-rail, body.lp-diamond .lp-dark .panel { border-color: #2a2232 !important; }
 /* Titres en argent poli */
-body.lp-diamond #stage .header .clock, body.lp-diamond #stage .lux-title, body.lp-diamond #stage .lp-lt, body.lp-diamond .set-title {
+body.lp-diamond #stage .header .clock, body.lp-diamond #stage .lux-title, body.lp-diamond #stage .lp-lt, body.lp-diamond .set-title, body.lp-diamond #stage .sh-title {
   background-image: linear-gradient(180deg, #ffffff 0%, #f1eef4 40%, #c9c2d2 62%, #ede9f1 82%, #ffffff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-filter: drop-shadow(0 4px 6px rgba(0,0,0,.85)); filter: drop-shadow(0 4px 6px rgba(0,0,0,.85)); }
@@ -391,3 +391,40 @@ body.lp-diamond .field.focused { border-color: #e2b85a; }
 /* Réglages › Thème : aperçu des deux styles */
 .set-themes { display: flex; margin-top: 26px; }
 .set-themes .btn + .btn { margin-left: 22px; }
+/* ======================================================================
+   Films / Séries comme Android : en-tête avec playlist + accès, groupes sur une ligne,
+   cartes d'affiche (note, cœur, langue, titre centré), 4 colonnes.
+   ====================================================================== */
+.header .hinfo { display: flex; align-items: center; font-size: 28px; white-space: nowrap; }
+.header .hinfo .k { color: var(--muted); margin: 0 14px 0 30px; }
+.header .hinfo .v { color: #fff; }
+.header .hinfo .a { color: var(--accent); }
+.row-item.cat-row { display: flex; align-items: center; }
+.row-item.cat-row .cat-name { font-size: 28px; font-weight: 600; }
+.row-item.cat-row.selected .cat-name, .row-item.cat-row.focused .cat-name { font-weight: 800; }
+.row-item.cat-row .cat-count { margin-left: 14px; font-size: 24px; font-weight: 800; color: var(--muted); }
+.row-item.cat-row.selected .cat-count { color: var(--accent); }
+.vod .row-item.cat-row { height: 88px; }
+
+#stage .poster { width: 293px; border-radius: 18px; }
+#stage .poster .img { width: 100% !important; height: 438px; border-radius: 14px 14px 0 0; }
+#stage .poster.focused .img { width: 100% !important; }
+#stage .poster .rating { left: 14px; top: 14px; padding: 4px 12px; border-radius: 10px; background: rgba(20,14,26,.85); color: #fff; font-size: 24px; font-weight: 800; }
+#stage .poster .rating:first-letter { color: var(--accent); }
+#stage .poster .fav { right: 14px; top: 14px; width: 46px; height: 46px; border-radius: 10px; background: rgba(20,14,26,.85); color: #fff; font-size: 28px;
+  display: flex; align-items: center; justify-content: center; line-height: 1; }
+#stage .poster .fav.on { color: var(--accent); }
+#stage .poster .lang { left: 14px; bottom: 14px; padding: 4px 10px; border-radius: 10px; background: rgba(26,11,46,.92); border: 2px solid rgba(226,184,90,.7); font-size: 22px; }
+#stage .poster .title { height: 112px; padding: 26px 16px 0; text-align: center; font-size: 26px; font-weight: 700; line-height: 1.35; color: #fff;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+#stage .poster.focused { -webkit-transform: scale(1.04); transform: scale(1.04); }
+#stage .poster.focused .title { color: #e2b85a; }
+/* Diamant, comme Android : boutons et onglets violet foncé sans pointes (seules les lignes de groupes / chaînes en ont) */
+body.lp-diamond .tab, body.lp-diamond .btn:not(.primary):not(.focused) {
+  background: #1a0b2e !important; border: 2px solid rgba(139,92,199,.6) !important; box-shadow: none !important; color: #fff; }
+body.lp-diamond .tab:after, body.lp-diamond .btn:after { display: none !important; }
+body.lp-diamond .tab.selected { background: #4a1f73 !important; border-color: #e2b85a !important; }
+body.lp-diamond .tab.focused { background: linear-gradient(180deg, #f8e7b0 0%, #e2b85a 48%, #f2ad25 52%, #b07a22 100%) !important; border: 4px solid #fff !important; color: #1a0b2e !important;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.75), inset 0 -3px 0 rgba(120,60,0,.5) !important; }
+.sh-seasons .tab, body.lp-diamond .sh-seasons .tab { background: #4a1f73 !important; border-color: #4a1f73 !important; }
+.sh-seasons .tab.focused, body.lp-diamond .sh-seasons .tab.focused { background: linear-gradient(180deg, #f8e7b0 0%, #e2b85a 48%, #f2ad25 52%, #b07a22 100%) !important; border-color: #fff !important; color: #1a0b2e !important; }

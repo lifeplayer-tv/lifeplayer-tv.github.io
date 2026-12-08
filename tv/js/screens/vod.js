@@ -47,8 +47,9 @@
     s.id = 'css-vod';
     s.textContent = [
       '.vod { position:absolute; inset:0; background:var(--bg); }',
-      '.vod-cats { position:absolute; left:122px; top:112px; height:968px !important; width:' + LIST_W + 'px; height:900px; padding:10px; }',
-      '.vod-main { position:absolute; left:' + GRID_LEFT + 'px; top:126px; width:' + GRID_W + 'px; height:944px; }',
+      '.vod-cats { position:absolute; left:150px; top:120px; height:960px !important; width:' + LIST_W + 'px; padding:10px 10px 10px 18px; }',
+      '.vod-cats:after { content:\"\"; position:absolute; right:-24px; top:0; bottom:0; width:2px; background:#24143a; }',
+      '.vod-main { position:absolute; left:' + GRID_LEFT + 'px; top:120px; width:' + GRID_W + 'px; height:950px; }',
       // Barre premium : trait doré, groupe en grand, compteur en pastille, aide sous forme de touches
       '.vod-bar { position:relative; height:56px; display:flex; align-items:center; padding:0 14px 0 30px; }',
       '.vod-bar:before { content:""; position:absolute; left:10px; top:10px; bottom:10px; width:6px; border-radius:3px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 45%,#b07a22); box-shadow:0 0 14px rgba(226,184,90,.45); }',
@@ -68,13 +69,14 @@
     document.head.appendChild(s);
   }
 
-  var LIST_W = 400;
-  var GRID_LEFT = 122 + LIST_W + 26;
+  var LIST_W = 460;
+  // Mêmes proportions qu'Android : groupes à gauche, 4 affiches par ligne
+  var GRID_LEFT = 651;
   var GRID_W = 1920 - GRID_LEFT - 30;
-  var COLS = 5;
+  var COLS = 4;
   var CELL_W = Math.floor(GRID_W / COLS);
-  var CELL_H = 430;
-  var POSTER_W = 236;
+  var CELL_H = 583;
+  var POSTER_W = 293;
 
   var FAV = '__fav', ALL = '__all', CONT = '__continue', RECENT = '__recent';
   var S = null;   // état de l'écran affiché
@@ -132,8 +134,7 @@
     S.catEl.textContent = String(catName(S.catId)).replace(/^[★▶✦]\s*/, '');
     S.cntEl.innerHTML = '';
     if (S.current.length) {
-      S.cntEl.appendChild(el('b', { text: U.fmtInt(S.grid.index + 1) }));
-      S.cntEl.appendChild(document.createTextNode(' / ' + U.fmtInt(S.current.length)));
+      S.cntEl.appendChild(el('b', { text: U.fmtInt(S.current.length) }));
     }
     S.cntEl.style.display = S.current.length ? '' : 'none';
     var dead = isDead(S.kind, S.catId);
@@ -246,7 +247,7 @@
 
     // ---- Catégories
     s.list = new UI.VList({
-      height: 880, rowH: 88, items: [],
+      height: 940, rowH: 104, items: [],
       idOf: function (c) { return c.id; },
       render: function (c, i, st) {
         return UI.categoryRow(c.name, c.id === FAV ? s.favCount : c.count, st, isDead(kind, c.id) ? T('vod_dead_short') : null);
@@ -268,10 +269,10 @@
     s.cntEl = el('div.cnt');
     s.hintEl = el('div.hint', { text: T('vod_hint') });
     s.grid = new UI.VGrid({
-      width: GRID_W, height: 884, cols: COLS, cellW: CELL_W, cellH: CELL_H, items: [],
+      width: GRID_W, height: 870, cols: COLS, cellW: CELL_W, cellH: CELL_H, items: [],
       render: function (item, i, st) {
         var p = UI.poster(item, st, App.isFav(item));
-        p.style.marginLeft = Math.max(0, Math.floor((CELL_W - POSTER_W) / 2) - 10) + 'px';
+        p.style.marginLeft = Math.max(0, Math.floor((CELL_W - POSTER_W) / 2)) + 'px';
         // Barre dorée sous l'affiche : où on en est
         var f = progressOf(item), img = p.querySelector('.img');
         if (f > 0 && img) img.appendChild(el('div.vod-prog', null, [el('div', { style: { width: Math.round(f * 100) + '%' } })]));

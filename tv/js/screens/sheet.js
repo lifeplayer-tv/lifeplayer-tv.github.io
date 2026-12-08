@@ -10,7 +10,8 @@
       sh_play: 'Lecture',
       sh_play_ep: 'Lecture {ep}',
       sh_continue: 'Reprendre {ep}',
-      sh_fav: 'Favori',
+      sh_fav: 'Ajouter aux favoris', sh_fav_on: 'Retirer des favoris', sh_director_l: 'Réalisation', sh_cast_l: 'Avec', sh_same: 'Dans la même catégorie',
+      sh_seasons1: '1 saison', sh_seasonsN: '{n} saisons',
       sh_season: 'Saison {n}',
       sh_episode: 'Épisode {n}',
       sh_episodes: '{n} épisodes',
@@ -19,7 +20,7 @@
       sh_director: 'Réalisation : {v}',
       sh_cast: 'Avec : {v}',
       sh_min: '{n} min',
-      sh_hm: '{h} h {m}',
+      sh_hm: '{h} h {m} min',
       sh_no_url: 'Lien de lecture indisponible.',
       sh_last_seen: 'Dernier vu',
       sh_error: 'Impossible de charger la fiche : {e}'
@@ -28,7 +29,8 @@
       sh_play: 'Play',
       sh_play_ep: 'Play {ep}',
       sh_continue: 'Resume {ep}',
-      sh_fav: 'Favorite',
+      sh_fav: 'Add to favorites', sh_fav_on: 'Remove from favorites', sh_director_l: 'Director', sh_cast_l: 'Cast', sh_same: 'In the same category',
+      sh_seasons1: '1 season', sh_seasonsN: '{n} seasons',
       sh_season: 'Season {n}',
       sh_episode: 'Episode {n}',
       sh_episodes: '{n} episodes',
@@ -88,7 +90,50 @@
       '.sh-ep-img .dur { position:absolute; right:10px; bottom:10px; background:rgba(0,0,0,.75); border-radius:8px; padding:2px 10px; font-size:20px; color:#fff; }',
       '.sh-ep-t { padding:12px 14px 4px; font-size:24px; font-weight:700; }',
       '.sh-ep.focused .sh-ep-t { color:var(--accent); }',
-      '.sh-ep-p { padding:0 14px 12px; font-size:19px; line-height:1.35; color:var(--muted); height:62px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }'
+      '.sh-ep-p { padding:0 14px 12px; font-size:19px; line-height:1.35; color:var(--muted); height:62px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }',
+      /* ---- Mise en page Android : en-tête, affiche à gauche, puces, Réalisation / Avec, résumé, boutons, même catégorie ---- */
+      '.sh .header { position:relative; z-index:3; }',
+      '.sh-bg { filter:blur(6px) brightness(.5); }',
+      '.sh-shade { background:linear-gradient(90deg, rgba(11,6,18,.97) 0%, rgba(11,6,18,.85) 35%, rgba(11,6,18,.35) 75%, rgba(11,6,18,.25) 100%); }',
+      '.sh-poster { left:57px; top:126px; width:348px; height:522px; border:3px solid rgba(226,184,90,.55); border-radius:16px; }',
+      '.sh-pfav { position:absolute; right:12px; top:12px; width:52px; height:52px; border-radius:10px; background:rgba(20,14,26,.85); color:#fff; font-size:30px; display:flex; align-items:center; justify-content:center; line-height:1; }',
+      '.sh-pfav.on { color:var(--accent); }',
+      '.sh-info { left:457px; right:60px; top:130px; }',
+      '.sh-title { font-size:62px; -webkit-line-clamp:1; white-space:nowrap; text-overflow:ellipsis; display:block; }',
+      '.sh-chips { margin-top:22px; gap:16px; flex-wrap:nowrap; overflow:hidden; }',
+      '.sh-chips .chip { font-size:30px; font-weight:700; padding:10px 22px; border-radius:12px; background:rgba(74,31,115,.92); white-space:nowrap; }',
+      '.sh-chips .chip.hl { background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); color:#1a0b2e; }',
+      '.sh-meta { margin-top:22px; font-size:30px; color:#fff; }',
+      '.sh-meta .k { color:var(--accent); font-weight:700; margin-right:18px; }',
+      '.sh-plot { margin-top:24px; font-size:31px; line-height:1.45; -webkit-line-clamp:2; max-height:92px; color:#f4f1f6; }',
+      '.sh-btns { margin-top:30px; gap:22px; }',
+      '.sh-btns .btn { padding:22px 44px; font-size:34px; border-radius:18px; }',
+      '.sh-btns .btn.primary .ic, .sh-btns .btn.focused:first-child .ic { width:52px; height:52px; border-radius:50%; background:#2a1a40; color:#e2b85a; display:inline-flex; align-items:center; justify-content:center; font-size:24px; padding-left:4px; }',
+      '.sh-btns .btn .ic { color:var(--accent); }',
+      '.sh-same { position:absolute; left:41px; top:676px; }',
+      '.sh-same-t { margin-left:16px; font-size:32px; font-weight:800; color:var(--accent); }',
+      '.sh-mini { position:relative; width:192px; height:285px; border-radius:14px; background:#0b0e14 center/cover no-repeat; border:3px solid rgba(217,211,226,.25); box-shadow:0 10px 24px rgba(0,0,0,.6); transition:transform .12s; }',
+      '.sh-mini.focused { border-color:var(--accent); transform:scale(1.06); box-shadow:0 0 26px rgba(226,184,90,.4); }',
+      '.sh-mini .rating { position:absolute; left:8px; top:8px; padding:2px 9px; border-radius:8px; background:rgba(20,14,26,.85); font-size:20px; font-weight:800; color:#fff; }',
+      '.sh-mini .fav { position:absolute; right:8px; top:8px; width:38px; height:38px; border-radius:8px; background:rgba(20,14,26,.85); color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center; }',
+      '.sh-mini .fav.on { color:var(--accent); }',
+      '.sh-mini .lang { position:absolute; left:8px; bottom:8px; padding:2px 8px; border-radius:8px; background:rgba(26,11,46,.92); border:2px solid rgba(226,184,90,.7); font-size:18px; font-weight:800; }',
+      /* séries */
+      '.sh.series .sh-poster { left:57px; top:123px; width:275px; height:405px; }',
+      '.sh.series .sh-info { left:380px; top:126px; }',
+      '.sh.series .sh-title { font-size:56px; }',
+      '.sh.series .sh-chips { margin-top:16px; height:auto; }',
+      '.sh.series .sh-meta { margin-top:16px; font-size:28px; }',
+      '.sh.series .sh-plot { margin-top:16px; font-size:29px; -webkit-line-clamp:2; max-height:86px; }',
+      '.sh.series .sh-btns { margin-top:22px; }',
+      '.sh-seasons { left:43px; top:545px; }',
+      '.sh-seasons .tab { width:200px; padding:14px 10px; font-size:32px; border-radius:16px; background:#4a1f73; border-color:#4a1f73; }',
+      '.sh-eps { left:43px; top:660px; }',
+      '.sh-ep { width:393px; background:rgba(26,16,41,.92); border:3px solid transparent; }',
+      '.sh-ep-img { width:100%; height:220px; }',
+      '.sh-ep-img .epn { position:absolute; left:12px; top:12px; padding:4px 12px; border-radius:8px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); color:#1a0b2e; font-size:22px; font-weight:800; }',
+      '.sh-ep-img .dur { font-size:22px; padding:4px 12px; background:rgba(20,14,26,.85); }',
+      '.sh-ep-t { padding:16px 16px 14px; font-size:26px; line-height:1.4; height:104px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -165,7 +210,10 @@
 
   function ratingText(r) {
     var n = Number(r);
-    return n > 0 ? '★ ' + n.toFixed(1) : '';
+    // Comme Android : « ★ 7,0 / 10 »
+    if (!(n > 0)) return '';
+    var s = n.toFixed(1);
+    return '★ ' + (I18N.lang === 'fr' ? s.replace('.', ',') : s) + ' / 10';
   }
 
   function bgUrl(u) { return 'url("' + String(u).replace(/"/g, '%22') + '")'; }
@@ -199,7 +247,8 @@
   function setFavLabel() {
     var fav = App.isFav(S.item);
     S.favBtn.querySelector('.ic').textContent = fav ? '♥' : '♡';
-    S.favBtn.querySelector('.t').textContent = T('sh_fav');
+    S.favBtn.querySelector('.t').textContent = T(fav ? 'sh_fav_on' : 'sh_fav');
+    if (S.posterFav) { S.posterFav.textContent = fav ? '♥' : '♡'; S.posterFav.classList.toggle('on', fav); }
   }
 
   function playMovie() {
@@ -245,14 +294,15 @@
   }
 
   function epCard(ep, i, st) {
-    var img = el('div.sh-ep-img', ep.image ? { style: { backgroundImage: bgUrl(ep.image) } } : { text: 'E' + ep.number });
+    // Comme Android : image, pastille dorée « E1 », durée en bas à droite, titre de l'épisode sur deux lignes
+    var img = el('div.sh-ep-img', ep.image ? { style: { backgroundImage: bgUrl(ep.image) } } : { style: { backgroundImage: bgUrl(S.item.logo || '') } });
+    img.appendChild(el('span.epn', { text: 'E' + ep.number }));
     var d = fmtDur(ep.duration);
     if (d) img.appendChild(el('span.dur', { text: d }));
     if (S.resumeEp === ep) img.appendChild(el('span.last', { text: T('sh_last_seen') }));
     return el('div.sh-ep' + (st.focused ? '.focused' : ''), null, [
       img,
-      el('div.sh-ep-t.ellipsis', { text: 'E' + ep.number + ' · ' + epTitle(ep) }),
-      el('div.sh-ep-p', { text: ep.plot || '' })
+      el('div.sh-ep-t', { text: String(ep.title || '').trim() || T('sh_episode', { n: ep.number }) })
     ]);
   }
 
@@ -269,26 +319,27 @@
     if (back) S.bg.style.backgroundImage = bgUrl(back);
 
     S.chips.innerHTML = '';
-    var tag = U.splitTitle(it.name).tag;
-    if (tag) S.chips.appendChild(UI.chip(tag));
+    var r = ratingText(d.rating || it.rating);
+    if (r) S.chips.appendChild(UI.chip(r, true));
     var y = year(d.release);
     if (y) S.chips.appendChild(UI.chip(y));
     var du = fmtDur(d.duration);
     if (du && it.kind !== 'series') S.chips.appendChild(UI.chip(du));
-    String(d.genre || '').split(/\s*[,\/|]\s*/).filter(function (g) { return g; }).slice(0, 3).forEach(function (g) {
-      S.chips.appendChild(UI.chip(g));
-    });
-    var r = ratingText(d.rating || it.rating);
-    if (r) S.chips.appendChild(UI.chip(r, true));
-    if (it.kind === 'series' && S.eps.length) S.chips.appendChild(UI.chip(T('sh_episodes', { n: S.eps.length })));
+    if (it.kind === 'series' && S.eps.length) {
+      var ns = [];
+      S.eps.forEach(function (e) { if (ns.indexOf(e.season) < 0) ns.push(e.season); });
+      S.chips.appendChild(UI.chip((ns.length > 1 ? T('sh_seasonsN', { n: ns.length }) : T('sh_seasons1')) + ' · ' + T('sh_episodes', { n: S.eps.length })));
+    }
+    var genres = String(d.genre || '').split(/\s*[,\/|]\s*/).filter(function (g) { return g; }).slice(0, 3);
+    if (genres.length) S.chips.appendChild(UI.chip(genres.join(', ')));
 
     S.plot.textContent = d.plot || T('sh_no_plot');
     S.plot.classList.toggle('muted', !d.plot);
     S.meta.innerHTML = '';
-    if (d.director) S.meta.appendChild(el('div.sh-meta.ellipsis', { text: T('sh_director', { v: d.director }) }));
-    if (d.cast) S.meta.appendChild(el('div.sh-meta.ellipsis', { text: T('sh_cast', { v: d.cast }) }));
+    function metaLine(k, v) { return el('div.sh-meta.ellipsis', null, [el('span.k', { text: T(k) }), el('span', { text: v })]); }
+    if (d.director) S.meta.appendChild(metaLine('sh_director_l', d.director));
+    if (d.cast) S.meta.appendChild(metaLine('sh_cast_l', d.cast));
   }
-
   function buildSeries(restore) {
     var seasons = [];
     S.eps.forEach(function (e) { if (seasons.indexOf(e.season) < 0) seasons.push(e.season); });
@@ -332,13 +383,17 @@
     var restore = entry && entry.restore;
     var s = S = { item: item, eps: [], seasons: [], season: null, seasonEps: [], resumeEp: null, loaded: false, left: false };
 
-    var root = el('div.sh' + (isSeries ? '.series' : ''));
+    var root = el('div.sh.lp-dark' + (isSeries ? '.series' : ''));
     s.bg = el('div.sh-bg', item.logo ? { style: { backgroundImage: bgUrl(item.logo) } } : null);
     root.appendChild(s.bg);
     root.appendChild(el('div.sh-shade'));
     root.appendChild(el('div.sh-shade2'));
+    root.appendChild(UI.header(T(isSeries ? 'vod_series' : 'vod_movies')));
 
-    root.appendChild(el('div.sh-poster', item.logo ? { style: { backgroundImage: bgUrl(item.logo) } } : { text: (U.splitTitle(item.name).title || '?').slice(0, 2).toUpperCase() }));
+    var posterEl = el('div.sh-poster', item.logo ? { style: { backgroundImage: bgUrl(item.logo) } } : { text: (U.splitTitle(item.name).title || '?').slice(0, 2).toUpperCase() });
+    s.posterFav = el('span.sh-pfav', { text: '♡' });
+    posterEl.appendChild(s.posterFav);
+    root.appendChild(posterEl);
 
     s.chips = el('div.sh-chips');
     var r0 = ratingText(item.rating);
@@ -349,14 +404,13 @@
     s.favBtn = UI.button(T('sh_fav'), '♡', {
       onSelect: function () { App.toggleFav(s.item); setFavLabel(); }
     });
-    var backBtn = UI.button(T('back'), '↩', { onSelect: function () { App.back(); } });
+    var backBtn = UI.button(T('back'), '←', { onSelect: function () { App.back(); } });
     // Titre propre (sans « NL| ») ; la langue du fournisseur devient une étiquette
     var tt = U.splitTitle(item.name);
-    if (tt.tag) s.chips.insertBefore(UI.chip(tt.tag), s.chips.firstChild);
     if (tt.title.length > 32) root.classList.add('long');
     root.appendChild(el('div.sh-info', null, [
       el('div.sh-title', { text: tt.title }),
-      s.chips, s.plot, s.meta,
+      s.chips, s.meta, s.plot,
       el('div.sh-btns', null, [s.playBtn, s.favBtn, backBtn])
     ]));
     setFavLabel();
@@ -380,6 +434,29 @@
       root.appendChild(s.seasonsBox);
       root.appendChild(s.epsBox);
       root.appendChild(s.epsMsg);
+    } else {
+      // Comme Android : « Dans la même catégorie », rangée d'affiches du même groupe
+      s.sameRow = new HRow({
+        width: 1806, height: 320, itemW: 192, gap: 20, pad: 16,
+        render: function (it, i, st) {
+          var c = el('div.sh-mini' + (st.focused ? '.focused' : ''), { style: { backgroundImage: it.logo ? bgUrl(it.logo) : 'none' } });
+          if (it.rating && Number(it.rating) > 0) c.appendChild(el('span.rating', { text: '★ ' + Math.round(Number(it.rating)) }));
+          c.appendChild(el('span.fav' + (App.isFav(it) ? '.on' : ''), { text: App.isFav(it) ? '♥' : '♡' }));
+          var tg = U.splitTitle(it.name).tag;
+          if (tg) c.appendChild(el('span.lang', { text: tg }));
+          return c;
+        },
+        onSelect: function (it) { App.go('sheet', { item: it }, true); }
+      });
+      s.sameBox = el('div.sh-same.hidden', null, [el('div.sh-same-t', { text: T('sh_same') }), s.sameRow.el]);
+      root.appendChild(s.sameBox);
+      App.catalog(item.kind || 'movie').then(function (data) {
+        if (S !== s || s.left) return;
+        var list = ((data && data.items) || []).filter(function (x) { return x.cat === item.cat && x.id !== item.id; }).slice(0, 40);
+        if (!list.length) return;
+        s.sameRow.setItems(list, 0);
+        s.sameBox.classList.remove('hidden');
+      }, function () {});
     }
 
     App.details(item).then(function (d) {
