@@ -1322,3 +1322,7 @@ body.site .btn-gold, body.site .login-card .login-btn, body.site[data-page="play
 body.site .btn-gold:active, body.site .login-card .login-btn:active, body.site[data-page="playlist"] #plCard button.primary:active, body.admin button.primary:active {
   transform: translateY(3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(120, 75, 15, 0.5), 0 1px 0 #5c3a0c, 0 6px 12px -6px rgba(0, 0, 0, 0.7); }
 @media (prefers-reduced-motion: reduce) { body.site *, body.admin * { transition: none !important; } }
+/* v30 : nouveau logo (flammes) plus grand dans l'en-tête */
+body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 78px; }
+@media (max-width: 720px) { body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 58px; } }
+.logo img, .side-logo img, .login-logo img { image-rendering: auto; }
