@@ -1326,3 +1326,6 @@ body.site .btn-gold:active, body.site .login-card .login-btn:active, body.site[d
 body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 78px; }
 @media (max-width: 720px) { body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 58px; } }
 .logo img, .side-logo img, .login-logo img { image-rendering: auto; }
+header.top > img { height: 64px !important; }
+.side-head > img { height: 60px !important; }
+#waitingView img { height: 96px !important; }
