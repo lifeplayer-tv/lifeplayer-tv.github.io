@@ -31,6 +31,15 @@
       col_no_source: 'Aucune playlist n\'est configurée.',
       col_erase: 'Effacer',
       col_results_for: 'Résultats pour « {q} »',
+      col_fav_total_one: '{n} favori au total   ·   Appui long sur OK pour retirer un favori',
+      col_fav_total_many: '{n} favoris au total   ·   Appui long sur OK pour retirer un favori',
+      col_no_fav_live: 'Aucune chaîne en favori',
+      col_no_fav_movie: 'Aucun film en favori',
+      col_no_fav_series: 'Aucune série en favori',
+      col_fav_empty_help: 'Dans Direct, Films ou Séries, faites un appui long sur OK\nou utilisez le bouton « Ajouter aux favoris » d\'une fiche.',
+      col_clear_live: 'Vider les chaînes',
+      col_clear_movie: 'Vider les films',
+      col_clear_series: 'Vider les séries',
       col_pv_hint: 'OK : aperçu · OK 2 fois : plein écran',
       col_pv_loading: 'Chargement de la chaîne…',
       col_pv_error: 'Impossible de lire cette chaîne.',
@@ -64,6 +73,15 @@
       col_no_source: 'No playlist is set up.',
       col_erase: 'Clear',
       col_results_for: 'Results for “{q}”',
+      col_fav_total_one: '{n} favorite in total   ·   Long press OK to remove a favorite',
+      col_fav_total_many: '{n} favorites in total   ·   Long press OK to remove a favorite',
+      col_no_fav_live: 'No favorite channels',
+      col_no_fav_movie: 'No favorite movies',
+      col_no_fav_series: 'No favorite series',
+      col_fav_empty_help: 'In Live, Movies or Series, long press OK\nor use the “Add to favorites” button on a detail page.',
+      col_clear_live: 'Clear channels',
+      col_clear_movie: 'Clear movies',
+      col_clear_series: 'Clear series',
       col_pv_hint: 'OK: preview · OK twice: full screen',
       col_pv_loading: 'Loading channel…',
       col_pv_error: 'This channel cannot be played.',
@@ -109,6 +127,9 @@
       '.col-screen.col-search { background: transparent !important; }',
       '.col-bg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #0a0412; }',
       '.col-search .header { position: relative; }',
+      '.col-search .col-empty-ic { font-size: 130px; margin-bottom: 18px; }',
+      '.col-search .col-empty-t { font-size: 44px; margin-bottom: 18px; }',
+      '.col-search .col-empty-s { font-size: 30px; white-space: pre-line; }',
       '.col-search .col-bar .tab { font-size: 32px; padding: 16px 30px; }',
       '.col-search .col-bar .col-input { flex: 1; width: auto; min-width: 0; height: 92px; font-size: 34px; padding-left: 84px; border-radius: 20px; border-width: 3px; ' +
         'background: #1a1024 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%276.5%27 fill=%27none%27 stroke=%27%23e2b85a%27 stroke-width=%272.4%27/%3E%3Cpath d=%27M15 15l6 6%27 stroke=%27%23e2b85a%27 stroke-width=%272.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") 26px center / 40px no-repeat; }',
@@ -234,8 +255,9 @@
     function updateHelp() {
       var data = loaded(S.kind), parts = [];
       if (isFav) {
-        parts.push(T('col_count', { n: data ? S.items.length : favKeyCount(S.kind) }));
-        parts.push(T('col_fav_help'));
+        // Comme Android : total de tous les favoris (chaînes, films, séries)
+        var total = favKeyCount('live') + favKeyCount('movie') + favKeyCount('series');
+        parts.push(T(total > 1 ? 'col_fav_total_many' : 'col_fav_total_one', { n: total }));
       } else if (!queryOk()) {
         parts.push(T('col_search_min'));
       } else if (!data) {
@@ -252,9 +274,13 @@
       if (isFav) {
         var data = loaded(S.kind);
         S.items = data ? favItems(data) : [];
-        if (S.kind === 'live') S.list.setItems(S.items, true);
+        if (!S.items.length) {                    // plus rien : message « Aucune … en favori » (comme Android)
+          var wasList = Nav.current === S.list;
+          renderContent();
+          if (wasList) Nav.focus(S.tabs[S.kind]);
+        } else if (S.kind === 'live') S.list.setItems(S.items, true);
         else { S.list.setItems(S.items); S.list.setIndex(Math.min(i, S.items.length - 1)); }
-        if (!S.items.length && Nav.current === S.list) Nav.focus(S.tabs[S.kind]);
+        updateFavClear();
       } else {
         S.list.redraw();
       }
@@ -262,8 +288,17 @@
       updateHelp();
     }
 
+    /** Favoris : bouton « Vider les chaînes / films / séries » seulement s'il y a quelque chose à vider */
+    function updateFavClear() {
+      if (!isFav || !S.favClear) return;
+      var show = favKeyCount(S.kind) > 0;
+      S.favClear.querySelector('.t').textContent = T('col_clear_' + S.kind);
+      S.favClear.style.display = show ? '' : 'none';
+      S.favClear.classList.toggle('focusable', show);
+    }
+
     function emptyFn() {
-      return isFav ? emptyState(T('col_fav_empty'), T('col_fav_empty_hint'))
+      return isFav ? emptyState(T('col_no_fav_' + S.kind), T('col_fav_empty_help'))
         : emptyState(T('col_no_result'), T('col_no_result_hint'));
     }
 
@@ -402,7 +437,14 @@
       var items = S.items = itemsFor(kind, data);
       var idx = S.restoreIndex || 0;
       S.restoreIndex = 0;
-      if (kind === 'live' && !isFav) {
+      updateFavClear();
+      if (isFav && !items.length) {               // comme Android : grand message centré
+        content.appendChild(emptyFn());
+        updateHelp();
+        if (hadFocus) Nav.focus(S.tabs[kind]);
+        return;
+      }
+      if (kind === 'live') {
         // Comme Android : chaînes à gauche, aperçu vidéo et programme de la chaîne survolée à droite
         if (window.LPLive) LPLive.css();
         var lw = el('div.panel.col-listwrap.col-split');
@@ -434,21 +476,9 @@
         if (hadFocus) Nav.focus(items.length ? S.list : S.tabs[kind]);
         return;
       }
-      if (kind === 'live') {
-        var cats = prep(kind, data).cats;
-        var wrap = el('div.panel.col-listwrap');
-        content.appendChild(wrap);
-        S.list = new UI.VList({
-          height: CONTENT_H - 20, rowH: 88, items: items, index: idx,
-          render: function (it, i, st) { return UI.channelRow(it, i, st, { fav: App.isFav(it), sub: cats[it.cat] || '' }); },
-          onSelect: function (it, i) { App.go('playback', { list: S.items, index: i, live: true }); },
-          onLong: onLong,
-          empty: emptyFn
-        });
-        wrap.appendChild(S.list.el);
-      } else {
+      {
         S.list = new UI.VGrid({
-          width: isFav ? 1840 : 1740, height: isFav ? CONTENT_H : CONTENT_H - 24, cols: isFav ? 7 : 6, cellW: isFav ? 262 : 290, cellH: isFav ? 456 : 540, items: items,
+          width: 1740, height: CONTENT_H - 24, cols: 6, cellW: 290, cellH: 540, items: items,   // 6 colonnes comme Android
           render: function (it, i, st) { return UI.poster(it, st, App.isFav(it)); },
           onSelect: function (it) { App.go('sheet', { item: it }); },
           onLong: onLong,
@@ -505,12 +535,11 @@
         if (!(S.kind === 'live' || S.kind === 'movie' || S.kind === 'series')) S.kind = 'live';
 
         var root = S.root = el('div.col-screen');
-        if (!isFav) {
-          // Fond dans un calque à part, percé à l'endroit de l'aperçu (sinon la vidéo de la télé est cachée)
-          root.classList.add('col-search');
-          S.bg = el('div.col-bg');
-          root.appendChild(S.bg);
-        }
+        // Fond dans un calque à part, percé à l'endroit de l'aperçu (sinon la vidéo de la télé est cachée).
+        // Favoris et Recherche partagent la même mise en page (comme sur Android).
+        root.classList.add('col-search');
+        S.bg = el('div.col-bg');
+        root.appendChild(S.bg);
         root.appendChild(UI.header(T(isFav ? 'col_fav_title' : 'col_search_title')));
         root.appendChild(window.LPRail(isFav ? 'favorites' : 'search'));
         root.classList.add('lp-dark');
@@ -524,7 +553,8 @@
 
         if (isFav) {
           bar.appendChild(el('div.col-spacer'));
-          bar.appendChild(UI.button(T('col_clear'), '🗑', { onSelect: askClear }));
+          S.favClear = UI.button(T('col_clear_' + S.kind), '🗑', { onSelect: askClear });
+          bar.appendChild(S.favClear);
         } else {
           var input = S.input = el('input.field.focusable.col-input', { type: 'text', placeholder: T('col_search_ph'), autocomplete: 'off', spellcheck: 'false' });
           input.value = S.query;
