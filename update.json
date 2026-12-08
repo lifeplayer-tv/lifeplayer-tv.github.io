@@ -7,6 +7,8 @@
     "url_arm64":  "https://lifeplayertv.com/dl/v2.17/LifePlayer-arm64.apk",
     "sha256_arm64":  "b62292d05f1e10e69582a3740d11a14faa8fa8a5bf5422eb565051142caf939b",
     "size_arm64":  59152953,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.17/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.17/LifePlayer-arm64.apk",
     "notes":  {
                   "fr":  "• Nouvelle animation de démarrage avec le logo Life Player",
                   "en":  "• New startup animation with the Life Player logo"
