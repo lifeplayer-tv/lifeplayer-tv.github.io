@@ -13,7 +13,8 @@
       su_connect: 'Se connecter', su_connecting: 'Connexion…', su_missing: 'Remplissez tous les champs.',
       st_title: 'État de cette télé', st_mac: 'Adresse MAC', st_code: 'Code appareil', st_access: 'Accès Life Player',
       st_playlist: 'Playlist', st_none: 'aucune', st_scan: 'Scannez avec le téléphone',
-      st_scan_help: 'pour voir cet état et envoyer votre playlist'
+      st_scan_help: 'pour voir cet état et envoyer votre playlist',
+      st_checked: 'Vérifié', st_checking: 'en cours…', st_offline: 'hors connexion'
     },
     en: {
       su_title: 'Add your playlist', su_title_add: 'Add another playlist', su_cancel: 'Cancel',
@@ -24,35 +25,46 @@
       su_connect: 'Connect', su_connecting: 'Connecting…', su_missing: 'Please fill in all fields.',
       st_title: 'This TV\'s status', st_mac: 'MAC address', st_code: 'Device code', st_access: 'Life Player access',
       st_playlist: 'Playlist', st_none: 'none', st_scan: 'Scan with your phone',
-      st_scan_help: 'to see this status and send your playlist'
+      st_scan_help: 'to see this status and send your playlist',
+      st_checked: 'Checked', st_checking: 'in progress…', st_offline: 'offline'
     }
   });
 
   /** Carte « État de cette télé » (réutilisée par l'écran d'activation) */
   window.StateCard = function (showIds) {
-    function line(label, value, cls) {
-      return el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', gap: '20px' } }, [
-        el('span.muted', { text: label, style: { fontSize: '24px' } }),
-        el('span' + (cls ? '.' + cls : ''), { text: value, style: { fontSize: '26px', fontWeight: '700', textAlign: 'right' } })
+    // Comme DeviceStateCard d'Android : libellé 240 px à gauche, valeur à droite
+    function row(label, valueEl) {
+      return el('div', { style: { display: 'flex', alignItems: 'center', padding: '10px 0' } }, [
+        el('span.muted', { text: label, style: { fontSize: '26px', width: '240px', flex: '0 0 240px' } }),
+        el('div', { style: { flex: '1', display: 'flex', justifyContent: 'flex-end', minWidth: '0' } }, [valueEl])
       ]);
     }
+    function val(text, style) {
+      var o = { fontSize: '26px', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' };
+      for (var k in style || {}) o[k] = style[k];
+      return el('span', { text: text, style: o });
+    }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
     var s = App.state.source;
     var st = Panel.effective(Panel.state.access);
-    var color = st === 'active' ? 'var(--ok)' : st === 'trial' ? 'var(--accent)' : st ? 'var(--danger)' : 'var(--muted)';
-    var access = el('span', { text: Panel.label(), style: { color: color, background: 'rgba(255,255,255,.06)', borderRadius: '999px', padding: '6px 18px', fontWeight: '800', fontSize: '24px' } });
-    return el('div.panel', { style: { width: '620px', padding: '34px' } }, [
-      el('div', { text: T('st_title'), style: { fontSize: '32px', fontWeight: '800', marginBottom: '12px' } }),
-      showIds ? line(T('st_mac'), Panel.mac, 'mono') : null,
-      showIds ? line(T('st_code'), Panel.code, 'accent') : null,
-      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0' } }, [el('span.muted', { text: T('st_access'), style: { fontSize: '24px' } }), access]),
-      line(T('st_playlist'), s ? (s.type === 'xtream' ? 'Xtream · ' : 'M3U · ') + Api.label(s) : T('st_none')),
-      el('div', { style: { height: '2px', background: '#2f1f48', margin: '18px 0' } }),
-      el('div', { style: { display: 'flex', gap: '26px', alignItems: 'center' } }, [
-        UI.qr(Panel.siteUrl(), 210),
+    var rgb = st === 'active' ? '94,227,155' : st === 'trial' ? '226,184,90' : st ? '255,107,107' : '160,150,176';
+    var access = el('span', { text: Panel.label(), style: { color: 'rgb(' + rgb + ')', background: 'rgba(' + rgb + ',.15)', borderRadius: '999px', padding: '6px 20px', fontWeight: '700', fontSize: '24px', whiteSpace: 'nowrap' } });
+    var at = Panel.state.checkedAt, d = new Date(at);
+    var checked = Panel.state.checking ? T('st_checking') : !at ? T('st_offline') : pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    return el('div.panel', { style: { width: '660px', padding: '40px', borderRadius: '32px', flex: '0 0 auto' } }, [
+      el('div', { text: T('st_title'), style: { fontSize: '34px', fontWeight: '700', marginBottom: '10px' } }),
+      showIds ? row(T('st_mac'), val(Panel.mac, { fontSize: '28px', fontWeight: '700', fontFamily: 'monospace' })) : null,
+      showIds ? row(T('st_code'), val(Panel.code, { fontSize: '32px', fontWeight: '700', fontFamily: 'monospace', color: 'var(--accent)' })) : null,
+      row(T('st_access'), access),
+      row(T('st_playlist'), val(s ? (s.type === 'xtream' ? 'Xtream · ' : 'M3U · ') + Api.label(s) : T('st_none'), s ? null : { color: 'var(--muted)' })),
+      row(T('st_checked'), val(checked, { fontWeight: '400', color: !at && !Panel.state.checking ? 'var(--danger)' : '#fff' })),
+      el('div', { style: { height: '2px', background: '#2f1f48', margin: '20px 0' } }),
+      el('div', { style: { display: 'flex', gap: '28px', alignItems: 'center' } }, [
+        UI.qr(Panel.siteUrl(), 236),
         el('div', null, [
-          el('div', { text: T('st_scan'), style: { fontSize: '28px', fontWeight: '800' } }),
-          el('div.muted', { text: T('st_scan_help'), style: { fontSize: '22px', margin: '8px 0 12px', lineHeight: '1.4' } }),
-          el('div.accent', { text: Panel.siteLabel, style: { fontSize: '22px' } })
+          el('div', { text: T('st_scan'), style: { fontSize: '28px', fontWeight: '700' } }),
+          el('div.muted', { text: T('st_scan_help'), style: { fontSize: '24px', margin: '8px 0', lineHeight: '32px' } }),
+          el('div.accent', { text: Panel.siteLabel, style: { fontSize: '22px', lineHeight: '28px' } })
         ])
       ])
     ]);
