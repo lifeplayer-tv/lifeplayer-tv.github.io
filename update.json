@@ -1,14 +1,14 @@
 {
-    "versionCode":  26,
-    "versionName":  "2.14",
-    "url":  "https://lifeplayertv.com/dl/v2.14/LifePlayer.apk",
-    "sha256":  "1aa6abc7bdb17d12b533ffd9f9cb13f84be7727a3fc937c36de31e8023b34801",
-    "size":  46168183,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.14/LifePlayer-arm64.apk",
-    "sha256_arm64":  "f8079f8edbf7c4f7564fa60e0d63d7a69d2071400db761bca0842cdc3a3da647",
-    "size_arm64":  58958445,
+    "versionCode":  27,
+    "versionName":  "2.15",
+    "url":  "https://lifeplayertv.com/dl/v2.15/LifePlayer.apk",
+    "sha256":  "d08ea409e79e788080666e0695e9a1e7eacaddbcdfa4f91299dc3b9cb0549b4b",
+    "size":  46344695,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.15/LifePlayer-arm64.apk",
+    "sha256_arm64":  "564ac0fb837932cf9263fd830b13ff47414c90327b599e72aa59524672cc457c",
+    "size_arm64":  59134957,
     "notes":  {
-                  "fr":  "• Nouveau logo Life Player, redessiné en haute définition\n• Écran de démarrage et en-têtes aux couleurs du logo",
-                  "en":  "• New Life Player logo, redrawn in high definition\n• Startup screen and headers in the logo colours"
+                  "fr":  "• Logo Life Player d'origine, intégré sans cadre et en haute définition",
+                  "en":  "• Original Life Player logo, frameless and in high definition"
               }
 }
