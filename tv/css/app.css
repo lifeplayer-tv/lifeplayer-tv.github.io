@@ -313,9 +313,10 @@ body { font-family: "Inter", "SamsungOne", "Roboto", Arial, sans-serif; color: #
 
 /* Fond de l'accueil : grille de losanges dorés très discrète */
 #stage .home .hbg { background:
-  repeating-linear-gradient(45deg, rgba(226,184,90,.05) 0 1px, transparent 1px 64px),
-  repeating-linear-gradient(-45deg, rgba(226,184,90,.05) 0 1px, transparent 1px 64px),
-  radial-gradient(1400px 700px at 30% 25%, #3a0c5e 0%, #14031f 45%, #000 80%); }
+  repeating-linear-gradient(45deg, rgba(226,184,90,.05) 0 1px, transparent 1px 92px),
+  repeating-linear-gradient(-45deg, rgba(226,184,90,.05) 0 1px, transparent 1px 92px),
+  linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.85) 100%),
+  linear-gradient(180deg, #14031f 0%, #2a0845 45%, #0a0210 62%, #000 100%); }
 /* Logo d'origine dans « À propos » */
 .set-about-head { display: flex; align-items: center; gap: 14px; }
 .set-about-head img { height: 64px; }

@@ -72,7 +72,8 @@
     document.head.appendChild(el('style', { id: 'css-home', html: [
       '.home { position:absolute; top:0; right:0; bottom:0; left:0; background:transparent; }',
       '.home .hbg { position:absolute; top:0; right:0; bottom:0; left:0; background:radial-gradient(1400px 700px at 30% 25%, #3a0c5e 0%, #14031f 45%, #000 80%); }',
-      '.home .waves { position:absolute; left:0; right:0; top:120px; height:520px; opacity:.55; background:repeating-linear-gradient(170deg, transparent 0 46px, rgba(155,59,230,.18) 46px 50px); }',
+      '.home .waves { position:absolute; top:0; right:0; bottom:0; left:0; }',
+      '.home .waves svg { width:100%; height:100%; display:block; }',
       '.pico { display:inline-block; position:relative; }',
       '.pico svg { width:100%; height:100%; display:block; overflow:visible; }',
       '.pico .bg { fill:url(#lpBadge); }',
@@ -83,23 +84,23 @@
       '.focused .pico .ring { opacity:0; }',
       '.focused .pico .ic { stroke:#1a0b2e; }',
       '.focused .pico .ic .fill { fill:#1a0b2e; }',
-      '.home .icons { position:absolute; right:330px; top:62px; display:flex; background:rgba(20,8,31,.85); border:2px solid rgba(226,184,90,0.18); padding:10px; border-radius:70px; }',
+      '.home .icons { position:absolute; right:286px; top:40px; display:flex; background:rgba(20,8,31,.85); border:2px solid rgba(226,184,90,0.18); padding:10px; border-radius:70px; }',
       '.home .icons .round + .round { margin-left:16px; }',
       '.home .round { width:96px; height:96px; border-radius:50%; position:relative; }',
       '.home .round .pico { width:96px; height:96px; }',
       '.home .round.focused { transform:scale(1.1); }',
       '.home .round .lbl { display:none; }',
       '.home .round.focused .lbl { display:block; position:absolute; left:50%; top:112px; transform:translateX(-50%); white-space:nowrap; font-size:22px; color:#fff; background:rgba(0,0,0,.75); padding:4px 12px; border-radius:8px; z-index:3; }',
-      '.home .clock { position:absolute; right:60px; top:58px; text-align:right; }',
+      '.home .clock { position:absolute; right:60px; top:46px; text-align:right; }',
       '.home .clock .h { color:var(--accent); font-size:68px; font-weight:800; line-height:1; }',
       '.home .clock .d { color:var(--muted); font-size:26px; margin-top:8px; }',
-      '.home .tile { position:absolute; border-radius:30px; overflow:hidden; border:2px solid rgba(226,184,90,0.16); background:#1a1029 center/cover no-repeat; }',
+      '.home .tile { position:absolute; border-radius:32px; overflow:hidden; border:2px solid rgba(226,184,90,0.16); background:#1a1029 center/cover no-repeat; }',
       '.home .tile:after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg, transparent 35%, #000); }',
       '.home .tile .body { position:absolute; left:32px; bottom:28px; z-index:1; }',
       '.home .tile .name { color:var(--accent); font-size:48px; font-weight:800; margin-top:10px; }',
       '.home .tile .sub { color:rgba(255,255,255,.85); font-size:30px; margin-top:12px; }',
-      '.home .tile.big .body { left:48px; bottom:46px; }',
-      '.home .tile.big .name { font-size:80px; }',
+      '.home .tile.big .body { left:48px; bottom:44px; }',
+      '.home .tile.big .name { font-size:76px; }',
       '.home .tile.focused { border:6px solid var(--accent); transform:scale(1.05); }',
       '.home .tile.big.focused { transform:scale(1.025); }',
       '.home .tile.radio { background:linear-gradient(180deg, #3a1460, #14061f); }',
@@ -111,12 +112,12 @@
       '.home .tile.big .lastch { font-size:24px; padding:8px 18px; left:28px; top:28px; }',
       '.home .tile.cover { background-position:center 25%; }',
       '.home .lastch .dot { width:14px; height:14px; border-radius:50%; background:#e53935; margin-right:12px; flex:none; }',
-      '.home .legal { position:absolute; left:60px; right:60px; bottom:10px; text-align:center; font-size:20px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
-      '.home .bar { position:absolute; left:60px; right:60px; bottom:48px; height:80px; display:flex; align-items:center; padding:0 40px; ' +
-        'background:rgba(14,4,24,.75); border:2px solid rgba(226,184,90,0.27); border-radius:24px; font-size:26px; }',
-      '.home .bar .k { color:var(--accent); margin-right:16px; white-space:nowrap; }',
-      '.home .bar .v { font-weight:700; white-space:nowrap; }',
-      '.home .bar .sep { width:2px; height:44px; background:rgba(226,184,90,0.18); margin:0 28px; flex:none; }',
+      '.home .legal { position:absolute; left:60px; right:60px; bottom:44px; text-align:center; font-size:22px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
+      '.home .bar { position:absolute; left:60px; right:60px; bottom:96px; height:88px; display:flex; align-items:center; padding:0 40px; ' +
+        'background:rgba(14,4,24,.70); border:2px solid rgba(226,184,90,0.25); border-radius:24px; font-size:30px; }',
+      '.home .bar .k { color:var(--accent); margin-right:20px; white-space:nowrap; font-size:26px; font-weight:600; }',
+      '.home .bar .v { font-weight:700; white-space:nowrap; color:#fff; }',
+      '.home .bar .sep { width:2px; height:44px; background:rgba(226,184,90,0.19); margin:0 28px; flex:none; }',
       '.home .bar .grow { flex:1; min-width:0; display:flex; align-items:center; }',
       '.home .bar .grow .v { overflow:hidden; text-overflow:ellipsis; }'
     ].join('\n') }));
@@ -196,9 +197,19 @@
       var s = App.state.source;
       var root = el('div.home');
       // Fond (dégradé + vagues) dans un calque à part, percé à l'endroit de la vidéo de la tuile « TV en direct »
-      var bgLayer = homeBg = el('div.hbg', null, [el('div.waves')]);
+      var bgLayer = homeBg = el('div.hbg', null, [el('div.waves', { html: (function () {
+        var W = 1920, H = 1080, s = '<svg viewBox="0 0 1920 1080" preserveAspectRatio="none">';
+        [[0.18, 0.10, 0], [0.30, 0.08, 0.05], [0.42, 0.12, -0.05], [0.50, 0.06, 0.10]].forEach(function (w, i) {
+          var y = w[0], a = w[1], sh = w[2];
+          var d = 'M0,' + H * y + ' C' + W * (0.25 + sh) + ',' + H * (y - a) + ' ' + W * (0.55 + sh) + ',' + H * (y + a) + ' ' + W + ',' + H * (y - a / 2);
+          s += '<path d="' + d + '" fill="none" stroke="#9b3be6" stroke-opacity=".10" stroke-width="46"/>' +
+               '<path d="' + d + '" fill="none" stroke="#9b3be6" stroke-opacity=".22" stroke-width="14"/>' +
+               '<path d="' + d + '" fill="none" stroke="' + (i === 2 ? '#f8e7b0' : '#d9a6ff') + '" stroke-opacity="' + (i === 2 ? '.55' : '.32') + '" stroke-width="2.5"/>';
+        });
+        return s + '</svg>';
+      })() })]);
       root.appendChild(bgLayer);
-      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Life Player', style: { position: 'absolute', left: '60px', top: '60px', height: '100px' } }));
+      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Life Player', style: { position: 'absolute', left: '60px', top: '46px', height: '100px' } }));
 
       // Raccourcis ronds
       function round(icon, label, fn) {
@@ -238,8 +249,9 @@
         t.addEventListener('select', fn);
         return t;
       }
-      var TOP = 280, H = 640, GAP = 28, RX = 950, W2 = (1920 - 60 - RX - GAP) / 2, H2 = (H - GAP) / 2;
-      var first = tile(T('ho_live'), 'img/tile_live.jpg', 'live', [60, TOP, 860, H], function () { stopHomePreview(); App.go('live'); }, { big: true, sub: T('ho_live_sub') });
+      // Mêmes proportions que l'accueil Android : grande tuile 1,05 part, grille 2 × 2 à droite, espaces de 28 px
+      var TOP = 194, H = 672, GAP = 28, BW = 908, RX = 60 + BW + GAP, W2 = (1920 - 60 - RX - GAP) / 2, H2 = (H - GAP) / 2;
+      var first = tile(T('ho_live'), 'img/tile_live.jpg', 'live', [60, TOP, BW, H], function () { stopHomePreview(); App.go('live'); }, { big: true, sub: T('ho_live_sub') });
       root.appendChild(first);
       // Dernière chaîne regardée en fond de la tuile ; s'il n'y en a pas (ou si elle ne démarre pas), l'image reste
       var last = window.LPLastChannel.get();
@@ -247,13 +259,13 @@
         var chip = el('div.lastch.hidden', null, [el('span.dot'), el('span', { text: U.splitTitle(last.title).title })]);
         first.appendChild(chip);
         homePreview = true;
-        Player.setRect({ x: 60, y: TOP, w: 860, h: H });
+        Player.setRect({ x: 60, y: TOP, w: BW, h: H });
         Player.play(last.url, {
           onState: function (st) {
             if (!homePreview) return;
             if (st === 'playing') {
               first.classList.add('playing'); chip.classList.remove('hidden');
-              UI.videoHole(bgLayer, { x: 60, y: TOP, w: 860, h: H });
+              UI.videoHole(bgLayer, { x: 60, y: TOP, w: BW, h: H });
             }
           },
           onError: function () {
@@ -287,6 +299,8 @@
       function radioTile(box) {
         var t = tile(T('ho_radio'), null, 'radio', box, function () { App.go('radio'); });
         t.classList.add('radio');
+        // fond violet comme Android (le style « backgroundImage: none » de la tuile l'écrasait)
+        t.style.backgroundImage = 'linear-gradient(180deg, #3a1460, #14061f)';
         var arcs = '';
         [16, 27, 38].forEach(function (r, i) {
           var o = (1 - i * 0.25).toFixed(2);
