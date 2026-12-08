@@ -898,3 +898,46 @@ body.site .lang button { font-size: 14px; font-weight: 700; padding: 8px 13px; b
 }
 @media (max-width: 380px) { body.site .head-reseller { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.site .site-bar, body.site .site-logo img, body.site .site-nav a::after { transition: none; } }
+
+/* v22 — Pied de page premium : plus grand, plus lisible, filet doré */
+body.site .site-foot { position: relative; padding: 84px 0 34px; margin-top: 40px; border-top: 0;
+  background: radial-gradient(900px 300px at 50% 0%, rgba(226, 184, 90, 0.07), transparent 70%), linear-gradient(180deg, rgba(12, 6, 19, 0.7), #040207); }
+body.site .site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 184, 90, 0.15) 15%, var(--gold-2) 50%, rgba(226, 184, 90, 0.15) 85%, transparent);
+  box-shadow: 0 0 18px rgba(226, 184, 90, 0.35); }
+body.site .site-foot .site-wrap { max-width: 1280px; padding: 0 32px; }
+body.site .foot-cols { grid-template-columns: 1.7fr 1fr 1fr; gap: 48px; }
+body.site .foot-brand .site-logo { gap: 14px; }
+body.site .foot-brand .site-logo img { height: 58px; }
+body.site .foot-brand .brand { font-size: 31px; letter-spacing: -0.01em; }
+body.site .foot-brand p { margin-top: 18px; font-size: 18px; line-height: 1.55; color: #d9cfe6; max-width: 380px;
+  font-family: "Playfair Display", Georgia, serif; font-style: normal; font-weight: 600; }
+body.site .foot-col { gap: 14px; }
+body.site .foot-col h4 { font-size: 14px; font-weight: 800; letter-spacing: 0.22em; color: var(--gold-2); margin: 6px 0 8px; }
+body.site .foot-col a { position: relative; align-self: flex-start; font-size: 17px; font-weight: 500; color: #ece4f5; padding-bottom: 2px; transition: color 0.2s; }
+body.site .foot-col a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+body.site .foot-col a:hover { color: var(--gold-1); }
+body.site .foot-col a:hover::after { transform: scaleX(1); }
+body.site .foot-bottom { margin-top: 64px; padding-top: 26px; border-top: 1px solid rgba(226, 184, 90, 0.14); }
+body.site .foot-copy { font-size: 15px; color: #b8adc9; letter-spacing: 0.02em; }
+body.site .site-foot .foot-bottom .foot-notice { margin-top: 10px; font-size: 14px; line-height: 1.6; color: #9d92ae; max-width: 860px; }
+
+@media (max-width: 1060px) {
+  body.site .site-foot { padding-top: 64px; }
+  body.site .site-foot .site-wrap { padding: 0 24px; }
+  body.site .foot-cols { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  body.site .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  body.site .site-foot { padding: 52px 0 28px; }
+  body.site .site-foot .site-wrap { padding: 0 18px; }
+  body.site .foot-cols { gap: 34px 20px; }
+  body.site .foot-brand .site-logo img { height: 48px; }
+  body.site .foot-brand .brand { font-size: 26px; }
+  body.site .foot-brand p { font-size: 16.5px; }
+  body.site .foot-col a { font-size: 16px; }
+  body.site .foot-col h4 { font-size: 13px; }
+  body.site .foot-bottom { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { body.site .foot-col a::after { transition: none; } }
+@media (max-width: 1060px) { body.site .site-foot { padding-bottom: 104px; } }
