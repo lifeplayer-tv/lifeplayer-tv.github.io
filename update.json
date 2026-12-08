@@ -7,6 +7,8 @@
     "url_arm64":  "https://lifeplayertv.com/dl/v2.16/LifePlayer-arm64.apk",
     "sha256_arm64":  "fe0573ad7a37d3778e26959e6d4a13319d555f440e4c1fbddccb389381678bad",
     "size_arm64":  59134957,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.16/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.16/LifePlayer-arm64.apk",
     "notes":  {
                   "fr":  "• Logo et nom plus discrets sur l'accueil et dans les en-têtes",
                   "en":  "• Smaller, more discreet logo and name on the home screen and headers"
