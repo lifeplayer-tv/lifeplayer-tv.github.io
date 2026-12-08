@@ -177,6 +177,9 @@
     return i >= 0 ? list[i].title : null;
   }
 
+  // Partagé avec l'écran Guide TV (même habillage que le Direct, comme sur Android)
+  window.LPLive = { css: function () { injectCss(); } };
+
   var S = null;   // instance de l'écran affiché
 
   function render(params, entry) {
@@ -203,23 +206,7 @@
     root.appendChild(el('div.lv-help', { text: T('live_help') }));
 
     /* --- barre d'icônes : changer de rubrique sans repasser par l'accueil */
-    function rk(icon, label, fn, on) {
-      var r = el('div.rk.focusable' + (on ? '.on' : ''), null, [window.LPIcon ? LPIcon.pico(icon, 74) : el('span', { text: label.charAt(0) }), el('span.lbl', { text: label })]);
-      r.addEventListener('select', fn);
-      return r;
-    }
-    s.rail = el('div.lv-rail', null, [
-      rk('home', T('ho_home'), function () { App.home(); }),
-      rk('live', T('ho_live'), function () {}, true),
-      rk('guide', T('ho_guide'), function () { App.go('guide'); }),
-      rk('movie', T('ho_movies'), function () { App.go('vod', { kind: 'movie' }); }),
-      rk('series', T('ho_series'), function () { App.go('vod', { kind: 'series' }); }),
-      rk('replay', T('ho_replay'), function () { App.go('replay'); }),
-      rk('radio', T('ho_radio'), function () { App.go('radio'); }),
-      rk('star', T('ho_favorites'), function () { App.go('favorites'); }),
-      rk('search', T('ho_search'), function () { App.go('search'); }),
-      rk('settings', T('ho_settings'), function () { App.go('settings'); })
-    ]);
+    s.rail = window.LPRail('live');
     root.appendChild(s.rail);
 
     /* --- colonne 1 : catégories */

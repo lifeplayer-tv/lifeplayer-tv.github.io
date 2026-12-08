@@ -135,8 +135,9 @@
     }
     return el('div.lv-rail.lp-rail', null, [
       rk('home', 'home', T('ho_home'), function () { App.home(); }),
-      rk('live', 'live', T('ho_live'), function () { App.go('live'); }),
-      rk('guide', 'guide', T('ho_guide'), function () { App.go('guide'); }),
+      // Direct ↔ Guide TV : on bascule sans empiler l'historique (comme les onglets d'Android)
+      rk('live', 'live', T('ho_live'), function () { App.go('live', {}, active === 'guide'); }),
+      rk('guide', 'guide', T('ho_guide'), function () { App.go('guide', {}, active === 'live'); }),
       rk('movie', 'movie', T('ho_movies'), function () { App.go('vod', { kind: 'movie' }); }),
       rk('series', 'series', T('ho_series'), function () { App.go('vod', { kind: 'series' }); }),
       rk('replay', 'replay', T('ho_replay'), function () { App.go('replay'); }),
