@@ -6,7 +6,7 @@
 
   I18N.add({
     fr: {
-      live_title: 'TV en direct',
+      live_title: 'Direct',
       live_help: 'OK : aperçu · OK 2 fois : plein écran · Appui long : favori · CH +/− : changer',
       live_categories: 'Catégories',
       live_channels: 'Chaînes',
@@ -30,7 +30,7 @@
       live_badge: 'DIRECT', live_loading_channels: 'Chargement des chaînes…'
     },
     en: {
-      live_title: 'Live TV',
+      live_title: 'Live',
       live_help: 'OK: preview · OK twice: full screen · Long press: favorite · CH +/−: switch',
       live_categories: 'Categories',
       live_channels: 'Channels',
@@ -59,8 +59,9 @@
   // Version sombre et homogène : colonnes collées, séparées par un trait fin, barre d'icônes à gauche
   var M = 0, RAIL = 120, TOP = 112, BOTTOM = 1080, LINE = 2;
   var COLH = BOTTOM - TOP;                         // 968
-  var CAT = { x: RAIL + LINE, w: 470 };
-  var CHN = { x: CAT.x + CAT.w + LINE, w: 640 };
+  // Mêmes largeurs qu'Android : groupes, chaînes, puis aperçu + programme
+  var CAT = { x: RAIL + LINE, w: 500 };
+  var CHN = { x: CAT.x + CAT.w + LINE, w: 680 };
   var RIGHT = { x: CHN.x + CHN.w + LINE };
   RIGHT.w = 1920 - RIGHT.x;
   var PREV = { x: RIGHT.x, y: TOP, w: RIGHT.w, h: Math.round(RIGHT.w * 9 / 16) };
@@ -141,7 +142,24 @@
       '.lv-screen .lv-prog { padding:20px 24px; }',
       '.lv-screen .lv-prog .lv-cur { background:#3a1a5e; box-shadow:inset 6px 0 0 #e2b85a; padding:14px 18px 14px 26px; margin-bottom:8px; }',
       '.lv-screen .lv-prog .lv-nextrow { justify-content:space-between; border-bottom:2px solid #1c0f2e; padding:10px 10px; margin:0; }',
-      '.lv-screen .lv-prog .lv-nextrow .lv-h { order:2; color:var(--muted); font-weight:400; text-align:right; min-width:0; white-space:nowrap; margin-left:16px; }'
+      '.lv-screen .lv-prog .lv-nextrow .lv-h { order:2; color:var(--muted); font-weight:400; text-align:right; min-width:0; white-space:nowrap; margin-left:16px; }',
+      /* ---- comme Android ---- */
+      '.header .hcat { margin-left:26px; font-size:28px; color:var(--muted); max-width:560px; }',
+      '.lv-chans .row-item > div > .ellipsis { font-size:30px; }',
+      '.lv-chans .row-item .ctag { font-size:18px; padding:4px 8px; border-radius:6px; vertical-align:4px; margin-right:16px; }',
+      '.lv-chans .row-item .num { font-size:26px; }',
+      '.lv-screen .lv-prog { padding:22px 26px; }',
+      '.lv-prog .lv-ch { margin-bottom:16px; gap:20px; }',
+      '.lv-prog .lv-medal { min-width:64px; padding:6px 14px; text-align:center; border-radius:10px; font-size:28px; font-weight:800; color:#1a0b2e; background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); }',
+      '.lv-prog .lv-chname { font-size:34px; }',
+      '.lv-screen .lv-prog .lv-cur { padding:20px 24px 20px 30px; margin-bottom:10px; }',
+      '.lv-prog .lv-ctop { display:flex; align-items:center; }',
+      '.lv-prog .lv-ctop .lv-ptitle { flex:1; min-width:0; font-size:32px; font-weight:800; }',
+      '.lv-prog .lv-ptime { margin-left:18px; color:var(--accent); font-size:26px; font-weight:800; white-space:nowrap; }',
+      '.lv-prog .lv-cur .lv-desc { margin-top:10px; font-size:26px; color:#d9cfe6; max-height:none; display:block; }',
+      '.lv-prog .lv-cur .progress { margin-top:16px; height:8px; background:rgba(255,255,255,.12); }',
+      '.lv-screen .lv-prog .lv-nextrow { padding:20px 10px; font-size:28px; }',
+      '.lv-screen .lv-prog .lv-nextrow .lv-h { font-size:26px; }'
     ].join('\n');
     document.head.appendChild(el('style#css-live', { text: css }));
   }
@@ -176,7 +194,12 @@
     // Fond dans un calque à part, percé à l'endroit de l'aperçu (sinon la vidéo de la télé est cachée)
     var bgLayer = s.bgLayer = el('div.lv-bg');
     root.appendChild(bgLayer);
-    root.appendChild(UI.header(T('live_title')));
+    var hdr = UI.header(T('live_title'));
+    // Comme Android : nom du groupe affiché à côté de « Direct »
+    s.hdrCat = el('div.hcat.ellipsis');
+    var sec = hdr.querySelector('.section');
+    if (sec && sec.nextSibling) hdr.insertBefore(s.hdrCat, sec.nextSibling); else hdr.appendChild(s.hdrCat);
+    root.appendChild(hdr);
     root.appendChild(el('div.lv-help', { text: T('live_help') }));
 
     /* --- barre d'icônes : changer de rubrique sans repasser par l'accueil */
@@ -214,7 +237,7 @@
     s.chanList = new UI.VList({
       height: LISTH, rowH: 96, items: [],
       idOf: function (c) { return c.id; },
-      render: function (c, i, st) { return UI.channelRow(c, i, st, { sub: nowTitle(c), fav: App.isFav(c) }); },
+      render: function (c, i, st) { return UI.channelRow(c, i, st, { fav: App.isFav(c) }); },
       empty: function () { return el('div.lv-empty', { text: s.catId === FAV_ID ? T('live_fav_empty') : s.catId === RECENT_ID ? T('live_recent_empty') : T('live_cat_empty') }); },
       onFocus: function (c, i) { channelFocused(c, i); },
       onSelect: function (c, i) { channelOk(c, i); },
@@ -339,6 +362,7 @@
     var c = null;
     for (var i = 0; i < s.cats.length; i++) if (s.cats[i].id === catId) { c = s.cats[i]; break; }
     s.chanName.textContent = c ? c.name : '';
+    if (s.hdrCat) s.hdrCat.textContent = c ? String(c.name).replace(/^[★▶✦↺⟲]\s*/, '') : '';
     s.previewIdx = indexOfId(s.previewId);
     remember();
   }
@@ -496,11 +520,10 @@
 
     var idx = indexOfIdIn(s.channels, ch.id);
     box.appendChild(el('div.lv-ch', null, [
-      el('div.logo', null, [ch.logo ? el('img', { src: ch.logo, onerror: function () { this.remove(); } }) : (ch.name || '?').slice(0, 2).toUpperCase()]),
+      idx >= 0 ? el('span.lv-medal', { text: String(idx + 1) }) : null,
       el('div.lv-chname.ellipsis', { text: U.splitTitle(ch.name).title }),
       App.isFav(ch) ? el('span.accent', { text: '★', style: { fontSize: '30px' } }) : null,
-      ch.archive ? UI.chip(T('live_replay')) : null,
-      idx >= 0 ? UI.chip(String(idx + 1), true) : null
+      ch.archive ? UI.chip(T('live_replay')) : null
     ]));
 
     var list = cachedEpg(ch);
@@ -518,24 +541,21 @@
       var p = list[ci];
       var pct = p.end > p.start ? Math.max(0, Math.min(100, (now - p.start) * 100 / (p.end - p.start))) : 0;
       box.appendChild(el('div.lv-cur', null, [
-        el('div.lv-label', { text: T('live_now') }),
-        el('div.lv-ptitle.ellipsis', { text: p.title || '—' }),
-        el('div.lv-time', null, [
-          el('span', { text: U.hhmm(p.start) + ' – ' + U.hhmm(p.end) }),
-          el('div.progress', null, [el('div', { style: { width: pct.toFixed(1) + '%' } })])
+        el('div.lv-ctop', null, [
+          el('div.lv-ptitle.ellipsis', { text: p.title || '—' }),
+          el('span.lv-ptime', { text: U.hhmm(p.start) + ' – ' + U.hhmm(p.end) })
         ]),
-        p.desc ? el('div.lv-desc', { text: p.desc }) : null
+        p.desc ? el('div.lv-desc.ellipsis', { text: p.desc }) : null,
+        el('div.progress', null, [el('div', { style: { width: pct.toFixed(1) + '%' } })])
       ]));
-      box.appendChild(el('div.lv-sep'));
     }
-    if (next.length) {
-      box.appendChild(el('div.lv-label', { text: T('live_next') }));
-      next.forEach(function (n) {
-        box.appendChild(el('div.lv-nextrow', null, [el('span.lv-h', { text: U.hhmm(n.start) }), el('span.ellipsis', { text: n.title || '—', style: { flex: '1', minWidth: '0' } })]));
-      });
-    }
+    next.forEach(function (n) {
+      box.appendChild(el('div.lv-nextrow', null, [
+        el('span.ellipsis', { text: n.title || '—', style: { flex: '1', minWidth: '0' } }),
+        el('span.lv-h', { text: U.hhmm(n.start) + ' – ' + U.hhmm(n.end) })
+      ]));
+    });
   }
-
   function indexOfIdIn(list, id) {
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
     return -1;

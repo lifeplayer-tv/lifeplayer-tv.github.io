@@ -400,7 +400,7 @@ body.lp-diamond .field.focused { border-color: #e2b85a; }
 .header .hinfo .v { color: #fff; }
 .header .hinfo .a { color: var(--accent); }
 .row-item.cat-row { display: flex; align-items: center; }
-.row-item.cat-row .cat-name { font-size: 28px; font-weight: 600; }
+.row-item.cat-row .cat-name { font-size: 28px; font-weight: 500; }
 .row-item.cat-row.selected .cat-name, .row-item.cat-row.focused .cat-name { font-weight: 800; }
 .row-item.cat-row .cat-count { margin-left: 14px; font-size: 24px; font-weight: 800; color: var(--muted); }
 .row-item.cat-row.selected .cat-count { color: var(--accent); }
