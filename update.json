@@ -1,14 +1,14 @@
 {
-    "versionCode":  22,
-    "versionName":  "2.10",
-    "url":  "https://lifeplayertv.com/dl/v2.10/LifePlayer.apk",
-    "sha256":  "b5e073c9b0139d27f8d1ce8017a58950d097d6713834d4640aae4457754cf9dd",
-    "size":  45231803,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.10/LifePlayer-arm64.apk",
-    "sha256_arm64":  "1a8a3cd506d1992b9af4913096fca6119c48bbdd8f6d420f2f6396f5f0eb77f6",
-    "size_arm64":  58022065,
+    "versionCode":  23,
+    "versionName":  "2.11",
+    "url":  "https://lifeplayertv.com/dl/v2.11/LifePlayer.apk",
+    "sha256":  "e3e27cb60adbe8d7db60a03c09897857d7a92da32655b741930e290bf77b0c6e",
+    "size":  45233619,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.11/LifePlayer-arm64.apk",
+    "sha256_arm64":  "73f3ce0a1f00616af0e8e4487a06c7ec1469c84b5a48be2b9b57fd1fa56b4e88",
+    "size_arm64":  58023881,
     "notes":  {
-                  "fr":  "• Nouveau style noir et or : titres en or en relief, cadres diamant\n• Une seule police, plus lisible, et logo aux couleurs or",
-                  "en":  "• New black and gold style: raised gold titles, diamond frames\n• One clearer font and a gold logo"
+                  "fr":  "• Nouveau thème « Diamant améthyste » : matelassé violet et argent, sélection dorée\n• Choix du thème dans Réglages › Langue › Thème",
+                  "en":  "• New \"Amethyst diamond\" theme: violet and silver quilting, gold selection\n• Pick the theme in Settings › Language › Theme"
               }
 }
