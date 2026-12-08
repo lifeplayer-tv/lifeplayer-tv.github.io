@@ -1,14 +1,14 @@
 {
-    "versionCode":  24,
-    "versionName":  "2.12",
-    "url":  "https://lifeplayertv.com/dl/v2.12/LifePlayer.apk",
-    "sha256":  "847bdfd7a65014d3c244d26749f90998dd42b9c1ff942cb80904e0a159fef2fe",
-    "size":  45234555,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.12/LifePlayer-arm64.apk",
-    "sha256_arm64":  "f3a27861675ddcf7f01738a09897f4628048e634d4552fe619dae327d7e6991f",
-    "size_arm64":  58024817,
+    "versionCode":  25,
+    "versionName":  "2.13",
+    "url":  "https://lifeplayertv.com/dl/v2.13/LifePlayer.apk",
+    "sha256":  "50d1d7c081094faa1b5d35f4456636cde507e57d38ea6c5b3f5e11169966160b",
+    "size":  45292823,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.13/LifePlayer-arm64.apk",
+    "sha256_arm64":  "dce8757d02e5494f239c8fc329154ad5852addfa093030ab1cf3b3cbd8060822",
+    "size_arm64":  58083085,
     "notes":  {
-                  "fr":  "• Thème « Diamant améthyste » refait : cartes graphite à pointes de diamant en relief, sélection dorée\n• Nouvel onglet Réglages › Thème pour changer d'apparence",
-                  "en":  "• Reworked \"Amethyst diamond\" theme: graphite cards with raised diamond quilting, gold selection\n• New Settings › Theme tab to switch the look"
+                  "fr":  "• Nouveau logo Life Player : icône, démarrage, accueil et en-têtes",
+                  "en":  "• New Life Player logo: icon, startup, home and headers"
               }
 }
