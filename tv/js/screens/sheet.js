@@ -131,8 +131,8 @@
       '.sh-eps { left:43px; top:660px; }',
       '.sh-ep { width:393px; background:rgba(26,16,41,.92); border:3px solid transparent; }',
       '.sh-ep-img { width:100%; height:220px; }',
-      '.sh-ep-img .epn { position:absolute; left:12px; top:12px; padding:4px 12px; border-radius:8px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); color:#1a0b2e; font-size:22px; font-weight:800; }',
-      '.sh-ep-img .dur { font-size:22px; padding:4px 12px; background:rgba(20,14,26,.85); }',
+      '.sh-ep-img .epn { position:absolute; left:12px; top:12px; padding:4px 12px; border-radius:8px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); color:#1a0b2e; font-size:26px; font-weight:800; padding:6px 14px; border-radius:10px; }',
+      '.sh-ep-img .dur { font-size:24px; padding:8px 14px; border-radius:10px; background:rgba(20,14,26,.85); }',
       '.sh-ep-t { padding:16px 16px 14px; font-size:26px; line-height:1.4; height:104px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }'
     ].join('\n');
     document.head.appendChild(s);
@@ -226,7 +226,7 @@
     t = t.trim();
     return t || T('sh_episode', { n: ep.number });
   }
-  function epCode(ep) { return 'S' + ep.season + ' E' + ep.number; }
+  function epCode(ep) { return 'S' + ep.season + 'E' + ep.number; }
 
   function lastEpisodeId(item) {
     var m = U.store.get(LAST_KEY, {}) || {};
@@ -424,7 +424,7 @@
         onSelect: function () { if (s.seasonEps.length) Nav.focus(s.epRow); }
       });
       s.epRow = new HRow({
-        width: 1780, height: 420, itemW: 384, gap: 28, pad: 18,
+        width: 1822, height: 420, itemW: 384, gap: 28, pad: 18,
         render: epCard,
         onSelect: function (ep) { playEpisode(ep); }
       });
