@@ -1124,3 +1124,29 @@ body.site[data-page="playlist"] #plCard button.primary {
 body.site[data-page="playlist"] #plCard .seg { border-color: var(--gold-line); border-radius: 999px; }
 body.site[data-page="playlist"] #plCard .seg button { border-radius: 999px; }
 body.site[data-page="playlist"] #plCard .seg button.on { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241503; }
+
+/* v26 — Page Confidentialité : lecture confortable, style premium */
+body.site[data-page="privacy"] main.page-narrow { max-width: 920px; padding: 48px 32px 88px; }
+body.site[data-page="privacy"] .page-head h1 { font-size: clamp(34px, 4vw, 48px); }
+body.site[data-page="privacy"] .page-head .sec-sub { font-size: 16px; color: var(--gold-2); letter-spacing: 0.04em; margin-bottom: 40px; }
+body.site[data-page="privacy"] .card.legal { padding: 52px 60px 56px; border-radius: 28px; }
+body.site[data-page="privacy"] .legal > :first-child { margin-top: 0; }
+body.site[data-page="privacy"] .legal h2 { position: relative; font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 700;
+  color: var(--ivory); margin: 42px 0 14px; padding-top: 30px; border-top: 1px solid rgba(226, 184, 90, 0.14); font-variant-numeric: lining-nums; }
+body.site[data-page="privacy"] .legal h2::before { content: ""; position: absolute; left: 0; top: -1px; width: 48px; height: 2px; background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); }
+body.site[data-page="privacy"] .legal > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+body.site[data-page="privacy"] .legal > h2:first-child::before { display: none; }
+body.site[data-page="privacy"] .legal p, body.site[data-page="privacy"] .legal li { font-size: 17px; line-height: 1.8; color: #ddd3ee; }
+body.site[data-page="privacy"] .legal p { margin: 0 0 14px; }
+body.site[data-page="privacy"] .legal ul { padding-left: 24px; margin: 6px 0 14px; }
+body.site[data-page="privacy"] .legal li { margin: 8px 0; padding-left: 4px; }
+body.site[data-page="privacy"] .legal li::marker { color: var(--gold-2); }
+body.site[data-page="privacy"] .legal b, body.site[data-page="privacy"] .legal strong { color: #fff; }
+body.site[data-page="privacy"] .legal a { color: var(--gold-1); text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+body.site[data-page="privacy"] .legal a:hover { text-decoration-color: var(--gold-2); }
+@media (max-width: 760px) {
+  body.site[data-page="privacy"] main.page-narrow { padding: 28px 16px 64px; }
+  body.site[data-page="privacy"] .card.legal { padding: 30px 22px 34px; border-radius: 22px; }
+  body.site[data-page="privacy"] .legal h2 { font-size: 22px; margin-top: 32px; padding-top: 24px; }
+  body.site[data-page="privacy"] .legal p, body.site[data-page="privacy"] .legal li { font-size: 16px; line-height: 1.75; }
+}
