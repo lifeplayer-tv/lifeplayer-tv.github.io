@@ -1362,3 +1362,15 @@ header.top .lp-brand img.lp-word { height: 22px; }
   body.site .site-logo img.lp-mark, body.site .site-head.scrolled .site-logo img.lp-mark { height: 40px !important; }
   body.site .site-logo img.lp-word { height: 18px !important; }
 }
+/* v35 : logo et nom plus discrets */
+body.site .site-logo { gap: 6px !important; }
+body.site .site-logo img.lp-mark, body.site .site-head.scrolled .site-logo img.lp-mark { height: 38px !important; }
+body.site .site-logo img.lp-word { height: 15px !important; }
+header.top > img { height: 34px !important; }
+header.top .lp-brand img.lp-word { height: 15px; }
+.side-head > img { height: 28px !important; }
+.side-head .lp-brand img.lp-word { height: 12px; }
+@media (max-width: 720px) {
+  body.site .site-logo img.lp-mark, body.site .site-head.scrolled .site-logo img.lp-mark { height: 32px !important; }
+  body.site .site-logo img.lp-word { height: 12px !important; }
+}
