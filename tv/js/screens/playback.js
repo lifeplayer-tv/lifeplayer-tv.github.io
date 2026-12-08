@@ -323,7 +323,29 @@
       '.pb .pb-chl .now { font-size:20px; font-weight:800; padding:4px 12px; border-radius:8px; background:var(--accent); color:#1a0b2e; margin-left:16px; }',
       '.pb .pb-chl .rw.focused .nm, .pb .pb-chl .rw.focused .no { color:#1a0b2e; }',
       '.pb .pb-chl .rw.focused .ep { color:rgba(26,11,46,.75); }',
-      '.pb .pb-chl .rw.focused .now { background:#1a0b2e; color:var(--accent); }'
+      '.pb .pb-chl .rw.focused .now { background:#1a0b2e; color:var(--accent); }',
+      /* ---- comme Android : bandeau des chaînes ---- */
+      '.pb-dec .top { padding:18px 30px; }',
+      '.pb-dec .res { font-size:26px; }',
+      '.pb-dec .no { font-size:32px; padding:2px 18px; border-radius:12px; }',
+      '.pb-dec .nm { font-size:44px; }',
+      '.pb-dec .dt { font-size:28px; }',
+      '.pb-dec .clk { font-size:62px; line-height:1; color:#fff; background-image:linear-gradient(180deg,#ffffff 0%,#f1eef4 45%,#c9c2d2 65%,#ffffff 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; -webkit-filter:drop-shadow(0 3px 4px rgba(0,0,0,.8)); filter:drop-shadow(0 3px 4px rgba(0,0,0,.8)); }',
+      '.pb-dec .sec { font-size:26px; }',
+      '.pb-dec .mid { padding:20px 30px; }',
+      '.pb-dec .lg { width:240px; height:148px; flex:0 0 240px; border-radius:14px; }',
+      '.pb-dec .lg img { max-width:212px; max-height:124px; }',
+      '.pb-dec .row { font-size:32px; }',
+      '.pb-dec .row .h { min-width:120px; }',
+      '.pb-dec .row .r { font-size:28px; }',
+      '.pb-dec .row.nx, .pb-dec .row.nx .h { font-size:30px; }',
+      '.pb-dec .bar { height:10px; }',
+      '.pb-dec .side .bds { display:flex; justify-content:flex-end; }',
+      '.pb-dec .side .bds > * + * { margin-left:12px; }',
+      '.pb-dec .pb-bd { font-size:26px; padding:8px 14px; border-radius:10px; }',
+      '.pb-dec .bot { padding:16px 30px; font-size:26px; }',
+      /* ---- comme Android : ligne d\'infos discrète des films (qualité, codecs, fin) ---- */
+      '.pb .pb-vbot .meta .vmeta { font-size:24px; color:var(--muted); }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -826,19 +848,17 @@
     S.durEl.textContent = dur > 0 ? U.duration(dur) : '--:--';
     var pct = dur > 0 ? Math.min(100, pos / dur * 100).toFixed(2) + '%' : '0%';
     S.barEl.style.width = pct; S.knob.style.left = pct;
-    S.endEl.textContent = dur > 0 ? T('pb_ends_at', { t: U.hhmm(now + Math.max(0, dur - pos)) }) : '';
-    S.sleepEl.textContent = S.sleep ? '☾ ' + sleepName(S.sleep) : '';
-    // badges techniques
-    var si = Player.streamInfo(), e = entry() || {}, it = e.item || {};
+    // Comme Android : une seule ligne discrète « FHD · H.264 · AC3 5.1 · Fin à 19:54 · ☾ 30 min »
+    var si = Player.streamInfo(), parts = [];
+    var q = quality(si.height); if (q) parts.push(q);
+    if (si.vcodec) parts.push(si.vcodec);
+    if (si.acodec) parts.push(shortCodec(si.acodec) + (si.channels === 6 ? ' 5.1' : si.channels === 8 ? ' 7.1' : si.channels === 2 ? ' 2.0' : ''));
+    if (dur > 0) parts.push(T('pb_ends_at', { t: U.hhmm(now + Math.max(0, dur - pos)) }));
+    if (S.sleep) parts.push('☾ ' + sleepName(S.sleep));
     S.vbadges.innerHTML = '';
-    var q = quality(si.height); if (q) S.vbadges.appendChild(badge(q, true));
-    if (si.vcodec) S.vbadges.appendChild(badge(si.vcodec));
-    if (si.acodec) S.vbadges.appendChild(badge(shortCodec(si.acodec) + (si.channels === 6 ? ' 5.1' : si.channels === 8 ? ' 7.1' : si.channels === 2 ? ' 2.0' : '')));
-    var lg = [];
-    if (si.alang && si.alang !== 'und') lg.push(si.alang.slice(0, 2).toUpperCase());
-    if (si.tlang && si.tlang !== 'und' && S.textSel !== null) lg.push('ST ' + si.tlang.slice(0, 2).toUpperCase());
-    if (lg.length) S.vbadges.appendChild(badge(lg.join(' · ')));
-    var rt = parseFloat(it.rating); if (rt > 0) S.vbadges.appendChild(badge('★ ' + rt.toFixed(1)));
+    S.endEl.textContent = '';
+    S.sleepEl.textContent = '';
+    if (parts.length) S.vbadges.appendChild(el('span.vmeta', { text: parts.join('  ·  ') }));
     drawButtons();
   }
 
