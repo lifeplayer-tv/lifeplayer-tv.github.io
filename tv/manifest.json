@@ -1,0 +1,30 @@
+{
+    "v":  "20261208-160741",
+    "css":  [
+                "css/app.css"
+            ],
+    "js":  [
+               "js/lib/qrcode.js",
+               "js/util.js",
+               "js/i18n.js",
+               "js/net.js",
+               "js/api.js",
+               "js/panel.js",
+               "js/player.js",
+               "js/nav.js",
+               "js/components.js",
+               "js/app.js",
+               "js/screens/setup.js",
+               "js/screens/home.js",
+               "js/screens/activation.js",
+               "js/screens/live.js",
+               "js/screens/vod.js",
+               "js/screens/sheet.js",
+               "js/screens/playback.js",
+               "js/screens/collection.js",
+               "js/screens/settings.js",
+               "js/screens/guide.js",
+               "js/screens/replay.js",
+               "js/screens/radio.js"
+           ]
+}
