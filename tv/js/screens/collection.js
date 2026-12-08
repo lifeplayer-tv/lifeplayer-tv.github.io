@@ -28,7 +28,16 @@
       col_no_result: 'Aucun résultat',
       col_no_result_hint: 'Essayez un autre mot, ou regardez dans les autres onglets.',
       col_type_hint: 'Choisissez le champ de recherche et appuyez sur OK pour ouvrir le clavier.',
-      col_no_source: 'Aucune playlist n\'est configurée.'
+      col_no_source: 'Aucune playlist n\'est configurée.',
+      col_erase: 'Effacer',
+      col_results_for: 'Résultats pour « {q} »',
+      col_pv_hint: 'OK : aperçu · OK 2 fois : plein écran',
+      col_pv_loading: 'Chargement de la chaîne…',
+      col_pv_error: 'Impossible de lire cette chaîne.',
+      col_pick_channel: 'Choisissez une chaîne pour voir son programme.',
+      col_epg_loading: 'Chargement du programme…',
+      col_epg_none: 'Programme indisponible pour cette chaîne',
+      col_live_badge: 'DIRECT'
     },
     en: {
       col_fav_title: 'Favorites',
@@ -52,7 +61,16 @@
       col_no_result: 'No results',
       col_no_result_hint: 'Try another word, or look in the other tabs.',
       col_type_hint: 'Go to the search field and press OK to open the keyboard.',
-      col_no_source: 'No playlist is set up.'
+      col_no_source: 'No playlist is set up.',
+      col_erase: 'Clear',
+      col_results_for: 'Results for “{q}”',
+      col_pv_hint: 'OK: preview · OK twice: full screen',
+      col_pv_loading: 'Loading channel…',
+      col_pv_error: 'This channel cannot be played.',
+      col_pick_channel: 'Pick a channel to see its programme.',
+      col_epg_loading: 'Loading programme guide…',
+      col_epg_none: 'No programme guide for this channel',
+      col_live_badge: 'LIVE'
     }
   });
 
@@ -86,7 +104,40 @@
       '.col-empty { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }',
       '.col-empty-ic { font-size: 150px; line-height: 1; color: var(--accent); margin-bottom: 26px; }',
       '.col-empty-t { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 14px; }',
-      '.col-empty-s { font-size: 26px; color: var(--muted); max-width: 1100px; line-height: 1.5; }'
+      '.col-empty-s { font-size: 26px; color: var(--muted); max-width: 1100px; line-height: 1.5; }',
+      /* ---- Recherche comme Android : champ avec loupe + « Effacer », chaînes à gauche, aperçu et programme à droite ---- */
+      '.col-screen.col-search { background: transparent !important; }',
+      '.col-bg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #0a0412; }',
+      '.col-search .header { position: relative; }',
+      '.col-search .col-bar .tab { font-size: 32px; padding: 16px 30px; }',
+      '.col-search .col-bar .col-input { flex: 1; width: auto; min-width: 0; height: 92px; font-size: 34px; padding-left: 84px; border-radius: 20px; border-width: 3px; ' +
+        'background: #1a1024 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%276.5%27 fill=%27none%27 stroke=%27%23e2b85a%27 stroke-width=%272.4%27/%3E%3Cpath d=%27M15 15l6 6%27 stroke=%27%23e2b85a%27 stroke-width=%272.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") 26px center / 40px no-repeat; }',
+      '.col-search .col-bar .col-input.focused { border-color: var(--accent); }',
+      '.col-search .col-bar .btn { font-size: 32px; padding: 18px 30px; }',
+      '.col-search .col-help { font-size: 26px; top: 238px; }',
+      '.col-search .col-content { top: 300px; }',
+      '.col-search .col-split { right: auto; width: 730px; padding: 0; }',
+      '.col-search .col-split .row-item { height: 88px; }',
+      '.col-search .col-split .row-item > div > .ellipsis { font-size: 30px; }',
+      '.col-search .col-split .row-item .ctag { font-size: 18px; padding: 4px 8px; border-radius: 6px; vertical-align: 4px; margin-right: 16px; }',
+      '.col-pv { position: absolute; left: 754px; top: 0; width: 976px; height: 420px; background: #000; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; }',
+      '.col-pv.playing { background: transparent; border-color: var(--accent); }',
+      '.col-pv .pv-hint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 28px; }',
+      '.col-pv .pv-hint .pv-play { width: 96px; height: 96px; border-radius: 50%; border: 6px solid var(--accent); background: #1a0b2e; color: var(--accent); font-size: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 26px; padding-left: 8px; box-sizing: border-box; }',
+      '.col-pv.playing .pv-hint, .col-pv.err .pv-hint { display: none; }',
+      '.col-pv .pv-state { position: absolute; left: 50%; top: 50%; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); background: rgba(11,6,18,.85); border-radius: 14px; padding: 14px 26px; font-size: 26px; display: none; white-space: nowrap; }',
+      '.col-pv .pv-state.on { display: block; }',
+      '.col-pv.err .pv-state { color: var(--danger); }',
+      '.col-pv .pv-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 22px; font-size: 26px; font-weight: 800; background: linear-gradient(180deg, transparent, rgba(0,0,0,.85)); display: none; }',
+      '.col-pv.playing .pv-tag { display: block; }',
+      '.col-pv.playing:before { content: attr(data-live); position: absolute; left: 18px; top: 18px; z-index: 2; padding: 4px 16px; border-radius: 8px; background: linear-gradient(180deg, #f8e7b0, #e2b85a 50%, #b07a22); color: var(--on-accent); font-size: 22px; font-weight: 800; }',
+      '.col-progwrap { position: absolute; left: 754px; top: 444px; width: 976px; bottom: 0; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; background: #120a1c; }',
+      '.col-progwrap .lv-prog { position: absolute; left: 0; top: 0; width: auto; right: 0; bottom: 0; height: auto; }',
+      '.col-progwrap .lv-info { margin-top: 4px; }',
+      /* grille des films / séries : 6 colonnes comme Android */
+      '#stage .col-search .poster { width: 266px; }',
+      '#stage .col-search .poster .img { height: 398px; }',
+      '#stage .col-search .poster .title { height: 104px; padding-top: 20px; font-size: 24px; }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -190,8 +241,8 @@
       } else if (!data) {
         parts.push(T('loading'));
       } else {
-        parts.push(T('col_results', { n: S.items.length }) + (S.items.capped ? ' ' + T('col_capped', { n: MAX }) : ''));
-        parts.push(T('col_search_help'));
+        // Comme Android : « Résultats pour « france » »
+        parts.push(T('col_results_for', { q: String(S.query).trim() }) + (S.items.capped ? ' ' + T('col_capped', { n: MAX }) : ''));
       }
       S.help.textContent = parts.join('  ·  ');
     }
@@ -216,8 +267,104 @@
         : emptyState(T('col_no_result'), T('col_no_result_hint'));
     }
 
+    /* ---------------- Recherche de chaînes : aperçu et programme (comme l'écran Direct) */
+    var PV_PAGE = { x: 150 + 754, y: 300, w: 976, h: 420 };   // position de l'aperçu à l'écran
+
+    function setPv(text) {
+      if (!S.pvState) return;
+      S.pvState.textContent = text || '';
+      S.pvState.classList.toggle('on', !!text);
+    }
+
+    function startPreview(ch, i) {
+      S.pv = ch; S.pvErr = false;
+      S.list.selectedId = ch.id;
+      S.list.redraw();
+      S.pvTag.textContent = (i + 1) + '  ' + U.splitTitle(ch.name).title;
+      S.pvBox.classList.remove('err');
+      S.pvBox.classList.add('playing');
+      setPv(T('col_pv_loading'));
+      Player.setRect(PV_PAGE);
+      UI.videoHole(S.bg, PV_PAGE);
+      Player.play(ch.url, {
+        onState: function (st) {
+          if (!connected() || S.pv !== ch) return;
+          if (st === 'playing') setPv(null); else if (st === 'buffering') setPv(T('col_pv_loading'));
+        },
+        onError: function () {
+          if (!connected() || S.pv !== ch) return;
+          S.pvErr = true;
+          UI.videoHole(S.bg, null);
+          S.pvBox.classList.remove('playing');
+          S.pvBox.classList.add('err');
+          setPv(T('col_pv_error'));
+        }
+      }, { live: true });
+    }
+
+    function stopPreview() {
+      if (!S) return;
+      if (S.pv) { Player.stop(); Player.setRect(null); }
+      if (S.bg) UI.videoHole(S.bg, null);
+      S.pv = null; S.pvErr = false;
+    }
+
+    function channelFocused(ch) {
+      if (!ch) return;
+      renderProg(ch);
+      clearTimeout(S.epgTimer);
+      S.epgTimer = setTimeout(function () {       // pas de requête pour chaque chaîne survolée rapidement
+        if (!connected()) return;
+        App.epg(ch).then(function () { if (connected() && S.progCh === ch) renderProg(ch); });
+      }, 350);
+    }
+
+    function renderProg(ch) {
+      var box = S.prog;
+      if (!box) return;
+      S.progCh = ch;
+      box.innerHTML = '';
+      if (!ch) { box.appendChild(el('div.lv-info', { text: T('col_pick_channel') })); return; }
+      var idx = S.items.indexOf(ch);
+      box.appendChild(el('div.lv-ch', null, [
+        idx >= 0 ? el('span.lv-medal', { text: String(idx + 1) }) : null,
+        el('div.lv-chname.ellipsis', { text: U.splitTitle(ch.name).title }),
+        App.isFav(ch) ? el('span.accent', { text: '★', style: { fontSize: '30px' } }) : null
+      ]));
+      var e = App.state.epg[ch.id], list = e ? e.list : null;
+      if (!list) { box.appendChild(el('div.lv-info', { text: T('col_epg_loading') })); return; }
+      var now = Date.now(), ci = -1, i;
+      for (i = 0; i < list.length; i++) if (list[i].start <= now && now < list[i].end) { ci = i; break; }
+      var next = [];
+      for (i = 0; i < list.length && next.length < 1; i++) if (i !== ci && list[i].start >= now) next.push(list[i]);
+      if (ci < 0 && !next.length) { box.appendChild(el('div.lv-info', { text: T('col_epg_none') })); return; }
+      if (ci >= 0) {
+        var p = list[ci], pct = p.end > p.start ? Math.max(0, Math.min(100, (now - p.start) * 100 / (p.end - p.start))) : 0;
+        box.appendChild(el('div.lv-cur', null, [
+          el('div.lv-ctop', null, [el('div.lv-ptitle.ellipsis', { text: p.title || '—' }), el('span.lv-ptime', { text: U.hhmm(p.start) + ' – ' + U.hhmm(p.end) })]),
+          el('div.progress', null, [el('div', { style: { width: pct.toFixed(1) + '%' } })])
+        ]));
+      }
+      next.forEach(function (n) {
+        box.appendChild(el('div.lv-nextrow', null, [
+          el('span.ellipsis', { text: n.title || '—', style: { flex: '1', minWidth: '0' } }),
+          el('span.lv-h', { text: U.hhmm(n.start) + ' – ' + U.hhmm(n.end) })
+        ]));
+      });
+    }
+
+    function updateClear() {
+      if (!S.clearBtn) return;
+      var show = !!S.query;
+      S.clearBtn.style.display = show ? '' : 'none';
+      S.clearBtn.classList.toggle('focusable', show);
+    }
+
     function renderContent() {
       var hadFocus = S.list && Nav.current === S.list;
+      stopPreview();
+      clearTimeout(S.epgTimer);
+      S.prog = null; S.pvBox = null;
       var tok = S.token = {};
       var content = S.content;
       content.innerHTML = '';
@@ -255,6 +402,38 @@
       var items = S.items = itemsFor(kind, data);
       var idx = S.restoreIndex || 0;
       S.restoreIndex = 0;
+      if (kind === 'live' && !isFav) {
+        // Comme Android : chaînes à gauche, aperçu vidéo et programme de la chaîne survolée à droite
+        if (window.LPLive) LPLive.css();
+        var lw = el('div.panel.col-listwrap.col-split');
+        content.appendChild(lw);
+        S.list = new UI.VList({
+          height: CONTENT_H - 24, rowH: 104, items: items, index: idx,
+          idOf: function (c) { return c.id; },
+          render: function (it, i, st) { return UI.channelRow(it, i, st, { fav: App.isFav(it) }); },
+          onFocus: function (it) { channelFocused(it); },
+          onSelect: function (it, i) {
+            if (S.pv && S.pv.id === it.id && Player.state !== 'idle' && !S.pvErr) App.go('playback', { list: S.items, index: i, live: true });
+            else startPreview(it, i);
+          },
+          onLong: onLong,
+          empty: emptyFn
+        });
+        lw.appendChild(S.list.el);
+        S.pvState = el('div.pv-state');
+        S.pvTag = el('div.pv-tag.ellipsis');
+        S.pvBox = el('div.col-pv', { 'data-live': T('col_live_badge') }, [
+          el('div.pv-hint', null, [el('div.pv-play', { text: '▶' }), el('div', { text: T('col_pv_hint') })]),
+          S.pvTag, S.pvState
+        ]);
+        content.appendChild(S.pvBox);
+        S.prog = el('div.lv-prog');
+        content.appendChild(el('div.col-progwrap.lv-screen', null, [S.prog]));
+        renderProg(null);                         // comme Android : programme affiché quand une chaîne est survolée
+        updateHelp();
+        if (hadFocus) Nav.focus(items.length ? S.list : S.tabs[kind]);
+        return;
+      }
       if (kind === 'live') {
         var cats = prep(kind, data).cats;
         var wrap = el('div.panel.col-listwrap');
@@ -269,7 +448,7 @@
         wrap.appendChild(S.list.el);
       } else {
         S.list = new UI.VGrid({
-          width: 1840, height: CONTENT_H, cols: 7, cellW: 262, cellH: 456, items: items,
+          width: isFav ? 1840 : 1740, height: isFav ? CONTENT_H : CONTENT_H - 24, cols: isFav ? 7 : 6, cellW: isFav ? 262 : 290, cellH: isFav ? 456 : 540, items: items,
           render: function (it, i, st) { return UI.poster(it, st, App.isFav(it)); },
           onSelect: function (it) { App.go('sheet', { item: it }); },
           onLong: onLong,
@@ -297,6 +476,7 @@
       if (q === S.query) return;
       S.query = q;
       S.results = {};
+      updateClear();
       updateCounts();
       renderContent();
     }
@@ -325,6 +505,12 @@
         if (!(S.kind === 'live' || S.kind === 'movie' || S.kind === 'series')) S.kind = 'live';
 
         var root = S.root = el('div.col-screen');
+        if (!isFav) {
+          // Fond dans un calque à part, percé à l'endroit de l'aperçu (sinon la vidéo de la télé est cachée)
+          root.classList.add('col-search');
+          S.bg = el('div.col-bg');
+          root.appendChild(S.bg);
+        }
         root.appendChild(UI.header(T(isFav ? 'col_fav_title' : 'col_search_title')));
         root.appendChild(window.LPRail(isFav ? 'favorites' : 'search'));
         root.classList.add('lp-dark');
@@ -352,6 +538,14 @@
             if (connected()) setQuery(input.value);
           });
           bar.appendChild(input);
+          S.clearBtn = UI.button(T('col_erase'), '✕', { onSelect: function () {
+            clearTimeout(S.timer);
+            input.value = '';
+            setQuery('');
+            Nav.focus(input);
+          } });
+          bar.appendChild(S.clearBtn);
+          updateClear();
         }
         root.appendChild(bar);
 
@@ -376,7 +570,9 @@
 
       leave: function () {
         if (!S) return;
+        stopPreview();
         clearTimeout(S.timer);
+        clearTimeout(S.epgTimer);
         S.token = null;
         if (S.input && document.activeElement === S.input) {
           S.root = null;                // évite que le « blur » relance une recherche
