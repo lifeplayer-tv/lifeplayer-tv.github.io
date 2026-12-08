@@ -1,16 +1,14 @@
 {
-    "versionCode":  21,
-    "versionName":  "2.9",
-    "url":  "https://lifeplayertv.com/dl/v2.9/LifePlayer.apk",
-    "sha256":  "92a017b1ef49d89b57aab62cb8f86ef3b2d216d412a94c2bc7995d4383fe26bd",
-    "size":  44770611,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.9/LifePlayer.apk",
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.9/LifePlayer-arm64.apk",
-    "sha256_arm64":  "15d96f75b59a9203e6d7489587c4ecab900b0572dc88b64d7e48254c3334db05",
-    "size_arm64":  57560873,
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.9/LifePlayer-arm64.apk",
+    "versionCode":  22,
+    "versionName":  "2.10",
+    "url":  "https://lifeplayertv.com/dl/v2.10/LifePlayer.apk",
+    "sha256":  "b5e073c9b0139d27f8d1ce8017a58950d097d6713834d4640aae4457754cf9dd",
+    "size":  45231803,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.10/LifePlayer-arm64.apk",
+    "sha256_arm64":  "1a8a3cd506d1992b9af4913096fca6119c48bbdd8f6d420f2f6396f5f0eb77f6",
+    "size_arm64":  58022065,
     "notes":  {
-                  "fr":  "• Messages d'erreur plus clairs, sans code technique\n• Votre revendeur peut modifier ou supprimer une playlist à distance depuis le panel",
-                  "en":  "• Clearer error messages, without technical codes\n• Your reseller can edit or delete a playlist remotely from the panel"
+                  "fr":  "• Nouveau style noir et or : titres en or en relief, cadres diamant\n• Une seule police, plus lisible, et logo aux couleurs or",
+                  "en":  "• New black and gold style: raised gold titles, diamond frames\n• One clearer font and a gold logo"
               }
 }
