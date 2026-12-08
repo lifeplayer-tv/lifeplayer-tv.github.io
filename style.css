@@ -1150,3 +1150,130 @@ body.site[data-page="privacy"] .legal a:hover { text-decoration-color: var(--gol
   body.site[data-page="privacy"] .legal h2 { font-size: 22px; margin-top: 32px; padding-top: 24px; }
   body.site[data-page="privacy"] .legal p, body.site[data-page="privacy"] .legal li { font-size: 16px; line-height: 1.75; }
 }
+
+/* v27 — Panel revendeur : style premium « Noir & Or », plus grand et plus lisible */
+body.admin {
+  --gold-1: #f8e7b0; --gold-2: #e2b85a; --gold-3: #b07a22;
+  --gold-line: rgba(226, 184, 90, 0.26); --gold-soft: rgba(226, 184, 90, 0.08);
+  --ivory: #f6eedd; --glass: rgba(22, 11, 33, 0.66);
+  background: radial-gradient(900px 520px at 90% -10%, rgba(120, 50, 190, 0.22), transparent 62%), radial-gradient(700px 500px at 10% 110%, rgba(226, 184, 90, 0.05), transparent 70%), #06030a;
+  background-attachment: fixed; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 15.5px; -webkit-font-smoothing: antialiased;
+}
+body.admin h1, body.admin h2, body.admin .main-head h1, body.admin dialog h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; color: var(--ivory); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+body.admin h2 { font-size: 21px; margin-bottom: 16px; }
+body.admin .brand b { background: linear-gradient(100deg, var(--gold-1), var(--gold-2) 45%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Cartes, statistiques, fenêtres */
+body.admin .card, body.admin .stat, body.admin dialog, body.admin .check-card, body.admin .pl-item {
+  background: linear-gradient(var(--glass), var(--glass)) padding-box,
+              linear-gradient(150deg, rgba(226, 184, 90, 0.34), rgba(140, 80, 210, 0.18) 40%, rgba(255, 255, 255, 0.04)) border-box;
+  border: 1px solid transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 44px rgba(0, 0, 0, 0.35); }
+body.admin .card { padding: 26px 28px; border-radius: 20px; }
+body.admin .card.flush { padding: 0; }
+body.admin dialog { border-radius: 22px; background: linear-gradient(rgba(18, 9, 28, 0.98), rgba(18, 9, 28, 0.98)) padding-box, linear-gradient(150deg, rgba(248, 231, 176, 0.5), rgba(140, 80, 210, 0.3) 45%, rgba(226, 184, 90, 0.2)) border-box; }
+body.admin .stat { border-radius: 18px; padding: 20px 22px; }
+body.admin .stat .n { font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-variant-numeric: lining-nums; }
+body.admin .stat .l { font-size: 14px; }
+body.admin .stat.gold { background: linear-gradient(150deg, rgba(60, 40, 20, 0.95), rgba(16, 8, 24, 0.97) 60%) padding-box, linear-gradient(160deg, var(--gold-1), var(--gold-3) 55%, rgba(226, 184, 90, 0.25)) border-box; }
+body.admin .stat[data-goto]:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(226, 184, 90, 0.35), 0 20px 50px rgba(0, 0, 0, 0.45); }
+body.admin .main .stats { gap: 16px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px; }
+body.admin .grid2 { gap: 20px; }
+body.admin .card-head a { font-size: 14.5px; color: var(--gold-1); }
+
+/* Menu latéral */
+body.admin .side { flex-basis: 272px; padding: 24px 16px; background: linear-gradient(180deg, rgba(14, 7, 22, 0.96), rgba(6, 3, 10, 0.98)); border-right: 1px solid var(--gold-line); }
+body.admin .side-head { padding: 0 6px 22px; gap: 12px; }
+body.admin .side-head img { height: 44px; }
+body.admin .side-head .brand { font-size: 23px; }
+body.admin .credit-card { border-radius: 18px; padding: 16px 18px; margin-bottom: 18px; border: 1px solid transparent;
+  background: linear-gradient(150deg, rgba(70, 46, 18, 0.95), rgba(20, 10, 30, 0.97) 65%) padding-box, linear-gradient(160deg, var(--gold-1), var(--gold-3) 55%, rgba(226, 184, 90, 0.2)) border-box;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+body.admin .credit-card .l { color: var(--gold-2); font-size: 12.5px; letter-spacing: 0.18em; }
+body.admin .credit-card .n { font-family: "Playfair Display", Georgia, serif; font-size: 38px; font-variant-numeric: lining-nums;
+  background: linear-gradient(100deg, var(--gold-1), var(--gold-2) 50%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.admin .nav-title { color: var(--gold-2); font-size: 12px; letter-spacing: 0.2em; margin: 20px 12px 8px; opacity: 0.85; }
+body.admin #nav { gap: 3px; }
+body.admin #nav a { font-size: 16px; padding: 12px 14px; border-radius: 12px; gap: 12px; color: #ddd3ea; }
+body.admin #nav a .ico { width: 22px; font-size: 17px; }
+body.admin #nav a:hover { background: var(--gold-soft); color: var(--gold-1); }
+body.admin #nav a.on { background: linear-gradient(90deg, rgba(226, 184, 90, 0.16), rgba(226, 184, 90, 0.03)); color: var(--gold-1); box-shadow: inset 3px 0 0 var(--gold-2); }
+body.admin .side-foot { border-top-color: var(--gold-line); padding-top: 18px; }
+body.admin .side-foot .who { font-size: 14px; color: #c3b8d4; }
+
+/* Zone principale */
+body.admin .main { padding: 30px 40px 56px; }
+body.admin .main-head { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid rgba(226, 184, 90, 0.14); }
+body.admin .main-head h1 { font-size: 32px; }
+body.admin .ghost-link { font-size: 15px; color: var(--gold-1); border: 1px solid var(--gold-line); padding: 9px 16px; border-radius: 999px; }
+body.admin .ghost-link:hover { background: var(--gold-soft); }
+
+/* Boutons et champs */
+:where(body.admin) :where(button, .btn) { font-size: 15px; padding: 12px 20px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--gold-line); color: var(--ivory); }
+:where(body.admin) :where(button, .btn):hover { filter: none; background: var(--gold-soft); border-color: var(--gold-2); color: var(--gold-1); }
+body.admin button.primary {
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%); color: #241503; border: 1px solid rgba(255, 236, 180, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 24px rgba(226, 184, 90, 0.2); font-weight: 800; }
+body.admin button.primary:hover { filter: brightness(1.05); color: #241503; }
+body.admin button.danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+body.admin button.ghost { background: transparent; border-color: rgba(255, 255, 255, 0.1); color: #c3b8d4; }
+body.admin button.small { font-size: 13.5px; padding: 8px 13px; border-radius: 10px; }
+body.admin .icon-btn { padding: 5px 9px; border-color: transparent; background: transparent; font-size: 15px; }
+body.admin .icon-btn.more { font-size: 19px; border-color: var(--gold-line); }
+body.admin .lang { border-color: var(--gold-line); border-radius: 999px; }
+body.admin .lang button { border: 0; border-radius: 999px; padding: 6px 11px; font-size: 13.5px; background: transparent; }
+body.admin .lang button.on { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241503; }
+:where(body.admin) :where(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 15.5px; padding: 13px 15px; border-radius: 12px; border-color: rgba(226, 184, 90, 0.18); background: rgba(10, 5, 16, 0.75); }
+body.admin input:focus, body.admin select:focus, body.admin textarea:focus { outline: none; border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(226, 184, 90, 0.18); }
+body.admin .search input { padding-left: 38px; }
+body.admin label { font-size: 15px; }
+body.admin .help { font-size: 15px; }
+body.admin .seg { border-color: var(--gold-line); border-radius: 999px; }
+body.admin .seg button { border: 0; border-radius: 999px; padding: 9px 16px; background: transparent; }
+body.admin .seg button.on { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241503; }
+body.admin .pills button { font-size: 14.5px; padding: 9px 15px; border-color: var(--gold-line); background: transparent; }
+body.admin .pills button.on { background: var(--gold-soft); border-color: var(--gold-2); color: var(--gold-1); }
+
+/* Tableaux et listes */
+body.admin table { font-size: 15px; }
+body.admin .card.flush table th { padding: 15px 18px; background: rgba(226, 184, 90, 0.05); color: var(--gold-2); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid var(--gold-line); }
+body.admin .card.flush table td { padding: 15px 18px; border-bottom-color: rgba(255, 255, 255, 0.05); }
+body.admin table tbody tr:hover td { background: rgba(226, 184, 90, 0.035); }
+body.admin .mac-big { font-size: 15.5px; }
+body.admin .sub { font-size: 14px; }
+body.admin .chip { font-size: 12.5px; padding: 2px 9px; }
+body.admin .badge { font-size: 12.5px; padding: 3px 11px; }
+body.admin .mini { font-size: 15px; padding: 12px 6px; border-bottom-color: rgba(255, 255, 255, 0.05); }
+body.admin .mini:hover { background: var(--gold-soft); }
+body.admin .kv { font-size: 15px; padding: 10px 0; }
+body.admin .bar i { background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); }
+body.admin .menu { border-radius: 14px; padding: 8px; background: rgba(18, 9, 28, 0.98); border-color: var(--gold-line); }
+body.admin .menu button { font-size: 15px; padding: 11px 14px; border: 0; background: transparent; color: var(--ivory); }
+body.admin .menu button:hover { background: var(--gold-soft); color: var(--gold-1); }
+body.admin .menu button.danger { color: var(--danger); }
+body.admin .toast { background: rgba(18, 9, 28, 0.97); border-color: var(--gold-2); font-size: 15px; padding: 13px 22px; }
+
+/* Écran de connexion du panel */
+body.admin #loginView { max-width: 1120px; padding-top: 36px; }
+body.admin header.top img { height: 52px; }
+body.admin header.top .brand { font-size: 28px; }
+body.admin .login-grid { max-width: 1040px; gap: 26px; margin-top: 40px; }
+body.admin .login-grid .card { padding: 40px 42px; border-radius: 26px; }
+body.admin .login-grid h1 { font-size: 36px; }
+body.admin .login-grid h2 { font-size: 27px; }
+body.admin .how { background: linear-gradient(160deg, rgba(74, 31, 115, 0.6), rgba(20, 8, 32, 0.9) 60%) padding-box, linear-gradient(150deg, rgba(226, 184, 90, 0.34), rgba(140, 80, 210, 0.25)) border-box; }
+body.admin .how-steps { gap: 18px; }
+body.admin .how-steps li { font-size: 16.5px; line-height: 1.55; gap: 14px; }
+body.admin .how-steps .num { flex-basis: 34px; height: 34px; font-size: 15px; background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); color: #241503; }
+body.admin .how-link { color: var(--gold-1); font-size: 16px; }
+body.admin #loginBtn { height: 56px; font-size: 17px; }
+body.admin .notice { font-size: 14px; margin-top: 28px; }
+
+@media (max-width: 860px) {
+  body.admin .main { padding: 18px 16px 40px; }
+  body.admin .main-head h1 { font-size: 25px; }
+  body.admin .card { padding: 20px 18px; }
+  body.admin .login-grid .card { padding: 28px 22px; }
+  body.admin .login-grid h1 { font-size: 30px; }
+  body.admin header.top .brand { font-size: 22px; }
+  body.admin header.top img { height: 42px; }
+}
