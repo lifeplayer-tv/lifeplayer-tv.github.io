@@ -1,14 +1,14 @@
 {
-    "versionCode":  25,
-    "versionName":  "2.13",
-    "url":  "https://lifeplayertv.com/dl/v2.13/LifePlayer.apk",
-    "sha256":  "50d1d7c081094faa1b5d35f4456636cde507e57d38ea6c5b3f5e11169966160b",
-    "size":  45292823,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.13/LifePlayer-arm64.apk",
-    "sha256_arm64":  "dce8757d02e5494f239c8fc329154ad5852addfa093030ab1cf3b3cbd8060822",
-    "size_arm64":  58083085,
+    "versionCode":  26,
+    "versionName":  "2.14",
+    "url":  "https://lifeplayertv.com/dl/v2.14/LifePlayer.apk",
+    "sha256":  "1aa6abc7bdb17d12b533ffd9f9cb13f84be7727a3fc937c36de31e8023b34801",
+    "size":  46168183,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.14/LifePlayer-arm64.apk",
+    "sha256_arm64":  "f8079f8edbf7c4f7564fa60e0d63d7a69d2071400db761bca0842cdc3a3da647",
+    "size_arm64":  58958445,
     "notes":  {
-                  "fr":  "• Nouveau logo Life Player : icône, démarrage, accueil et en-têtes",
-                  "en":  "• New Life Player logo: icon, startup, home and headers"
+                  "fr":  "• Nouveau logo Life Player, redessiné en haute définition\n• Écran de démarrage et en-têtes aux couleurs du logo",
+                  "en":  "• New Life Player logo, redrawn in high definition\n• Startup screen and headers in the logo colours"
               }
 }
