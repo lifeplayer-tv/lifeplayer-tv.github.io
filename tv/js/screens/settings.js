@@ -24,10 +24,13 @@
         '9. Acceptation\nL\'utilisation de Life Player vaut acceptation des présentes conditions. Si vous ne les acceptez pas, n\'utilisez pas l\'application.',
       set_reload: 'Recharger',
       set_reloaded: 'Listes effacées : elles seront rechargées à la prochaine ouverture.',
-      set_help_account: 'Votre playlist et l\'accès Life Player de cette télé.',
-      set_help_playback: 'OK : changer la valeur.',
-      set_help_language: 'Choisissez la langue de l\'application (redémarrage immédiat).',
-      set_help_about: 'Version, identifiant de la télé et touches utiles.',
+      set_help_account: 'Votre playlist, son expiration, le rechargement et le changement d\'abonnement',
+      set_help_playback: 'Format du flux en direct',
+      set_help_language: 'Langue des menus et des textes de l\'appli',
+      set_help_about: 'Version de l\'appli, appareil et aide-mémoire de la télécommande',
+      set_ok_hint: 'OK : choisir ou modifier', set_reload_lists: 'Recharger les listes',
+      set_qr_title: 'Depuis votre téléphone',
+      set_playback_footer: 'OK sur un réglage pour changer sa valeur. Le changement s\'applique à la prochaine lecture.',
       set_playlist: 'Playlist', set_rename: 'Renommer la playlist (laissez vide pour afficher l\'adresse)', set_rename_ph: 'Ex. : Salon, Abonnement famille',
       set_type: 'Type',
       set_expiry: 'Expiration de l\'abonnement',
@@ -42,8 +45,8 @@
       set_pl_full: 'Nombre maximum atteint : supprimez une playlist pour en ajouter une autre.',
       set_pl_remove: 'Supprimer cette playlist', set_pl_remove_q: 'Supprimer la playlist en cours de cette télé ?', set_pl_remove_yes: 'Supprimer',
       set_qr_text: 'Scannez avec le téléphone pour envoyer votre playlist',
-      set_opt_format: 'Format des chaînes en direct',
-      set_opt_format_desc: 'TS : le plus compatible. HLS : à essayer si certaines chaînes coupent ou ne démarrent pas.',
+      set_opt_format: 'Format du flux en direct',
+      set_opt_format_desc: 'Essayez HLS si certaines chaînes ne se lancent pas ou coupent souvent',
       set_opt_format_note: 'appliqué au prochain chargement des chaînes',
       set_saved: '{label} : {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
@@ -87,10 +90,13 @@
         '9. Acceptance\nUsing Life Player means accepting these terms. If you do not accept them, do not use the application.',
       set_reload: 'Reload',
       set_reloaded: 'Lists cleared: they will be reloaded next time you open them.',
-      set_help_account: 'Your playlist and this TV\'s Life Player access.',
-      set_help_playback: 'OK: change the value.',
-      set_help_language: 'Choose the app language (restarts right away).',
-      set_help_about: 'Version, TV identifier and useful keys.',
+      set_help_account: 'Your playlist, its expiry, reloading and changing subscription',
+      set_help_playback: 'Live stream format',
+      set_help_language: 'Language of the app menus and texts',
+      set_help_about: 'App version, device and remote control cheat sheet',
+      set_ok_hint: 'OK: select or change', set_reload_lists: 'Reload lists',
+      set_qr_title: 'From your phone',
+      set_playback_footer: 'Press OK on a setting to change its value. The change applies to the next playback.',
       set_playlist: 'Playlist', set_rename: 'Rename the playlist (leave empty to show the address)', set_rename_ph: 'E.g. Living room, Family plan',
       set_type: 'Type',
       set_expiry: 'Subscription expiry',
@@ -105,8 +111,8 @@
       set_pl_full: 'Maximum reached: delete a playlist to add another one.',
       set_pl_remove: 'Delete this playlist', set_pl_remove_q: 'Delete the current playlist from this TV?', set_pl_remove_yes: 'Delete',
       set_qr_text: 'Scan with your phone to send your playlist',
-      set_opt_format: 'Live channel format',
-      set_opt_format_desc: 'TS: the most compatible. HLS: try it if some channels cut out or do not start.',
+      set_opt_format: 'Live stream format',
+      set_opt_format_desc: 'Try HLS if some channels don\'t start or keep cutting out',
       set_opt_format_note: 'applied the next time channels are loaded',
       set_saved: '{label}: {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
@@ -200,7 +206,33 @@
       '.set-pl-n { font-size: 30px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
       '.set-pl-k { font-size: 22px; color: var(--muted); margin-top: 2px; }',
       '.set-pl-badge { font-size: 24px; font-weight: 800; padding: 6px 22px; border-radius: 10px; border: 2px solid var(--accent); color: var(--accent); margin-left: 20px; }',
-      '.set-pl.current .set-pl-badge, .set-pl.focused .set-pl-badge { background: var(--accent); color: var(--on-accent); }'
+      '.set-pl.current .set-pl-badge, .set-pl.focused .set-pl-badge { background: var(--accent); color: var(--on-accent); }',
+      /* ---- comme Android ---- */
+      '.set-bar { top: 118px; height: 92px; }',
+      '.set-bar .tab { font-size: 32px; padding: 18px 28px; }',
+      '.set-help { top: 226px; font-size: 26px; padding-bottom: 22px; border-bottom: 2px solid #24143a; left: 130px; right: 0; padding-left: 36px; }',
+      '.set-help .ok { margin-left: 48px; }',
+      '.set-panel { top: 296px; padding: 44px 48px 40px 20px; bottom: 0; right: 40px; }',
+      '.set-title { font-size: 44px; color: var(--accent); margin-bottom: 18px; }',
+      /* comme Android : titres dorés aussi en thème Diamant (au lieu de l'argent) */
+      'body.lp-diamond .set-screen .set-title { background-image: none; color: #e2b85a; -webkit-text-fill-color: #e2b85a; -webkit-filter: none; filter: none; }',
+      '.set-desc { font-size: 26px; }',
+      '.set-pl { max-width: 1050px; padding: 26px 30px; border-radius: 18px; margin-bottom: 22px; }',
+      '.set-pl .pico { flex: 0 0 60px; margin-right: 26px; }',
+      '.set-pl-n { font-size: 32px; }',
+      '.set-pl-k { font-size: 26px; margin-top: 8px; }',
+      '.set-pl-badge { font-size: 28px; padding: 10px 24px; border-radius: 12px; }',
+      '.set-qr { width: 600px; flex: 0 0 600px; padding: 44px 40px; border-radius: 28px; background: #1b1424; }',
+      '.set-qr-title { font-size: 40px; font-weight: 800; margin-bottom: 26px; }',
+      '.set-qr-t { font-size: 28px; }',
+      '.set-opt { max-width: none; padding: 30px 34px; margin-bottom: 24px; border-radius: 18px; }',
+      '.set-opt-l { font-size: 32px; }',
+      '.set-opt-d { font-size: 26px; margin-top: 10px; }',
+      '.set-pill { border-radius: 12px; font-size: 30px; padding: 12px 24px; min-width: 0; }',
+      '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
+      '.set-langs, .set-themes { flex-direction: row; display: flex; }',
+      '.set-langs > .btn, .set-themes > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
+      '.set-actions > .btn + .btn { margin-left: 24px; }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -293,10 +325,14 @@
       line(T('set_mac'), Panel.mac, 'mono').row,
       line(T('set_code'), Panel.code, 'mono').row,
       acc.row,
-      el('div.set-actions', null, [change])
+      el('div.set-actions', null, [
+        UI.button(T('set_reload_lists'), '⟳', { onSelect: function () { resetLists(); UI.toast(T('set_reloaded'), 3500); } }),
+        change
+      ])
     ]);
     var qr = el('div.set-qr', null, [
-      UI.qr(Panel.siteUrl(), 220),
+      el('div.set-qr-title', { text: T('set_qr_title') }),
+      UI.qr(Panel.siteUrl(), 260),
       el('div.set-qr-t', { text: T('set_qr_text') }),
       el('div.set-qr-site', { text: Panel.siteLabel })
     ]);
@@ -327,7 +363,7 @@
       });
       box.appendChild(row);
     });
-    return el('div', null, [el('div.set-title', { text: T('set_tab_playback') }), el('div.set-desc', { text: T('set_help_playback') }), box]);
+    return el('div', null, [el('div.set-title', { text: T('set_tab_playback') }), box, el('div.set-foot', { text: T('set_playback_footer') })]);
   }
 
   function buildLanguage() {
@@ -341,8 +377,8 @@
       }));
     });
     return el('div', null, [
-      el('div.set-title', { text: 'Langue · Language' }),
-      el('div.set-desc', { text: T('set_lang_desc') + '  —  ' + T('set_lang_current', { lang: names[cur] || names.auto }) }),
+      el('div.set-title', { text: T('set_tab_language') }),
+      el('div.set-desc', { text: T('set_help_language') }),
       langs
     ]);
   }
@@ -438,7 +474,14 @@
     if (!BUILDERS[id]) id = 'account';
     var focusInPanel = Nav.current && Nav.current.el && S.panel.contains(Nav.current.el);
     S.section = id;
-    SECTIONS.forEach(function (s) { S.tabs[s.id].classList.toggle('selected', s.id === id); if (s.id === id) S.help.textContent = T(s.help); });
+    SECTIONS.forEach(function (s) {
+      S.tabs[s.id].classList.toggle('selected', s.id === id);
+      if (s.id !== id) return;
+      // Comme Android : description de l'onglet, puis « OK : choisir ou modifier »
+      S.help.innerHTML = '';
+      S.help.appendChild(el('span', { text: T(s.help) }));
+      if (id !== 'terms') S.help.appendChild(el('span.ok', { text: T('set_ok_hint') }));
+    });
     S.accessEl = null; S.expiryEl = null;
     S.panel.innerHTML = '';
     S.panel.appendChild(BUILDERS[id]());
@@ -471,12 +514,7 @@
         S.tabs[s.id] = t;
         bar.appendChild(t);
       });
-      bar.appendChild(el('div.set-spacer'));
-      bar.appendChild(UI.button(T('set_reload'), '⟳', {
-        primary: true,
-        onSelect: function () { resetLists(); UI.toast(T('set_reloaded'), 3500); }
-      }));
-      root.appendChild(bar);
+      root.appendChild(bar);                // « Recharger les listes » est dans l'onglet Abonnement (comme Android)
 
       S.help = el('div.set-help');
       root.appendChild(S.help);
