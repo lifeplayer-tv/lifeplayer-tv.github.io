@@ -139,25 +139,25 @@
   function plural(base, n) { return T(base + (n > 1 ? '_many' : '_one'), { n: n }); }
 
   /* ------------------------------------------------------------------ Mise en page (1920 × 1080) */
-  var M = 24, BAR_TOP = 128, INFO_TOP = 214, TOP = 262, BOTTOM = 1080 - M;
+  var M = 24, BAR_TOP = 124, INFO_TOP = 232, TOP = 290, BOTTOM = 1080 - M;
   var COLH = BOTTOM - TOP;                          // 794
   var PAD = 12;
   var L = 122 + M;                                 // place pour la barre d'icônes
-  var CHN = { x: L, w: 520 };
-  var PRG = { x: CHN.x + CHN.w + M, w: 640 };      // 608
+  var CHN = { x: L, w: 560 };
+  var PRG = { x: CHN.x + CHN.w + M, w: 660 };      // comme Android : chaînes 300 dp, émissions 360 dp
   var DET = { x: PRG.x + PRG.w + M };               // 1272
   DET.w = 1920 - M - DET.x;                         // 624
-  var DAYS_H = 72;
+  var DAYS_H = 84;
   var CHN_LISTH = COLH - PAD * 2;                   // 770
   var PRG_LISTH = COLH - PAD * 2 - DAYS_H - 10;     // 680
 
   function injectCss() {
     if (document.getElementById('css-replay')) return;
     var css = [
-      '.rp-bar { position:absolute; left:' + L + 'px; right:' + M + 'px; top:' + BAR_TOP + 'px; height:76px; display:flex; align-items:center; }',
+      '.rp-bar { position:absolute; left:' + L + 'px; right:' + M + 'px; top:' + BAR_TOP + 'px; height:92px; display:flex; align-items:center; }',
       '.rp-bar > * + * { margin-left:18px; }',
       '.rp-bar .rp-sp { flex:1; }',
-      '.rp-info { position:absolute; left:' + (L + 6) + 'px; right:' + M + 'px; top:' + INFO_TOP + 'px; height:36px; line-height:36px; color:var(--muted); font-size:22px; white-space:pre; overflow:hidden; text-overflow:ellipsis; }',
+      '.rp-info { position:absolute; left:' + (L + 6) + 'px; right:' + M + 'px; top:' + INFO_TOP + 'px; height:40px; line-height:40px; color:var(--muted); font-size:25px; white-space:pre; overflow:hidden; text-overflow:ellipsis; }',
       '.rp-col { position:absolute; top:' + TOP + 'px; height:' + COLH + 'px; padding:' + PAD + 'px; }',
       '.rp-empty { position:absolute; left:0; right:0; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px; white-space:pre-line; }',
       '.rp-empty .rp-heart { font-size:80px; color:var(--accent); line-height:1.1; }',
@@ -166,13 +166,20 @@
       '.rp-msg { position:absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:40px; color:var(--muted); font-size:26px; line-height:1.5; white-space:pre-line; }',
       '.rp-msg.danger { color:var(--danger); }',
       '.rp-days { height:' + DAYS_H + 'px; margin-bottom:10px; white-space:nowrap; overflow:hidden; padding:6px 4px; }',
-      '.rp-day { display:inline-block; vertical-align:middle; margin-right:12px; padding:10px 22px; border-radius:12px; font-size:24px; font-weight:700; border:2px solid var(--violet-light); color:#fff; }',
-      '.rp-day.selected { background:var(--violet); border-color:var(--accent); }',
-      '.rp-day.focused { background:var(--accent); color:var(--on-accent); border:2px solid #fff; }',
+      '.rp-day { display:inline-block; vertical-align:middle; margin-right:8px; padding:12px 30px; border-radius:16px; font-size:30px; font-weight:500; border:3px solid transparent; color:#d9cfe6; }',
+      '.rp-day.selected { background:#4a1f73; color:#fff; font-weight:800; }',
+      '.rp-day.focused { background:linear-gradient(180deg, #f8e7b0 0%, #e2b85a 48%, #f2ad25 52%, #b07a22 100%); color:var(--on-accent); font-weight:800; border-color:#fff; }',
       '.rp-prow { display:flex; align-items:center; padding:0 18px; border-radius:12px; }',
-      '.rp-prow .rp-time { flex:0 0 190px; color:var(--accent); font-size:22px; font-weight:700; }',
-      '.rp-prow .rp-ptitle { flex:1; min-width:0; font-size:25px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
+      '.rp-prow .rp-time { flex:0 0 205px; color:var(--accent); font-size:24px; font-weight:700; }',
+      '.rp-prow .rp-ptitle { flex:1; min-width:0; font-size:28px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
       '.rp-prow.focused { background:var(--accent); color:var(--on-accent); }',
+      /* lignes de chaîne comme Android : nom seul, plus grandes */
+      '.rp-chans .row-item { height:88px; }',
+      '.rp-chans .row-item > div > .ellipsis { font-size:30px; }',
+      '.rp-chans .row-item .ctag { font-size:18px; padding:4px 8px; border-radius:6px; vertical-align:4px; margin-right:16px; }',
+      '.rp-chans .row-item .num { font-size:26px; }',
+      '.rp-bar .tab { font-size:32px; padding:16px 30px; }',
+      '.rp-bar .btn { font-size:32px; padding:18px 34px; }',
       '.rp-prow.focused .rp-time { color:var(--on-accent); }',
       '.rp-prow.focused .rp-ptitle { font-weight:700; }',
       '.rp-det { position:absolute; left:' + DET.x + 'px; top:' + TOP + 'px; width:' + DET.w + 'px; height:' + COLH + 'px; padding:28px; }',
@@ -183,11 +190,11 @@
       '.rp-det .rp-chsub { font-size:21px; color:var(--muted); margin-top:4px; }',
       '.rp-det .rp-hint { position:absolute; left:28px; right:28px; top:150px; bottom:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--muted); font-size:24px; }',
       '.rp-det .rp-badge { width:110px; height:110px; border-radius:50%; border:5px solid var(--accent); color:var(--accent); background:rgba(26,11,46,.85); display:flex; align-items:center; justify-content:center; font-size:48px; margin-bottom:22px; }',
-      '.rp-det .rp-ttl { font-size:34px; font-weight:800; color:var(--accent); line-height:1.25; max-height:86px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }',
+      '.rp-det .rp-ttl { font-size:38px; font-weight:800; color:var(--accent); line-height:1.25; max-height:86px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }',
       '.rp-det .rp-chips { margin-top:16px; }',
-      '.rp-det .rp-chips .chip { margin-right:12px; }',
-      '.rp-det .rp-hours { font-size:28px; font-weight:700; margin-top:16px; }',
-      '.rp-det .rp-desc { font-size:23px; line-height:1.45; margin-top:16px; color:rgba(255,255,255,.9); max-height:300px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:9; -webkit-box-orient:vertical; }',
+      '.rp-det .rp-chips .chip { margin-right:12px; font-size:24px; padding:6px 16px; }',
+      '.rp-det .rp-hours { font-size:32px; font-weight:700; margin-top:16px; }',
+      '.rp-det .rp-desc { font-size:26px; line-height:1.45; margin-top:16px; color:rgba(255,255,255,.9); max-height:300px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:9; -webkit-box-orient:vertical; }',
       '.rp-det .rp-desc.none { color:var(--muted); }',
       '.rp-det .rp-go { position:absolute; left:28px; right:28px; bottom:26px; color:var(--accent); font-size:23px; font-weight:700; }'
     ].join('\n');
@@ -283,10 +290,10 @@
 
     /* --- colonne 1 : chaînes avec replay */
     s.chanList = new UI.VList({
-      height: CHN_LISTH, rowH: 96, items: [],
+      height: CHN_LISTH, rowH: 104, items: [],
       idOf: function (c) { return c.id; },
       render: function (c, i, st) {
-        return UI.channelRow(c, i, st, { sub: plural('rp_days', c.archive), fav: App.isFav(c) });
+        return UI.channelRow(c, i, st, { fav: App.isFav(c) });
       },
       empty: function () {
         return el('div.rp-empty', null, [
@@ -298,7 +305,7 @@
       onSelect: function (c) { selectChannel(c, null); },
       onLong: function (c) { toggleFav(c); }
     });
-    s.body.appendChild(el('div.panel.rp-col', { style: { left: CHN.x + 'px', width: CHN.w + 'px' } }, [s.chanList.el]));
+    s.body.appendChild(el('div.panel.rp-col.rp-chans', { style: { left: CHN.x + 'px', width: CHN.w + 'px' } }, [s.chanList.el]));
 
     /* --- colonne 2 : jours + émissions */
     s.dayBar = new DayBar({
@@ -306,7 +313,7 @@
       onEnter: function () { if (s.progList.items.length) Nav.focus(s.progList); }
     });
     s.progList = new UI.VList({
-      height: PRG_LISTH, rowH: 70, items: [],
+      height: PRG_LISTH, rowH: 88, items: [],
       render: function (p, i, st) {
         return el('div.rp-prow' + (st.focused ? '.focused' : ''), null, [
           el('span.rp-time', { text: U.hhmm(p.start) + ' – ' + U.hhmm(p.end) }),
