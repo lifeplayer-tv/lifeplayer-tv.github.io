@@ -941,3 +941,62 @@ body.site .site-foot .foot-bottom .foot-notice { margin-top: 10px; font-size: 14
 }
 @media (prefers-reduced-motion: reduce) { body.site .foot-col a::after { transition: none; } }
 @media (max-width: 1060px) { body.site .site-foot { padding-bottom: 104px; } }
+
+/* v23 — Cartes de l'accueil : plus grandes, plus lisibles */
+body.site[data-page="home"] main .site-wrap { max-width: 1280px; padding: 0 32px; }
+body.site[data-page="home"] .features { gap: 22px; }
+body.site[data-page="home"] .feature { padding: 32px 28px 30px; border-radius: 22px; }
+body.site[data-page="home"] .fico { width: 58px; height: 58px; border-radius: 16px; font-size: 26px; }
+body.site[data-page="home"] .feature h3 { font-size: 20px; font-weight: 700; margin: 20px 0 8px; color: var(--ivory); letter-spacing: -0.005em; }
+body.site[data-page="home"] .feature p { font-size: 16px; line-height: 1.6; color: #c3b8d4; }
+
+body.site[data-page="home"] .logo-tile span { font-size: 15px; }
+body.site[data-page="home"] .dl-title { font-size: 21px; }
+body.site[data-page="home"] .dl-box p { font-size: 14px; }
+body.site[data-page="home"] .warn-card { padding: 30px; border-radius: 22px; }
+body.site[data-page="home"] .warn-card-title { font-size: 13.5px; letter-spacing: 0.14em; }
+body.site[data-page="home"] .warn-list li { font-size: 16.5px; padding: 11px 0 11px 30px; }
+body.site[data-page="home"] .warn-list li::before { top: 11px; font-size: 14px; }
+body.site[data-page="home"] .warn-text { font-size: 16.5px; }
+
+body.site[data-page="home"] .trial-band, body.site[data-page="home"] .reseller-band { padding: 40px 44px; border-radius: 26px; }
+body.site[data-page="home"] .trial-seal { flex-basis: 100px; height: 100px; }
+body.site[data-page="home"] .trial-seal b { font-size: 40px; }
+body.site[data-page="home"] .trial-text h2, body.site[data-page="home"] .rs-text h2 { font-size: 29px; margin-bottom: 8px; }
+body.site[data-page="home"] .trial-text p { font-size: 19px; }
+body.site[data-page="home"] .rs-text p { font-size: 17px; line-height: 1.6; }
+body.site[data-page="home"] .rs-ico { flex-basis: 66px; height: 66px; border-radius: 18px; }
+body.site[data-page="home"] .rs-ico svg { width: 32px; height: 32px; }
+
+body.site[data-page="home"] .plans { gap: 26px; }
+body.site[data-page="home"] .plan { padding: 36px 32px 32px; border-radius: 24px; gap: 10px; }
+body.site[data-page="home"] .plan-kicker { font-size: 13px; }
+body.site[data-page="home"] .plan-name { font-size: 27px; }
+body.site[data-page="home"] .plan p { font-size: 16.5px; line-height: 1.55; color: #c3b8d4; }
+body.site[data-page="home"] .plan-amount b { font-size: 46px; }
+body.site[data-page="home"] .plan-amount span { font-size: 15.5px; }
+body.site[data-page="home"] .plan-price { font-size: 14.5px; }
+body.site[data-page="home"] .plan .btn { font-size: 16.5px; padding: 16px 22px; border-radius: 14px; margin-top: 8px; }
+body.site[data-page="home"] .plan-flag { font-size: 12.5px; padding: 5px 14px; }
+
+body.site[data-page="home"] .faq-side p { font-size: 17px; }
+body.site[data-page="home"] .faq details { border-radius: 18px; }
+body.site[data-page="home"] .faq summary { font-size: 17.5px; font-weight: 600; padding: 22px 26px; }
+body.site[data-page="home"] .faq p { font-size: 16.5px; padding: 0 26px 22px; line-height: 1.65; }
+
+@media (max-width: 1060px) { body.site[data-page="home"] main .site-wrap { padding: 0 24px; } }
+@media (max-width: 560px) {
+  body.site[data-page="home"] main .site-wrap { padding: 0 16px; }
+  body.site[data-page="home"] .feature { padding: 26px 22px; }
+  body.site[data-page="home"] .feature h3 { font-size: 19px; }
+  body.site[data-page="home"] .plan { padding: 30px 24px 26px; }
+  body.site[data-page="home"] .plan-name { font-size: 24px; }
+  body.site[data-page="home"] .plan-amount b { font-size: 40px; }
+  body.site[data-page="home"] .trial-band, body.site[data-page="home"] .reseller-band { padding: 28px 22px; }
+  body.site[data-page="home"] .trial-text h2, body.site[data-page="home"] .rs-text h2 { font-size: 24px; }
+  body.site[data-page="home"] .warn-card { padding: 24px 20px; }
+  body.site[data-page="home"] .warn-list li, body.site[data-page="home"] .warn-text { font-size: 15.5px; }
+  body.site[data-page="home"] .faq summary { font-size: 16.5px; padding: 18px 20px; }
+  body.site[data-page="home"] .faq p { font-size: 15.5px; padding: 0 20px 18px; }
+}
+body.site h1, body.site h2, body.site .hero-title, body.site .sec-title, body.site .plan-name, body.site .warn-title, body.site .plan-amount b, body.site .trial-seal b, body.site .foot-brand p { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
