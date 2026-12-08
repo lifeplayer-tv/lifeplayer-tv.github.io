@@ -6,15 +6,15 @@
   <title>Life Player · Panel</title>
   <link rel="icon" href="favicon.png">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=34">
 </head>
 <body class="admin">
 
 <!-- ================================================================ Connexion -->
 <div id="loginView" class="wrap hidden">
   <header class="top">
-    <img src="logo.svg" alt="">
-    <a href="./" class="brand" style="text-decoration: none; color: inherit">Life <b>Player</b> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></a>
+    <img src="logo.png" alt="">
+    <a href="./" class="brand lp-brand" style="text-decoration: none; color: inherit"><img src="logo-word.png" alt="Life Player" class="lp-word"> <span style="color: var(--muted); font-weight: 600">· <span data-i18n="panel">Panel</span></span></a>
     <div class="spacer"></div>
     <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
   </header>
@@ -49,7 +49,7 @@
 <!-- ================================================================ Compte en attente -->
 <div id="waitingView" class="wrap hidden">
   <div class="card narrow" style="margin: 60px auto; text-align: center">
-    <img src="logo.svg" alt="" style="height: 56px">
+    <img src="logo.png" alt="" style="height: 56px">
     <h1 data-i18n="w_title">Compte en attente</h1>
     <p class="help" id="waitingText"></p>
     <button class="ghost" data-logout data-i18n="logout">Se déconnecter</button>
@@ -60,8 +60,8 @@
 <div id="appView" class="layout hidden">
   <aside class="side" id="side">
     <div class="side-head">
-      <img src="logo.svg" alt="">
-      <div class="brand">Life <b>Player</b></div>
+      <img src="logo.png" alt="">
+      <div class="brand lp-brand"><img src="logo-word.png" alt="Life Player" class="lp-word"></div>
       <button class="ghost small side-close" id="sideClose" aria-label="×">✕</button>
     </div>
     <div class="credit-card" id="creditCard">

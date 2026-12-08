@@ -1347,3 +1347,18 @@ header.top .brand { font-size: 19px !important; }
   body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 36px !important; }
   body.site .site-logo .brand { font-size: 16px !important; }
 }header.top .brand > span { -webkit-text-fill-color: currentColor; color: var(--muted) !important; }
+
+/* v34 : logo d'origine (ruban infini + lettrage), détouré sans cadre */
+body.site .site-logo { gap: 8px !important; }
+body.site .site-logo img.lp-mark, body.site .site-head.scrolled .site-logo img.lp-mark { height: 52px !important; filter: drop-shadow(0 0 16px rgba(160, 80, 240, 0.30)); }
+body.site .site-logo img.lp-word { height: 24px !important; filter: none; }
+header.top > img { height: 46px !important; }
+.lp-brand { background: none !important; -webkit-text-fill-color: initial; display: inline-flex; align-items: center; gap: 8px; }
+.lp-brand img.lp-word { height: 20px; display: block; }
+header.top .lp-brand img.lp-word { height: 22px; }
+.side-head .lp-brand img.lp-word { height: 16px; }
+.side-head > img { height: 34px !important; }
+@media (max-width: 720px) {
+  body.site .site-logo img.lp-mark, body.site .site-head.scrolled .site-logo img.lp-mark { height: 40px !important; }
+  body.site .site-logo img.lp-word { height: 18px !important; }
+}
