@@ -846,3 +846,55 @@ body.site h1, body.site h2, body.site .hero-title, body.site .sec-title, body.si
   font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.01em; }
 body.site .hero-title { line-height: 1.08; }
 body.site .plan-amount b, body.site .trial-seal b { font-family: "Playfair Display", Georgia, serif; }
+
+/* v21 — En-tête premium : plus grand, plus lisible, indicateur doré */
+body.site .site-head { transition: background 0.3s, box-shadow 0.3s; }
+body.site .site-bar { max-width: 1280px; height: 86px; padding: 0 32px; gap: 20px; transition: height 0.3s; }
+body.site .site-head.scrolled .site-bar { height: 72px; }
+body.site .site-logo { gap: 12px; }
+body.site .site-logo img { height: 50px; transition: height 0.3s; }
+body.site .site-head.scrolled .site-logo img { height: 42px; }
+body.site .site-logo .brand { font-size: 26px; letter-spacing: -0.01em; }
+body.site .site-nav { gap: 6px; margin: 0 auto; padding: 0; background: transparent; border: 0; border-radius: 0; }
+body.site .site-nav a { position: relative; font-size: 16.5px; font-weight: 600; letter-spacing: 0.005em; padding: 12px 18px; border-radius: 12px; color: #ddd3ea; background: transparent; box-shadow: none; transition: color 0.2s; }
+body.site .site-nav a::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 4px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); transform: scaleX(0); transform-origin: center; transition: transform 0.3s ease; }
+body.site .site-nav a:hover { color: var(--gold-1); background: transparent; }
+body.site .site-nav a:hover::after { transform: scaleX(0.5); }
+body.site .site-nav a.on { color: var(--gold-1); background: transparent; box-shadow: none; }
+body.site .site-nav a.on::after { transform: scaleX(1); }
+body.site .site-actions { gap: 14px; }
+body.site .head-reseller { font-size: 15.5px; font-weight: 700; padding: 12px 20px; border-radius: 999px; gap: 9px; }
+body.site .head-reseller:hover { background: var(--gold-soft); border-color: var(--gold-2); }
+body.site .head-reseller svg { width: 20px; height: 20px; }
+body.site .lang { padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
+body.site .lang button { font-size: 14px; font-weight: 700; padding: 8px 13px; border-radius: 999px; }
+
+@media (max-width: 1240px) {
+  body.site .site-bar { padding: 0 24px; gap: 14px; }
+  body.site .site-nav a { font-size: 15.5px; padding: 12px 13px; }
+  body.site .site-nav a::after { left: 13px; right: 13px; }
+  body.site .head-reseller span { display: none; }
+  body.site .head-reseller { padding: 11px 13px; }
+}
+@media (max-width: 1060px) {
+  body.site .site-burger { display: inline-flex; font-size: 22px; padding: 10px 14px; border-radius: 12px; border-color: var(--gold-line); color: var(--gold-1); }
+  body.site .site-nav { display: none; position: absolute; left: 16px; right: 16px; top: calc(100% + 8px); flex-direction: column; gap: 2px; padding: 10px;
+    background: rgba(14, 7, 22, 0.97); border: 1px solid var(--gold-line); border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
+  body.site.nav-open .site-nav { display: flex; }
+  body.site .site-nav .nav-reseller { display: block; color: var(--gold-1); }
+  body.site .site-nav a { font-size: 17px; padding: 15px 16px; }
+  body.site .site-nav a::after { display: none; }
+  body.site .site-nav a.on { background: var(--gold-soft); }
+}
+@media (max-width: 560px) {
+  body.site .site-bar { height: 72px; padding: 0 16px; gap: 10px; }
+  body.site .site-head.scrolled .site-bar { height: 64px; }
+  body.site .site-logo img, body.site .site-head.scrolled .site-logo img { height: 38px; }
+  body.site .site-logo .brand { font-size: 20px; }
+  body.site .lang button { padding: 7px 10px; font-size: 13px; }
+  body.site .head-reseller { padding: 9px 10px; }
+  body.site .site-burger { padding: 8px 11px; font-size: 20px; }
+}
+@media (max-width: 380px) { body.site .head-reseller { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.site .site-bar, body.site .site-logo img, body.site .site-nav a::after { transition: none; } }
