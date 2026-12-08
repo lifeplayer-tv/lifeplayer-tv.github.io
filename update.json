@@ -1,16 +1,14 @@
 {
-    "versionCode":  28,
-    "versionName":  "2.16",
-    "url":  "https://lifeplayertv.com/dl/v2.16/LifePlayer.apk",
-    "sha256":  "823d1753bdf3a3c8430482696f1496ffaf3b5f9c3c99efa47434a199c1b691bc",
-    "size":  46344695,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.16/LifePlayer-arm64.apk",
-    "sha256_arm64":  "fe0573ad7a37d3778e26959e6d4a13319d555f440e4c1fbddccb389381678bad",
-    "size_arm64":  59134957,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.16/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.16/LifePlayer-arm64.apk",
+    "versionCode":  29,
+    "versionName":  "2.17",
+    "url":  "https://lifeplayertv.com/dl/v2.17/LifePlayer.apk",
+    "sha256":  "655e7a0ce9ea0aec84334ad7e9b5fcb4fb5691ff6d0eecea7e23b0111096bcd0",
+    "size":  46362691,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.17/LifePlayer-arm64.apk",
+    "sha256_arm64":  "b62292d05f1e10e69582a3740d11a14faa8fa8a5bf5422eb565051142caf939b",
+    "size_arm64":  59152953,
     "notes":  {
-                  "fr":  "• Logo et nom plus discrets sur l'accueil et dans les en-têtes",
-                  "en":  "• Smaller, more discreet logo and name on the home screen and headers"
+                  "fr":  "• Nouvelle animation de démarrage avec le logo Life Player",
+                  "en":  "• New startup animation with the Life Player logo"
               }
 }
