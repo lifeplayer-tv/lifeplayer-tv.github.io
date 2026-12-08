@@ -738,3 +738,100 @@ body.site { background: radial-gradient(1100px 620px at 85% -5%, #3a0f5e 0%, tra
   .login-card .login-btn { height: 54px; font-size: 18px; }
   .act-head h2 { font-size: 21px; }
 }
+
+/* v19 — Direction premium « Noir & Or » (valeurs provisoires, sans système de design) */
+body.site {
+  --gold-1: #f8e7b0; --gold-2: #e2b85a; --gold-3: #b07a22;
+  --gold-line: rgba(226, 184, 90, 0.28); --gold-soft: rgba(226, 184, 90, 0.08);
+  --ivory: #f6eedd; --ink: #06030a; --glass: rgba(22, 11, 33, 0.62);
+  background:
+    radial-gradient(900px 520px at 85% -8%, rgba(120, 50, 190, 0.28), transparent 62%),
+    radial-gradient(800px 600px at -10% 10%, rgba(70, 20, 120, 0.30), transparent 60%),
+    radial-gradient(1200px 500px at 50% 110%, rgba(226, 184, 90, 0.06), transparent 70%),
+    var(--ink);
+  background-attachment: fixed;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+body.site h1, body.site h2, body.site .hero-title, body.site .sec-title { color: var(--ivory); letter-spacing: -0.025em; }
+body.site .hero-title span, body.site .gold, body.site .brand b, body.site .sec-title b {
+  background: linear-gradient(100deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* En-tête : verre fumé + filet doré */
+body.site .site-head.scrolled, body.site .site-head { background: rgba(8, 4, 13, 0.72); backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 1px 0 var(--gold-line); }
+body.site .site-nav a { color: #d9cfe6; }
+body.site .site-nav a:hover { color: var(--gold-1); background: transparent; }
+body.site .site-nav a.on { background: var(--gold-soft); color: var(--gold-1); box-shadow: inset 0 0 0 1px var(--gold-line); }
+body.site .head-reseller { background: transparent; border: 1px solid var(--gold-line); color: var(--gold-1); }
+
+/* Boutons */
+body.site .btn-gold, body.site .login-card .login-btn {
+  background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 48%, var(--gold-3) 100%);
+  color: #241503; border: 1px solid rgba(255, 236, 180, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 10px 30px rgba(226, 184, 90, 0.22);
+  position: relative; overflow: hidden; letter-spacing: 0.01em; }
+body.site .btn-gold::after, body.site .login-card .login-btn::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%); transition: transform 0.7s ease; }
+body.site .btn-gold:hover::after, body.site .login-card .login-btn:hover::after { transform: translateX(120%); }
+body.site .btn-gold:hover, body.site .login-card .login-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+body.site .btn-line { border-color: var(--gold-line); color: var(--ivory); background: rgba(255, 255, 255, 0.02); }
+body.site .btn-line:hover { border-color: var(--gold-2); color: var(--gold-1); background: var(--gold-soft); }
+
+/* Cartes : verre fumé, filet doré dégradé */
+body.site .feature, body.site .step, body.site .plan, body.site .card, body.site .faq details, body.site .warn-card, body.site .dl-box {
+  background: linear-gradient(var(--glass), var(--glass)) padding-box,
+              linear-gradient(150deg, rgba(226, 184, 90, 0.38), rgba(140, 80, 210, 0.18) 40%, rgba(255, 255, 255, 0.04)) border-box;
+  border: 1px solid transparent; backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 50px rgba(0, 0, 0, 0.35); }
+body.site .feature { border-radius: 18px; padding: 26px; }
+body.site .feature:hover, body.site .plan:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(226, 184, 90, 0.25); }
+body.site .plan { transition: transform 0.25s, box-shadow 0.25s; }
+body.site .plan.best {
+  background: linear-gradient(165deg, rgba(60, 40, 20, 0.95), rgba(16, 8, 24, 0.97) 55%) padding-box,
+              linear-gradient(160deg, var(--gold-1), var(--gold-3) 50%, rgba(226, 184, 90, 0.25)) border-box; }
+body.site .plan-flag { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241503; }
+body.site .plan-kicker, body.site .avail-title, body.site .pill-note, body.site .foot-col h4 { color: var(--gold-2); letter-spacing: 0.2em; }
+body.site .pill-note { background: var(--gold-soft); border-color: var(--gold-line); }
+
+/* Icônes et repères dorés */
+body.site .fico { background: radial-gradient(circle at 30% 25%, rgba(248, 231, 176, 0.22), rgba(226, 184, 90, 0.06)); box-shadow: inset 0 0 0 1px var(--gold-line); color: var(--gold-1); }
+body.site .sec-bar { width: 56px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); }
+body.site .snum, body.site .how-steps .num { background: linear-gradient(180deg, var(--gold-1), var(--gold-3)); color: #241503; box-shadow: 0 0 0 5px rgba(226, 184, 90, 0.1); }
+
+/* Rythme : plus d'air */
+body.site .section { padding: 88px 0; }
+body.site .section.alt { background: linear-gradient(180deg, transparent, rgba(60, 20, 100, 0.22) 50%, transparent); }
+body.site .hero { padding: 64px 0 72px; }
+body.site .sec-sub { color: #b9aecb; }
+
+/* Bandeaux */
+body.site .reseller-band, body.site .trial-band {
+  background: linear-gradient(120deg, rgba(74, 31, 115, 0.85), rgba(20, 8, 32, 0.9) 60%) padding-box,
+              linear-gradient(120deg, var(--gold-line), rgba(140, 80, 210, 0.35)) border-box;
+  border: 1px solid transparent; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+
+/* Formulaires */
+body.site input { border-color: rgba(226, 184, 90, 0.18); }
+body.site input:focus { outline: none; border-color: var(--gold-2); box-shadow: 0 0 0 3px rgba(226, 184, 90, 0.18); }
+body.site .login-card, body.site .act-card {
+  background: radial-gradient(120% 90% at 10% 0%, rgba(90, 36, 130, 0.55), rgba(20, 8, 32, 0.92) 60%) padding-box,
+              linear-gradient(150deg, rgba(248, 231, 176, 0.55), rgba(140, 80, 210, 0.35) 45%, rgba(226, 184, 90, 0.2)) border-box;
+  border: 1px solid transparent; }
+
+/* Langue */
+body.site .lang { border-color: var(--gold-line); }
+body.site .lang button.on { background: linear-gradient(180deg, var(--gold-1), var(--gold-2)); color: #241503; }
+
+/* Pied de page */
+body.site .site-foot { background: linear-gradient(180deg, rgba(10, 5, 16, 0.6), #050208); border-top: 1px solid var(--gold-line); }
+body.site .foot-col a:hover { color: var(--gold-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.site .btn-gold::after, body.site .login-card .login-btn::after { display: none; }
+  body.site .feature:hover, body.site .plan:hover, body.site .btn-gold:hover { transform: none; }
+}
+@media (max-width: 760px) { body.site .section { padding: 60px 0; } body.site .hero { padding: 36px 0 48px; } }
+body.site .act-plans .plan .btn { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--gold-line); color: var(--ivory); box-shadow: none; }
+body.site .act-plans .plan .btn:hover { border-color: var(--gold-2); color: var(--gold-1); background: var(--gold-soft); }
