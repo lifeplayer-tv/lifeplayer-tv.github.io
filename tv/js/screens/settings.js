@@ -11,7 +11,7 @@
       set_tab_playback: 'Lecture',
       set_tab_language: 'Langue',
       set_tab_about: 'À propos',
-      set_tab_terms: 'Conditions générales d\'utilisation', set_help_terms: 'Les règles d\'utilisation de Life Player · ▲▼ pour lire',
+      set_tab_terms: 'CGU', set_help_terms: 'Les règles d\'utilisation de Life Player · ▲▼ pour lire',
       set_terms_title: 'Conditions générales d\'utilisation', set_terms_updated: 'Dernière mise à jour : 1er décembre 2026',
       set_terms_body: '1. Objet\nLife Player est une application de lecture multimédia. Elle permet de lire des listes de lecture (playlists M3U ou codes Xtream) que l\'utilisateur ajoute lui-même. Les présentes conditions encadrent l\'utilisation de l\'application.\n\n' +
         '2. Aucun contenu fourni\nLife Player ne fournit, ne vend, n\'héberge et ne diffuse aucun contenu : aucune chaîne, aucun film, aucune série. L\'application est livrée sans aucune playlist. Life Player n\'a aucun lien avec les fournisseurs de playlists et ne vérifie pas leur contenu.\n\n' +
@@ -49,6 +49,8 @@
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
+      set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
+      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste',
       set_version: 'Version',
       set_model: 'Modèle de la télé',
       set_keys: 'Télécommande',
@@ -110,6 +112,8 @@
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
+      set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
+      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond',
       set_version: 'Version',
       set_model: 'TV model',
       set_keys: 'Remote control',
@@ -134,6 +138,7 @@
     { id: 'account', icon: '👤', label: 'set_tab_account', help: 'set_help_account' },
     { id: 'playback', icon: '▶', label: 'set_tab_playback', help: 'set_help_playback' },
     { id: 'language', icon: '🌐', label: 'set_tab_language', help: 'set_help_language' },
+    { id: 'theme', icon: '◆', label: 'set_tab_theme', help: 'set_help_theme' },
     { id: 'about', icon: 'ℹ', label: 'set_tab_about', help: 'set_help_about' },
     { id: 'terms', icon: '§', label: 'set_tab_terms', help: 'set_help_terms' }
   ];
@@ -342,6 +347,16 @@
     ]);
   }
 
+  /** Thème : deux gros boutons, celui en cours mis en avant ; le changement est immédiat (l'accueil reste Noir & Or) */
+  function buildTheme() {
+    var cur = App.theme();
+    var box = el('div.set-themes');
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }].forEach(function (o) {
+      box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
+    });
+    return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }), el('div.set-desc', { text: T('set_help_theme') }), box]);
+  }
+
   function buildAbout() {
     var model = '';
     try { if (typeof webapis !== 'undefined' && webapis.productinfo) model = webapis.productinfo.getRealModel(); } catch (e) { model = ''; }
@@ -417,7 +432,7 @@
     return box;
   }
 
-  var BUILDERS = { account: buildAccount, playback: buildPlayback, favorites: buildFavorites, language: buildLanguage, about: buildAbout, terms: buildTerms };
+  var BUILDERS = { account: buildAccount, playback: buildPlayback, favorites: buildFavorites, language: buildLanguage, theme: buildTheme, about: buildAbout, terms: buildTerms };
 
   function showSection(id) {
     if (!BUILDERS[id]) id = 'account';

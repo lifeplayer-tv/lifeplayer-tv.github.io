@@ -52,8 +52,24 @@ var App = (function () {
     var node = def.render(entry.params || {}, entry);
     root.appendChild(node);
     cur = { name: entry.name, params: entry.params, def: def, el: node, entry: entry };
+    applyTheme();
     Nav.setScope(node, entry.focus || (def.firstFocus ? def.firstFocus() : null));
   }
+
+  /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or) */
+  function theme() { return U.store.get('ui_theme', 0) === 1 ? 1 : 0; }
+  function applyTheme() {
+    // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
+    if (!document.getElementById('lpSilver')) {
+      var d = document.createElement('div');
+      d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+        '<linearGradient id="lpSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d4cedc"/><stop offset=".7" stop-color="#8e879a"/><stop offset="1" stop-color="#e9e5ee"/></linearGradient>' +
+        '<radialGradient id="lpGraphite"><stop offset="0" stop-color="#3a3042"/><stop offset="1" stop-color="#141018"/></radialGradient></defs></svg>';
+      document.body.insertBefore(d.firstChild, document.body.firstChild);
+    }
+    document.body.classList.toggle('lp-diamond', theme() === 1 && !(cur && cur.name === 'home'));
+  }
+  function setTheme(v) { U.store.set('ui_theme', v === 1 ? 1 : 0); applyTheme(); }
 
   /** Ouvre un écran (replace = remplace l'écran actuel dans l'historique) */
   function go(name, params, replace) {
@@ -518,5 +534,5 @@ var App = (function () {
   return { register: register, go: go, back: back, home: home, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
-    pushKeys: pushKeys, popKeys: popKeys, get current() { return cur; } };
+    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };
 })();
