@@ -88,11 +88,19 @@ var App = (function () {
 
   function home() { stack = []; if (cur && cur.def.leave) try { cur.def.leave(); } catch (e) {} cur = null; show({ name: 'home', params: {} }); }
 
+  /** Ferme l'appli. Chaque étape est protégée : un lecteur qui refuse de s'arrêter ou une API
+      absente ne doit jamais empêcher la sortie. Si la télé ne ferme pas, on masque l'appli. */
+  function exitApp() {
+    try { Player.stop(); } catch (e) {}
+    var app = null;
+    try { app = tizen.application.getCurrentApplication(); } catch (e) {}
+    try { if (app) { app.exit(); return; } } catch (e) {}
+    try { if (app) { app.hide(); return; } } catch (e) {}
+    try { window.close(); } catch (e) {}
+  }
+
   function askExit() {
-    UI.confirm(T('app_exit_q'), T('app_exit'), function () {
-      Player.stop();
-      try { tizen.application.getCurrentApplication().exit(); } catch (e) { window.close(); }
-    }, { logo: true, sub: T('app_exit_sub') });
+    UI.confirm(T('app_exit_q'), T('app_exit'), exitApp, { logo: true, sub: T('app_exit_sub') });
   }
 
   /* ------------------------------------------------------------------ Touches */
@@ -531,7 +539,7 @@ var App = (function () {
     }
   });
 
-  return { register: register, go: go, back: back, home: home, start: start, state: state, catalog: catalog, epg: epg,
+  return { register: register, go: go, back: back, home: home, exit: exitApp, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
     pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };

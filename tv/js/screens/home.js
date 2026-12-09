@@ -224,7 +224,7 @@
         round('search', T('ho_search'), function () { App.go('search'); }),
         round('settings', T('ho_settings'), function () { App.go('settings'); }),
         round('refresh', T('ho_reload'), function () { App.reloadAll(true); UI.toast(T('ho_reloaded')); }),
-        round('exit', T('ho_exit'), function () { App.back(); })
+        round('exit', T('ho_exit'), function () { App.askExit(); })
       ]));
 
       // Heure et date

@@ -44,7 +44,7 @@
         el('div', { style: { display: 'flex', gap: '28px', marginTop: '28px' } }, [idBox(T('st_mac'), Panel.mac), idBox(T('st_code'), Panel.code)]),
         el('div.muted', { text: T(Panel.state.checking ? 'ac_checking' : 'ac_auto'), style: { fontSize: '28px', marginTop: '28px', lineHeight: '1.4' } }),
         el('div', { style: { display: 'flex', gap: '24px', marginTop: '28px' } }, [check,
-          UI.button(T('ac_quit'), '✕', { onSelect: function () { try { tizen.application.getCurrentApplication().exit(); } catch (e) { window.close(); } } })])
+          UI.button(T('ac_quit'), '✕', { onSelect: function () { App.exit(); } })])
       ]);
       root.appendChild(el('div', { style: { position: 'absolute', left: '0', right: '0', top: '0', bottom: '80px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '80px' } }, [
         left, StateCard(false)]));
