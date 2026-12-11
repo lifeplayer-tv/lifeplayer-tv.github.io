@@ -82,7 +82,20 @@
           '.su-screen .field::placeholder { color:#cac4d0; }' +
           '.su-screen .field.focused { border:4px solid var(--accent); padding:0 28px; }' +
           'body.lp-diamond .su-screen .field { background:transparent; border-color:#938f99; }' +
-          'body.lp-diamond .su-screen .field.focused { border-color:#e2b85a; }';
+          'body.lp-diamond .su-screen .field.focused { border-color:#e2b85a; }' +
+          // Onglets = TvButton d'Android : sans contour, violet si choisi, texte gris sinon, or au focus
+          '.su-screen .tab, body.lp-diamond .su-screen .tab { background:transparent !important; border:0 !important; border-radius:20px; padding:20px 32px; font-size:32px; font-weight:400; color:#a096b0 !important; box-shadow:none !important; }' +
+          '.su-screen .tab.selected, body.lp-diamond .su-screen .tab.selected { background:#4a1f73 !important; color:#fff !important; font-weight:600; }' +
+          '.su-screen .tab.focused, body.lp-diamond .su-screen .tab.focused { background:#e2b85a !important; color:#1a0b2e !important; border:0 !important; }' +
+          'body.lp-diamond .su-screen .tab:after { display:none !important; }' +
+          // Boutons = ActionButton d'Android : 24 px d'arrondi, médaillon sombre pour ▶, grossit au focus
+          '.su-screen .btn { padding:22px 40px; border-radius:24px; font-size:32px; gap:20px; border:2px solid rgba(226,184,90,.28); background:#1a0b2e; transition:transform .12s; }' +
+          '.su-screen .btn .ic { font-size:36px; }' +
+          '.su-screen .btn.primary, .su-screen .btn.focused { background:linear-gradient(180deg,#f8e7b0 0%,#e2b85a 48%,#f2ad25 52%,#b07a22 100%); border:2px solid #f8e7b0; color:#1a0b2e; }' +
+          '.su-screen .btn.focused { transform:scale(1.08); border:6px solid #fff; padding:18px 36px; }' +
+          '.su-screen .btn.ic-play .ic { width:56px; height:56px; border-radius:50%; background:#1a0b2e; color:#e2b85a; display:inline-flex; align-items:center; justify-content:center; font-size:26px; padding-left:4px; box-sizing:border-box; }' +
+          '.su-screen .btn.primary { padding-top:14px; padding-bottom:14px; }' +
+          '.su-screen .btn.primary.focused { padding:10px 36px; }';
         document.head.appendChild(css);
       }
       var root = el('div.su-screen', { style: { position: 'absolute', inset: '0', background: 'linear-gradient(180deg,#1c0730,#0b0612 60%,#000)' } });
@@ -137,6 +150,7 @@
         el('img', { src: 'img/logo_mark.png', style: { height: '56px' } }), el('img', { src: 'img/logo_word.png', alt: 'Life Player', style: { height: '30px' } })]));
       form.appendChild(el('div.lux-title', { text: T(adding ? 'su_title_add' : 'su_title'), style: { fontSize: '52px', fontWeight: '700', marginTop: '20px', lineHeight: '1.2', display: 'inline-block' } }));
       form.appendChild(el('div.muted', { text: T('su_help'), style: { fontSize: '28px', lineHeight: '40px', marginTop: '20px' } }));
+      connectBtn.className += ' ic-play';
       form.appendChild(tabs);
       form.appendChild(fields);
       var btnRow = el('div', { style: { marginTop: '20px', display: 'flex', gap: '24px' } }, [connectBtn]);
