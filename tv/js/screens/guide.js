@@ -63,7 +63,7 @@
   var CHN = { x: CAT.x + CAT.w + LINE, w: 760 };
   var RIGHT = { x: CHN.x + CHN.w + LINE + 8 };
   RIGHT.w = 1920 - RIGHT.x;
-  var ROWH = 136, CATH = 100;
+  var ROWH = 148, CATH = 100;
   var FAV_ID = '__fav', ALL_ID = '__all', RECENT_ID = '__recent';
 
   /* ------------------------------------------------------------------ Chargement du guide (partagé entre les visites) */
@@ -86,11 +86,11 @@
       
       '.gd-cats .row-item { height:' + CATH + 'px; }',
       '.gd-chans .row-item { height:' + ROWH + 'px; }',
-      '.gd-chans .row-item .gd-nm { font-size:28px; }',
+      '.gd-chans .row-item .gd-nm { font-size:32px; letter-spacing:1px; }',
       '.gd-chans .row-item.focused .gd-nm, .gd-chans .row-item.selected .gd-nm { font-weight:800; }',
       '.gd-chans .row-item .ctag { font-size:18px; padding:4px 8px; border-radius:6px; vertical-align:4px; margin-right:14px; }',
-      '.gd-screen .gd-chans .row-item .gd-sub { font-size:24px; color:var(--muted); margin-top:8px; }',
-      '.gd-screen .gd-chans .row-item .gd-pbar { height:6px; margin-top:10px; background:#4a1f73; border-radius:3px; overflow:hidden; }',
+      '.gd-screen .gd-chans .row-item .gd-sub { font-size:27px; letter-spacing:1px; color:var(--muted); margin-top:10px; }',
+      '.gd-screen .gd-chans .row-item .gd-pbar { height:6px; margin-top:12px; background:#4a1f73; border-radius:3px; overflow:hidden; }',
       '.gd-screen .gd-chans .row-item .gd-pbar > div { height:100%; background:var(--accent); }',
       /* thème Noir & Or : ligne dorée au focus → texte et barre sombres (le thème Diamant garde le texte clair) */
       'body:not(.lp-diamond) .gd-screen .gd-chans .row-item.focused .gd-sub { color:rgba(26,11,46,.75); }',
