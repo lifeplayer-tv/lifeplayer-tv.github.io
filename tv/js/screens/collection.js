@@ -130,11 +130,11 @@
       '.col-search .col-empty-ic { font-size: 130px; margin-bottom: 18px; }',
       '.col-search .col-empty-t { font-size: 44px; margin-bottom: 18px; }',
       '.col-search .col-empty-s { font-size: 30px; white-space: pre-line; }',
-      '.col-search .col-bar .tab { font-size: 32px; padding: 16px 30px; }',
+      
       '.col-search .col-bar .col-input { flex: 1; width: auto; min-width: 0; height: 92px; font-size: 34px; padding-left: 84px; border-radius: 20px; border-width: 3px; ' +
         'background: #1a1024 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%276.5%27 fill=%27none%27 stroke=%27%23e2b85a%27 stroke-width=%272.4%27/%3E%3Cpath d=%27M15 15l6 6%27 stroke=%27%23e2b85a%27 stroke-width=%272.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") 26px center / 40px no-repeat; }',
       '.col-search .col-bar .col-input.focused { border-color: var(--accent); }',
-      '.col-search .col-bar .btn { font-size: 32px; padding: 18px 30px; }',
+      
       '.col-search .col-help { font-size: 26px; top: 238px; }',
       '.col-search .col-content { top: 300px; }',
       '.col-search .col-split { right: auto; width: 730px; padding: 0; }',

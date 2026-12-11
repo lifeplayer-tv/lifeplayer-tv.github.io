@@ -31,7 +31,7 @@ var UI = (function () {
 
   function button(text, icon, opts) {
     opts = opts || {};
-    var b = el('div.btn.focusable' + (opts.primary ? '.primary' : ''), null, [icon ? el('span.ic', { text: icon }) : null, el('span.t', { text: text })]);
+    var b = el('div.btn.focusable' + (opts.primary ? '.primary' : '') + (icon === '▶' ? '.ic-play' : ''), null, [icon ? el('span.ic', { text: icon }) : null, el('span.t', { text: text })]);
     if (opts.onSelect) b.addEventListener('select', opts.onSelect);
     if (opts.id) b.id = opts.id;
     return b;

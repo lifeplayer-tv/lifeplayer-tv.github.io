@@ -428,3 +428,17 @@ body.lp-diamond .tab.focused { background: linear-gradient(180deg, #f8e7b0 0%, #
   box-shadow: inset 0 2px 0 rgba(255,255,255,.75), inset 0 -3px 0 rgba(120,60,0,.5) !important; }
 .sh-seasons .tab, body.lp-diamond .sh-seasons .tab { background: #4a1f73 !important; border-color: #4a1f73 !important; }
 .sh-seasons .tab.focused, body.lp-diamond .sh-seasons .tab.focused { background: linear-gradient(180deg, #f8e7b0 0%, #e2b85a 48%, #f2ad25 52%, #b07a22 100%) !important; border-color: #fff !important; color: #1a0b2e !important; }
+/* ======================================================================
+   Boutons et onglets comme Android (ActionButton / TypeTab, mesures x2)
+   ====================================================================== */
+.btn { padding: 22px 40px; border-radius: 24px; font-size: 32px; gap: 20px; }
+.btn .ic { font-size: 36px; }
+.btn.focused { transform: scale(1.08); border-width: 6px; padding: 18px 36px; }
+.btn.ic-play { padding-top: 14px; padding-bottom: 14px; }
+.btn.ic-play.focused { padding-top: 10px; padding-bottom: 10px; }
+.btn.ic-play .ic { width: 56px; height: 56px; border-radius: 50%; background: #1a0b2e; color: #e2b85a !important; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 26px; padding-left: 4px; box-sizing: border-box; flex: 0 0 56px; }
+.tab { padding: 20px 32px; border-radius: 24px; font-size: 32px; gap: 16px; }
+.tab.focused { transform: scale(1.06); border-width: 6px; padding: 16px 28px; }
+.tab .count, body.lp-diamond .tab .count { background: #e2b85a; color: #1a0b2e; border-radius: 12px; padding: 2px 14px; font-size: 26px; font-weight: 800; }
+.tab.focused .count, body.lp-diamond .tab.focused .count { background: #1a0b2e; color: #e2b85a; }

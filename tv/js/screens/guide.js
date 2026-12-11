@@ -78,12 +78,12 @@
     if (document.getElementById('css-guide')) return;
     var css = [
       '.gd-bar { position:absolute; left:' + (RAIL + LINE) + 'px; right:0; top:' + HEAD + 'px; height:' + BAR_H + 'px; display:flex; align-items:center; padding:0 28px; border-bottom:' + LINE + 'px solid #24143a; }',
-      '.gd-bar .tab { margin-right:24px; padding:14px 26px; border-radius:18px; font-size:30px; }',
-      '.gd-bar .tab .count { font-size:28px; padding:2px 14px; }',
+      '.gd-bar .tab { margin-right:24px; }',
+      
       '.gd-bar .gd-tv { display:inline-block; width:34px; height:26px; border:4px solid currentColor; border-radius:7px; position:relative; vertical-align:-2px; }',
       '.gd-bar .gd-tv:after { content:""; position:absolute; left:8px; top:3px; border-left:11px solid currentColor; border-top:7px solid transparent; border-bottom:7px solid transparent; }',
       '.gd-bar .gd-help { flex:1; min-width:0; text-align:right; padding-right:26px; color:var(--muted); font-size:26px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }',
-      '.gd-bar .btn { font-size:30px; padding:16px 30px; }',
+      
       '.gd-cats .row-item { height:' + CATH + 'px; }',
       '.gd-chans .row-item { height:' + ROWH + 'px; }',
       '.gd-chans .row-item .gd-nm { font-size:28px; }',

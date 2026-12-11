@@ -178,8 +178,8 @@
       '.rp-chans .row-item > div > .ellipsis { font-size:30px; }',
       '.rp-chans .row-item .ctag { font-size:18px; padding:4px 8px; border-radius:6px; vertical-align:4px; margin-right:16px; }',
       '.rp-chans .row-item .num { font-size:26px; }',
-      '.rp-bar .tab { font-size:32px; padding:16px 30px; }',
-      '.rp-bar .btn { font-size:32px; padding:18px 34px; }',
+      
+      
       '.rp-prow.focused .rp-time { color:var(--on-accent); }',
       '.rp-prow.focused .rp-ptitle { font-weight:700; }',
       '.rp-det { position:absolute; left:' + DET.x + 'px; top:' + TOP + 'px; width:' + DET.w + 'px; height:' + COLH + 'px; padding:28px; }',

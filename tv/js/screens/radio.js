@@ -327,8 +327,8 @@
       '.ra-eq > div.alt { background:var(--violet-light); }',
       /* ---- comme Android ---- */
       '.ra-coltitle { display:none; }',
-      '.ra-bar .tab { font-size:32px; padding:16px 30px; }',
-      '.ra-bar .btn { font-size:32px; padding:18px 34px; }',
+      
+      
       '.ra-gen .row-item { height:88px; }',
       /* lignes de radio : simples, dorées au focus, violettes pour la radio en écoute */
       '.ra-screen .ra-row, body.lp-diamond .ra-screen .ra-row { height:112px; border:0 !important; border-radius:16px; background:transparent !important; box-shadow:none !important; padding:12px 16px !important; }',

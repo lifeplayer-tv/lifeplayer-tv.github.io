@@ -157,7 +157,7 @@
       '.set-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--bg); }',
       '.set-bar { position: absolute; left: 160px; right: 60px; top: 134px; height: 84px; display: flex; align-items: center; }',
       '.set-bar > * { margin-right: 14px; white-space: nowrap; flex-shrink: 0; }',
-      '.set-bar .tab { padding-left: 20px; padding-right: 20px; }',
+      
       '.set-screen .set-bar .tab.focused { background: var(--accent); color: var(--on-accent); border-color: #fff; }',
       '.set-bar > *:last-child { margin-right: 0; }',
       '.set-bar .set-spacer { flex: 1; }',
@@ -209,7 +209,7 @@
       '.set-pl.current .set-pl-badge, .set-pl.focused .set-pl-badge { background: var(--accent); color: var(--on-accent); }',
       /* ---- comme Android ---- */
       '.set-bar { top: 118px; height: 92px; }',
-      '.set-bar .tab { font-size: 32px; padding: 18px 28px; }',
+      
       '.set-help { top: 226px; font-size: 26px; padding-bottom: 22px; border-bottom: 2px solid #24143a; left: 130px; right: 0; padding-left: 36px; }',
       '.set-help .ok { margin-left: 48px; }',
       '.set-panel { top: 296px; padding: 44px 48px 40px 20px; bottom: 0; right: 40px; }',
