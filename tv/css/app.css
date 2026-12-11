@@ -442,3 +442,7 @@ body.lp-diamond .tab.focused { background: linear-gradient(180deg, #f8e7b0 0%, #
 .tab.focused { transform: scale(1.06); border-width: 6px; padding: 16px 28px; }
 .tab .count, body.lp-diamond .tab .count { background: #e2b85a; color: #1a0b2e; border-radius: 12px; padding: 2px 14px; font-size: 26px; font-weight: 800; }
 .tab.focused .count, body.lp-diamond .tab.focused .count { background: #1a0b2e; color: #e2b85a; }
+/* Affiches comme Android : note dorée, titre semi-gras */
+#stage .poster .rating, #stage .poster .rating:first-letter { color: #e2b85a; font-size: 22px; }
+#stage .poster .title { font-weight: 600; letter-spacing: .5px; }
+#stage .poster.focused .title { font-weight: 700; }

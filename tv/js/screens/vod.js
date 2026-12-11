@@ -9,7 +9,7 @@
       vod_movies: 'Films', vod_loading_movies: 'Chargement des films…', vod_loading_series: 'Chargement des séries…',
       vod_series: 'Séries',
       vod_favorites: '★ Favoris',
-      vod_all: 'Tout',
+      vod_all: 'Tout', vod_all_movie: 'Tous les films', vod_all_series: 'Toutes les séries',
       vod_continue: '▶ Poursuivre la lecture', vod_hint_continue: 'OK : reprendre là où vous vous êtes arrêté',
       vod_recent: '✦ Récemment ajoutés',
       vod_continue_empty: 'Rien en cours. Les titres que vous commencez à regarder s\'afficheront ici, pour reprendre là où vous vous êtes arrêté.',
@@ -26,7 +26,7 @@
       vod_movies: 'Movies', vod_loading_movies: 'Loading movies…', vod_loading_series: 'Loading series…',
       vod_series: 'Series',
       vod_favorites: '★ Favorites',
-      vod_all: 'All',
+      vod_all: 'All', vod_all_movie: 'All movies', vod_all_series: 'All series',
       vod_continue: '▶ Continue watching', vod_hint_continue: 'OK: resume where you left off',
       vod_recent: '✦ Recently added',
       vod_continue_empty: 'Nothing in progress. Titles you start watching will show up here, to resume where you left off.',
@@ -52,16 +52,16 @@
       '.vod-main { position:absolute; left:' + GRID_LEFT + 'px; top:120px; width:' + GRID_W + 'px; height:950px; }',
       // Barre premium : trait doré, groupe en grand, compteur en pastille, aide sous forme de touches
       '.vod-bar { position:relative; height:56px; display:flex; align-items:center; padding:0 14px 0 30px; }',
-      '.vod-bar:before { content:""; position:absolute; left:10px; top:10px; bottom:10px; width:6px; border-radius:3px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 45%,#b07a22); box-shadow:0 0 14px rgba(226,184,90,.45); }',
-      '.vod-bar:after { content:""; position:absolute; left:10px; right:14px; bottom:-6px; height:1px; background:linear-gradient(90deg, rgba(226,184,90,.55), rgba(139,92,199,.35) 40%, transparent); }',
-      '.vod-bar .cat { font-size:34px; font-weight:800; letter-spacing:.3px; color:#fff; max-width:600px; text-shadow:0 2px 10px rgba(0,0,0,.5); }',
-      '.vod-bar .cnt { margin-left:18px; padding:4px 16px; border-radius:20px; font-size:22px; color:var(--muted); background:rgba(74,31,115,.45); border:1px solid rgba(139,92,199,.55); white-space:nowrap; }',
+      '.vod-bar:before { content:""; position:absolute; left:10px; top:6px; bottom:6px; width:8px; border-radius:4px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 45%,#b07a22); }',
+      
+      '.vod-bar .cat { font-size:40px; font-weight:800; letter-spacing:.5px; color:#fff; max-width:600px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }',
+      '.vod-bar .cnt { margin-left:22px; padding:4px 22px; border-radius:26px; font-size:26px; color:var(--accent); background:rgba(74,31,115,.45); border:2px solid rgba(226,184,90,.33); white-space:nowrap; }',
       '.vod-bar .cnt b { color:var(--accent); font-weight:800; }',
       '.vod-bar .cat, .vod-bar .cnt { flex:0 0 auto; }',
-      '.vod-bar .hint { margin-left:auto; display:flex; align-items:center; font-size:21px; color:var(--muted); white-space:nowrap; }',
+      '.vod-bar .hint { margin-left:auto; display:flex; align-items:center; font-size:26px; color:var(--muted); white-space:nowrap; }',
       '.vod-bar .hint.dead { color:var(--danger); font-weight:700; }',
-      '.vod-bar .hint .k { display:flex; align-items:center; margin-left:22px; }',
-      '.vod-bar .hint .cap { margin-right:9px; padding:2px 10px; min-width:30px; text-align:center; border-radius:8px; font-size:17px; font-weight:800; color:#1a0b2e; background:linear-gradient(180deg,#f8e7b0,#e2b85a); box-shadow:inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.4); }',
+      '.vod-bar .hint .k { display:flex; align-items:center; margin-left:30px; }',
+      '.vod-bar .hint .cap { margin-right:14px; padding:6px 14px; min-width:30px; text-align:center; border-radius:10px; font-size:22px; font-weight:800; color:#1a0b2e; background:linear-gradient(180deg,#f8e7b0,#e2b85a); }',
       '.vod-msg { position:absolute; left:0; right:0; top:56px; bottom:0; }',
       '.vod-prog { position:absolute; left:0; right:0; bottom:0; height:7px; background:rgba(0,0,0,.7); }',
       '.vod-prog > div { height:100%; background:var(--accent); }'
@@ -226,7 +226,7 @@
     S.recent = recentItems();
     var cats = [{ id: FAV, name: T('vod_favorites') }, { id: CONT, name: T('vod_continue'), count: continueItems().length }];
     if (S.recent.length) cats.push({ id: RECENT, name: T('vod_recent'), count: S.recent.length });
-    cats.push({ id: ALL, name: T('vod_all'), count: all.length });
+    cats.push({ id: ALL, name: T(S.kind === 'series' ? 'vod_all_series' : 'vod_all_movie'), count: all.length });
     ((data && data.categories) || []).forEach(function (c) {
       var n = byCat[c.id] ? byCat[c.id].length : 0;
       if (n > 0) cats.push({ id: c.id, name: c.name, count: n });
