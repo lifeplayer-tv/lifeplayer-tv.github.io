@@ -1,0 +1,16 @@
+{
+    "versionCode":  30,
+    "versionName":  "2.18",
+    "url":  "https://lifeplayertv.com/dl/v2.18/LifePlayer.apk",
+    "sha256":  "5038000646889ff76a27fa59b40fc5f157d7bf4b2a70d25a84e34d7b877be220",
+    "size":  46362691,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.18/LifePlayer-arm64.apk",
+    "sha256_arm64":  "56fb7b1cdd51ea8950c85a5bd9f97c2bb9cedb77270020b8aa4a0dfce9b1f481",
+    "size_arm64":  59152953,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.18/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.18/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "â€¢ Le bouton Quitter ferme maintenant complÃ¨tement l\u0027appli",
+                  "en":  "â€¢ The Exit button now fully closes the app"
+              }
+}
