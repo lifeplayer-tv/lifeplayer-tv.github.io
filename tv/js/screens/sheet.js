@@ -11,6 +11,7 @@
       sh_play_ep: 'Lecture {ep}',
       sh_continue: 'Reprendre {ep}',
       sh_fav: 'Ajouter aux favoris', sh_fav_on: 'Retirer des favoris', sh_director_l: 'Réalisation', sh_cast_l: 'Avec', sh_same: 'Dans la même catégorie',
+      sh_age_all: 'Tous publics',
       sh_seasons1: '1 saison', sh_seasonsN: '{n} saisons',
       sh_season: 'Saison {n}',
       sh_episode: 'Épisode {n}',
@@ -30,6 +31,7 @@
       sh_play_ep: 'Play {ep}',
       sh_continue: 'Resume {ep}',
       sh_fav: 'Add to favorites', sh_fav_on: 'Remove from favorites', sh_director_l: 'Director', sh_cast_l: 'Cast', sh_same: 'In the same category',
+      sh_age_all: 'All ages',
       sh_seasons1: '1 season', sh_seasonsN: '{n} seasons',
       sh_season: 'Season {n}',
       sh_episode: 'Episode {n}',
@@ -62,6 +64,9 @@
       '.sh-chips { margin-top:22px; display:flex; flex-wrap:wrap; gap:14px; min-height:40px; }',
       '.sh-chips .chip { background:rgba(74,31,115,.85); }',
       '.sh-chips .chip.hl { background:var(--accent); }',
+      '.sh-chips .chip.age { color:#fff; font-weight:800; box-shadow:inset 0 0 0 2px rgba(255,255,255,.4); }',
+      '.sh-chips .chip.a0 { background:#2e7d32; } .sh-chips .chip.a10 { background:#9e7a10; } .sh-chips .chip.a12 { background:#d96f12; }',
+      '.sh-chips .chip.a16 { background:#c4441a; } .sh-chips .chip.a18 { background:#b71c1c; }',
       '.sh-plot { margin-top:26px; font-size:28px; line-height:1.45; max-width:1250px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6; overflow:hidden; max-height:244px; }',
       '.sh-meta { margin-top:14px; font-size:24px; color:var(--muted); max-width:1250px; }',
       '.sh-btns { margin-top:36px; display:flex; gap:24px; flex-shrink:0; }',
@@ -320,6 +325,52 @@
     ]);
   }
 
+  /** Âge conseillé → âge minimum en années (0 = tous publics), null si inconnu (même règle qu'Android). */
+  function ageYears(raw) {
+    var s = String(raw == null ? '' : raw).trim().toUpperCase();
+    if (!s || s === 'NULL' || s === '0' || s === 'N/A' || s === 'NR' || s === 'NOT RATED') return null;
+    var k = s.replace(/[\s-]/g, '');
+    if (/^(G|U|TP|TOUSPUBLICS|ALL|TVY|TVG|TVY7|AL|FSK0)$/.test(k)) return 0;
+    if (k === 'PG' || k === 'TVPG') return 10;
+    if (k === 'PG13') return 13;
+    if (k === 'TV14') return 14;
+    if (k === 'R') return 17;
+    if (/^(NC17|TVMA|X|XXX)$/.test(k)) return 18;
+    if (s.indexOf('TOUS') >= 0 || s.indexOf('ALL AGES') >= 0) return 0;
+    var m = s.match(/(\d{1,2})/);
+    var n = m ? +m[1] : NaN;
+    return n >= 0 && n <= 21 ? n : null;
+  }
+  function ageChip(min) {
+    var cls = min <= 0 ? 'a0' : min < 12 ? 'a10' : min < 16 ? 'a12' : min < 18 ? 'a16' : 'a18';
+    var c = UI.chip(min <= 0 ? T('sh_age_all') : min + '+');
+    c.className += ' age ' + cls;
+    return c;
+  }
+
+  // Âge conseillé retrouvé sur Wikidata (gratuit, sans clé) par numéro TMDB quand le fournisseur ne le donne pas.
+  // Préférence : France (CNC), puis Allemagne (FSK), puis États-Unis (MPAA). -1 = rien trouvé. Jamais chez le fournisseur IPTV.
+  var AGE_CACHE = {}, AGE_KEYS = [];
+  function lookupAge(tmdb, series) {
+    var key = (series ? 's' : 'm') + tmdb;
+    if (key in AGE_CACHE) return Promise.resolve(AGE_CACHE[key]);
+    var q = 'SELECT ?p ?l WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
+      'VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } LIMIT 20';
+    return Net.json('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { direct: true, timeout: 8000 }).then(function (r) {
+      var rows = (r && r.results && r.results.bindings) || [], by = {};
+      rows.forEach(function (b) {
+        var p = String(b.p && b.p.value || '').split('/').pop(), l = b.l || {};
+        if (!p || !l.value) return;
+        (by[p] = by[p] || [])[l['xml:lang'] === 'fr' ? 'unshift' : 'push'](l.value);
+      });
+      var out = -1, props = ['P2758', 'P1981', 'P1657'];
+      for (var i = 0; i < props.length && out < 0; i++) (by[props[i]] || []).some(function (v) { var n = ageYears(v); if (n != null) { out = n; return true; } return false; });
+      AGE_CACHE[key] = out; AGE_KEYS.push(key);
+      if (AGE_KEYS.length > 300) delete AGE_CACHE[AGE_KEYS.shift()];
+      return out;
+    });
+  }
+
   function fillDetails(d) {
     var it = S.item;
     var back = d.backdrop || it.logo;
@@ -329,6 +380,16 @@
     S.chips.innerHTML = '';
     var r = ratingText(d.rating || it.rating);
     if (r) S.chips.appendChild(UI.chip(r, true));
+    var ag = ageYears(d.age);
+    if (ag != null) S.chips.appendChild(ageChip(ag));
+    else if (/^\d+$/.test(String(d.tmdb || '')) && +d.tmdb > 0) {
+      var s0 = S, chips = S.chips, hasR = !!r;
+      lookupAge(d.tmdb, it.kind === 'series').then(function (n) {
+        if (S !== s0 || S.left || n < 0) return;
+        d.age = n === 0 ? 'TP' : String(n);   // gardé dans la fiche : affiché directement la prochaine fois
+        chips.insertBefore(ageChip(n), hasR ? chips.children[1] || null : chips.firstChild);
+      }, function () {});
+    }
     var y = year(d.release);
     if (y) S.chips.appendChild(UI.chip(y));
     var du = fmtDur(d.duration);

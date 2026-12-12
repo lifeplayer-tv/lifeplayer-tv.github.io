@@ -108,6 +108,8 @@ var Api = (function () {
         var backdrop = Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path;
         var details = { plot: pick('plot', 'description'), genre: pick('genre'), release: pick('releasedate', 'releaseDate', 'release_date', 'year'),
           rating: pick('rating'), duration: pick('duration'), cast: pick('cast', 'actors'), director: pick('director'),
+          age: pick('age', 'mpaa_rating', 'rating_mpaa', 'certification', 'classification', 'content_rating', 'pg'),
+          tmdb: pick('tmdb_id', 'tmdb'),
           backdrop: /^https?:/.test(backdrop || '') ? backdrop : '' };
         if (item.kind === 'series') {
           var eps = [];
