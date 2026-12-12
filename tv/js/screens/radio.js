@@ -318,8 +318,8 @@
       '.ra-now .ra-badge { width:128px; height:128px; border-radius:50%; background:rgba(26,11,46,.85); border:6px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:56px; }',
       '.ra-now .ra-ring { padding:10px; border:5px solid var(--violet-light); border-radius:52px; }',
       '.ra-now .ra-ring.on { border-color:var(--accent); }',
-      '.ra-now .ra-title { font-size:40px; font-weight:800; color:var(--accent); line-height:1.25; max-height:100px; overflow:hidden; max-width:100%; }',
-      '.ra-now .ra-hint { font-size:26px; color:var(--muted); }',
+      '.ra-now .ra-title { font-size:44px; font-weight:800; color:var(--accent); line-height:1.25; max-height:100px; overflow:hidden; max-width:100%; }',
+      '.ra-now .ra-hint { font-size:28px; color:var(--muted); }',
       '.ra-now .ra-chip { font-size:26px; padding:8px 24px; }',
       '.ra-now .ra-err { color:var(--danger); font-size:26px; line-height:1.4; white-space:pre-line; }',
       '.ra-eq { height:' + EQ_H + 'px; display:flex; align-items:flex-end; gap:9px; }',
@@ -337,8 +337,8 @@
       '.ra-screen .ra-row.focused, body.lp-diamond .ra-screen .ra-row.focused { background:var(--accent) !important; color:var(--on-accent); }',
       '.ra-screen .ra-row.focused .ra-meta.muted { color:rgba(26,11,46,.75); }',
       '.ra-row .ra-name { font-size:30px; }',
-      '.ra-row .ra-meta { font-size:23px; margin-top:8px; }',
-      '.ra-row .ra-logo { margin-right:12px; }'
+      '.ra-row .ra-meta { font-size:22px; margin-top:4px; }',
+      '.ra-row .ra-logo { margin-right:8px; }'
     ].join('\n');
     document.head.appendChild(el('style#css-radio', { text: css }));
   }
@@ -418,7 +418,7 @@
 
     /* --- colonne 2 : radios */
     s.staList = new UI.VList({
-      height: LISTH, rowH: 124, items: [],
+      height: LISTH, rowH: 116, items: [],
       idOf: function (st) { return st.id; },
       render: stationRow,
       empty: emptyStations,
@@ -638,7 +638,7 @@
     stopEq();
     if (!st) {
       box.appendChild(el('div.ra-badge', { text: '▶' }));
-      box.appendChild(el('div', { text: T('ra_choose'), style: { fontSize: '34px', fontWeight: '700' } }));
+      box.appendChild(el('div', { text: T('ra_choose'), style: { fontSize: '36px', fontWeight: '700' } }));
       box.appendChild(el('div.ra-hint', { text: T('ra_choose_hint') }));
       return;
     }
