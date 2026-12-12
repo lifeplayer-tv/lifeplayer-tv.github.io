@@ -133,7 +133,15 @@
       '.sh-ep-img { width:100%; height:220px; }',
       '.sh-ep-img .epn { position:absolute; left:12px; top:12px; padding:4px 12px; border-radius:8px; background:linear-gradient(180deg,#f8e7b0,#e2b85a 50%,#b07a22); color:#1a0b2e; font-size:26px; font-weight:800; padding:6px 14px; border-radius:10px; }',
       '.sh-ep-img .dur { font-size:24px; padding:8px 14px; border-radius:10px; background:rgba(20,14,26,.85); }',
-      '.sh-ep-t { padding:16px 16px 14px; font-size:26px; line-height:1.4; height:104px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }'
+      '.sh-ep-t { padding:16px 16px 14px; font-size:26px; line-height:1.4; height:104px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }',
+      /* tailles exactes d'Android (x2) : titre, réalisation/acteurs, résumé, « Dans la même catégorie » */
+      '.sh-title { font-size:56px; }',
+      '.sh-meta { font-size:26px; }',
+      '.sh-plot { font-size:30px; line-height:44px; max-height:88px; }',
+      '.sh-same-t { font-size:30px; }',
+      '.sh.series .sh-title { font-size:48px; }',
+      '.sh.series .sh-meta { font-size:26px; }',
+      '.sh.series .sh-plot { font-size:28px; line-height:42px; max-height:84px; }'
     ].join('\n');
     document.head.appendChild(s);
   }

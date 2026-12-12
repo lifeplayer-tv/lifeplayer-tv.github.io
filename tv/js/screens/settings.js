@@ -232,7 +232,19 @@
       '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
       '.set-langs, .set-themes { flex-direction: row; display: flex; }',
       '.set-langs > .btn, .set-themes > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
-      '.set-actions > .btn + .btn { margin-left: 24px; }'
+      '.set-actions > .btn + .btn { margin-left: 24px; }',
+      /* tailles exactes d'Android (x2) : lignes de playlist, options, lignes d'information */
+      '.set-pl { padding: 20px 32px; margin-bottom: 20px; border-radius: 20px; }',
+      '.set-pl-n { font-size: 30px; font-weight: 600; }',
+      '.set-pl-k { font-size: 24px; margin-top: 4px; }',
+      '.set-pl-badge { font-size: 26px; padding: 8px 24px; }',
+      '.set-opt { padding: 24px 32px; border-radius: 20px; }',
+      '.set-opt-l { font-size: 30px; font-weight: 600; }',
+      '.set-opt-d { font-size: 24px; margin-top: 4px; }',
+      '.set-pill { font-size: 28px; padding: 8px 24px; }',
+      '.set-k { width: 340px; flex: 0 0 340px; font-size: 28px; }',
+      '.set-v { font-size: 28px; font-weight: 600; }',
+      '.set-foot { font-size: 24px; }'
     ].join('\n');
     document.head.appendChild(s);
   }
