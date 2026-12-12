@@ -189,8 +189,9 @@
       return c && c.image && c.src === plKey(App.state.source) ? c : null;
     }
   };
-  var homePreview = false, homeBg = null;
+  var homePreview = false, homeBg = null, homeStart = null;
   function stopHomePreview() {
+    clearTimeout(homeStart);
     if (homeBg) UI.videoHole(homeBg, null);
     if (!homePreview) return;
     homePreview = false;
@@ -257,8 +258,10 @@
       // Mêmes proportions que l'accueil Android : grande tuile 1,05 part, grille 2 × 2 à droite, espaces de 28 px
       var TOP = 194, H = 672, GAP = 28, BW = 908, RX = 60 + BW + GAP, W2 = (1920 - 60 - RX - GAP) / 2, H2 = (H - GAP) / 2;
       var first = tile(T('ho_live'), 'img/tile_live.jpg', 'live', [60, TOP, BW, H], function () {
-        stopHomePreview();
         var lc = window.LPLastChannel.get();
+        // L'aperçu en cours est la chaîne que Direct va ouvrir : on le laisse tourner, Direct le reprend
+        if (homePreview && lc && lc.id != null) { clearTimeout(homeStart); homePreview = false; if (homeBg) UI.videoHole(homeBg, null); }
+        else stopHomePreview();
         if (lc && lc.id != null) { App.state.liveSel = { cat: lc.cat || '__all', id: lc.id }; App.go('live', { preview: true }); }
         else App.go('live');
       }, { big: true, sub: T('ho_live_sub') });
@@ -269,6 +272,10 @@
         var chip = el('div.lastch.hidden', null, [el('span.dot'), el('span', { text: U.splitTitle(last.title).title })]);
         first.appendChild(chip);
         homePreview = true;
+        // Lancé après 1,2 s sur l'accueil seulement : un simple passage par l'accueil n'ouvre pas de flux
+        clearTimeout(homeStart);
+        homeStart = setTimeout(function () {
+        if (!homePreview) return;
         Player.setRect({ x: 60, y: TOP, w: BW, h: H });
         Player.play(last.url, {
           onState: function (st) {
@@ -284,6 +291,7 @@
             stopHomePreview();
           }
         }, { live: true });
+        }, 1200);
       }
       // Films / Séries : affiche du dernier film / de la dernière série regardés (sinon l'image habituelle)
       function vodTile(kind, label, img, icon, box) {

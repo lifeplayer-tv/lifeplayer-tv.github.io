@@ -460,7 +460,8 @@
       root.appendChild(s.sameBox);
       App.catalog(item.kind || 'movie').then(function (data) {
         if (S !== s || s.left) return;
-        var list = ((data && data.items) || []).filter(function (x) { return x.cat === item.cat && x.id !== item.id; }).slice(0, 40);
+        var all = (data && data.items) || [], list = [];   // s'arrête aux 40 premiers au lieu de filtrer tout le catalogue
+        for (var i = 0; i < all.length && list.length < 40; i++) if (all[i].cat === item.cat && all[i].id !== item.id) list.push(all[i]);
         if (!list.length) return;
         s.sameRow.setItems(list, 0);
         s.sameBox.classList.remove('hidden');

@@ -34,6 +34,7 @@ var App = (function () {
     return U.store.get(key, []) || [];
   }
   function saveFavorites() {
+    favLen = -1;   // index des favoris à refaire
     var key = favStoreKey(state.source);
     if (key) U.store.set(key, state.favorites);
   }
@@ -207,7 +208,7 @@ var App = (function () {
     return { get: get, put: put, del: del };
   })();
   function cachePrefix() { var k = favStoreKey(state.source); return k ? 'cat_' + k.slice(10) + '_' : null; }
-  var forceReload = {};
+  var forceReload = {}, inflight = {};
 
   function catalog(kind) {
     var c = state.catalogs[kind];
@@ -217,10 +218,16 @@ var App = (function () {
     var force = !!forceReload[kind];
     delete forceReload[kind];
     function fromProvider() {
-      return prov.load(kind).then(function (data) {
+      // Un téléchargement du même catalogue déjà en cours (ex. « Recharger » pendant le chargement) : on attend celui-là
+      var fk = (key || '') + '|' + kind;
+      if (inflight[fk] && inflight[fk].prov === prov) return inflight[fk].p;
+      var p = prov.load(kind).then(function (data) {
+        if (inflight[fk] && inflight[fk].p === p) delete inflight[fk];
         if (key && data && data.items && data.items.length) Cache.put(key, { at: Date.now(), data: data });
         return data;
-      });
+      }, function (e) { if (inflight[fk] && inflight[fk].p === p) delete inflight[fk]; throw e; });
+      inflight[fk] = { prov: prov, p: p };
+      return p;
     }
     var cached = key && !force ? Cache.get(key) : Promise.resolve(null);
     c.promise = cached.then(function (hit) {
@@ -251,6 +258,11 @@ var App = (function () {
   }
 
   // Guide : une seule demande à la fois par chaîne, échec retenu 5 min, rien demandé pendant une pause fournisseur
+  /** Garde au plus max entrées (les plus anciennes ajoutées partent d'abord) : la mémoire de la télé est limitée. */
+  function trim(m, max) {
+    var ks = Object.keys(m);
+    for (var i = 0; i < ks.length - max; i++) delete m[ks[i]];
+  }
   var epgPending = {}, epgFailAt = {};
   function epg(ch) {
     var e = state.epg[ch.id];
@@ -259,7 +271,7 @@ var App = (function () {
     if (Date.now() - (epgFailAt[ch.id] || 0) < 5 * 60000 || Net.paused()) return Promise.resolve(e ? e.list : []);
     var p = state.provider.shortEpg(ch).then(function (list) {
       delete epgPending[ch.id]; delete epgFailAt[ch.id];
-      state.epg[ch.id] = { at: Date.now(), list: list }; return list;
+      state.epg[ch.id] = { at: Date.now(), list: list }; trim(state.epg, 400); return list;
     }, function () { delete epgPending[ch.id]; epgFailAt[ch.id] = Date.now(); return e ? e.list : []; });
     epgPending[ch.id] = p;
     return p;
@@ -268,15 +280,27 @@ var App = (function () {
   function details(item) {
     var k = item.kind + ':' + item.id;
     if (state.details[k]) return Promise.resolve(state.details[k]);
-    return state.provider.details(item).then(function (d) { state.details[k] = d; return d; });
+    return state.provider.details(item).then(function (d) { state.details[k] = d; trim(state.details, 60); return d; });
   }
 
   /* ------------------------------------------------------------------ Favoris */
   function favKey(item) { return item.kind + ':' + item.id; }
-  function isFav(item) { return state.favorites.indexOf(favKey(item)) >= 0; }
+  // Index des favoris (recherche directe au lieu de parcourir la liste pour chacun des 150 000 films)
+  var favIdx = {}, favRef = null, favLen = -1;
+  function favMap() {
+    var f = state.favorites;
+    if (f !== favRef || f.length !== favLen) {
+      favIdx = {};
+      for (var i = 0; i < f.length; i++) favIdx[f[i]] = true;
+      favRef = f; favLen = f.length;
+    }
+    return favIdx;
+  }
+  function isFav(item) { return favMap()[item.kind + ':' + item.id] === true; }
   function toggleFav(item) {
     var k = favKey(item), i = state.favorites.indexOf(k);
     if (i >= 0) state.favorites.splice(i, 1); else state.favorites.push(k);
+    favLen = -1;
     saveFavorites();
     UI.toast(i >= 0 ? T('app_fav_removed', { name: item.name }) : T('app_fav_added', { name: item.name }), 2000);
     return i < 0;
@@ -288,6 +312,7 @@ var App = (function () {
     var k = favStoreKey(state.source);
     return k ? name + '_' + k.slice(10) : null;
   }
+  var histMemo = { k: null, v: null };
   var History = {
     /** Identifiants des chaînes récentes, la plus récente d'abord. */
     recentLive: function () { var k = histKey('recent_live'); return (k && U.store.get(k, [])) || []; },
@@ -298,7 +323,12 @@ var App = (function () {
       U.store.set(k, ids.slice(0, 30));
     },
     /** clé « movie:id » / « series:id » → { ep, pos, dur, at } */
-    all: function () { var k = histKey('progress'); return (k && U.store.get(k, {})) || {}; },
+    // Gardé en mémoire : la grille des films le consulte pour chaque affiche à chaque flèche
+    all: function () {
+      var k = histKey('progress'); if (!k) return {};
+      if (histMemo.k !== k) histMemo = { k: k, v: U.store.get(k, {}) || {} };
+      return histMemo.v;
+    },
     get: function (key) { return History.all()[key] || null; },
     /** Position notée ; vu presque en entier : retiré (série : passe à l'épisode suivant, au début). */
     save: function (key, epId, pos, dur, nextEpId) {
@@ -313,6 +343,7 @@ var App = (function () {
       var keys = Object.keys(m).sort(function (a, b) { return m[b].at - m[a].at; });
       keys.slice(40).forEach(function (x) { delete m[x]; });
       U.store.set(k, m);
+      histMemo = { k: k, v: m };
     },
     /** Position de reprise (ms) d'un film ou d'un épisode précis. */
     resumeAt: function (key, epId) {

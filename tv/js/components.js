@@ -129,14 +129,19 @@ var UI = (function () {
     var root = el('div.vgrid', { style: { position: 'relative', overflow: 'hidden', height: o.height + 'px', width: o.width + 'px' } });
     var items = o.items || [], index = 0, top = 0, focused = false;
     var cols = o.cols, cw = o.cellW, ch = o.cellH;
+    var cells = {};   // affiches affichées, par position
     this.el = root;
 
+    function scrollTop() {
+      var row = Math.floor(index / cols), y = row * ch, t = top;
+      if (y < t) t = y;
+      if (y + ch > t + o.height) t = y + ch - o.height;
+      return Math.max(0, t);
+    }
     function draw() {
-      var row = Math.floor(index / cols), y = row * ch;
-      if (y < top) top = y;
-      if (y + ch > top + o.height) top = y + ch - o.height;
-      top = Math.max(0, top);
+      top = scrollTop();
       root.innerHTML = '';
+      cells = {};
       var firstRow = Math.floor(top / ch), lastRow = Math.ceil((top + o.height) / ch);
       for (var r = firstRow; r <= lastRow; r++) {
         for (var c = 0; c < cols; c++) {
@@ -146,6 +151,7 @@ var UI = (function () {
           cell.style.position = 'absolute';
           cell.style.left = (c * cw + 10) + 'px';
           cell.style.top = (r * ch - top + 12) + 'px';
+          cells[i] = cell;
           root.appendChild(cell);
         }
       }
@@ -175,7 +181,13 @@ var UI = (function () {
       else if (k === 'enter') { if (o.onSelect) o.onSelect(items[index], index); return true; }
       else if (k === 'long') { if (o.onLong) o.onLong(items[index], index); return true; }
       else return false;
-      if (old !== index) { draw(); if (o.onFocus) o.onFocus(items[index], index); }
+      if (old !== index) {
+        // Sans défilement : on déplace seulement le cadre doré au lieu de redessiner toutes les affiches
+        if (focused && scrollTop() === top && cells[old] && cells[index]) {
+          cells[old].classList.remove('focused'); cells[index].classList.add('focused');
+        } else draw();
+        if (o.onFocus) o.onFocus(items[index], index);
+      }
       return true;
     };
     draw();

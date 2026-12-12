@@ -253,10 +253,13 @@
     s.root = root;
     renderProgram(null);
 
+    // Aperçu de l'accueil laissé ouvert pour être repris : on le coupe s'il ne l'est pas (sinon le son continuerait)
+    function dropHomeStream() { if (params && params.preview && !(App.current && App.current.name === 'playback')) { Player.stop(); Player.setRect(null); } }
     App.catalog('live').then(function (data) {
-      if (!s.alive) return;
+      if (!s.alive) { dropHomeStream(); return; }
       loaded(data, sel, restore, params);
     }, function (e) {
+      dropHomeStream();
       if (!s.alive) return;
       s.msg.innerHTML = '';
       s.msg.appendChild(UI.message(Net.friendly(e), 'danger'));
@@ -316,6 +319,7 @@
     s.catList.redraw(); s.chanList.redraw();
     if (s.channels.length) channelFocused(s.chanList.item(), s.chanList.index);
     if ((restore && restore.preview && chIdx >= 0) || fromHome) startPreview(s.channels[chIdx], chIdx);
+    else if (params && params.preview) { Player.stop(); Player.setRect(null); }   // aperçu de l'accueil non repris
 
     s.progTimer = setInterval(function () {
       if (!s.alive || !s.root.isConnected) return;

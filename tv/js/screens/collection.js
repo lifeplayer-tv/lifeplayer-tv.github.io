@@ -165,8 +165,10 @@
   }
 
   /** Minuscules sans accents (é → e, œ → oe) pour une recherche tolérante. */
+  var ASCII = /^[\x00-\x7f]*$/;
   function norm(s) {
     s = String(s || '').toLowerCase();
+    if (ASCII.test(s)) return s;   // la plupart des titres : rien à enlever (bien plus rapide sur 150 000 films)
     try { s = s.normalize('NFD'); } catch (e) { /* très vieux moteur */ }
     return s.replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
   }
@@ -195,11 +197,19 @@
   }
 
   /** Favoris présents dans le catalogue, dans l'ordre où ils ont été ajoutés. */
+  // Index identifiant → titre, une fois par catalogue : les favoris se retrouvent sans parcourir tout le catalogue
+  var idx = [];   // { data, m } pour les derniers catalogues vus (chaînes, films, séries)
+  function byId(data) {
+    for (var j = 0; j < idx.length; j++) if (idx[j].data === data) return idx[j].m;
+    var m = {};
+    for (var i = 0; i < data.items.length; i++) { var it = data.items[i]; m[App.favKey(it)] = it; }
+    idx.unshift({ data: data, m: m });
+    if (idx.length > 3) idx.pop();
+    return m;
+  }
   function favItems(data) {
-    var order = {};
-    App.state.favorites.forEach(function (k, i) { order[k] = i; });
-    var list = data.items.filter(function (it) { return order[App.favKey(it)] !== undefined; });
-    list.sort(function (a, b) { return order[App.favKey(a)] - order[App.favKey(b)]; });
+    var m = byId(data), list = [];
+    App.state.favorites.forEach(function (k) { var it = m[k]; if (it) list.push(it); });
     return list;
   }
 
@@ -587,6 +597,17 @@
 
         updateCounts();
         renderContent();
+        // Recherche : noms préparés pendant qu'on ouvre le clavier, pour que la 1re recherche réponde vite
+        if (!isFav) {
+          var s0 = S, kinds = ['movie', 'series', 'live'];
+          var warm = function () {
+            if (S !== s0 || !kinds.length) return;
+            var k = kinds.shift(), d = loaded(k);
+            if (d) prep(k, d);
+            setTimeout(warm, 150);
+          };
+          setTimeout(warm, 400);   // après l'affichage de l'écran
+        }
         return root;
       },
 

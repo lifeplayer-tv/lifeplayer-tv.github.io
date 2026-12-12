@@ -120,6 +120,7 @@
       }
       out.sort(function (a, b) { return b.start - a.start; });
       cache[channel.id] = { at: Date.now(), list: out };
+      var ks = Object.keys(cache); if (ks.length > 30) delete cache[ks[0]];   // mémoire limitée
       return out;
     });
   }

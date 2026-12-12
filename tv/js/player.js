@@ -152,6 +152,14 @@ var Player = (function () {
   }
 
   function play(url, callbacks, opts) {
+    // Même chaîne déjà en cours (ex. aperçu de l'accueil repris par l'écran Direct) : on garde le flux
+    // au lieu de le couper et le rouvrir (2 connexions en 1 s, refusées sur un abonnement à 1 connexion).
+    if (opts && opts.live && ses && ses.live && url === currentUrl && (state === 'playing' || state === 'buffering')) {
+      cb = callbacks || {};
+      applyRect();
+      setTimeout(function () { if (currentUrl === url) emit('onState', state); }, 0);
+      return;
+    }
     stop();
     cb = callbacks || {};
     currentUrl = url;

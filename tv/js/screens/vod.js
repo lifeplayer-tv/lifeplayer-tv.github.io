@@ -95,29 +95,42 @@
     sel.index = S.grid.index;
   }
 
-  /** « Poursuivre la lecture » : titres en cours, le plus récent d'abord. */
+  /** « Poursuivre la lecture » : titres en cours, le plus récent d'abord (au plus 40 : recherche directe par identifiant). */
   function continueItems() {
-    var m = App.history.all(), byKey = {};
-    S.all.forEach(function (it) { byKey[App.favKey(it)] = it; });
-    return Object.keys(m).filter(function (k) { return !!byKey[k]; })
-      .sort(function (a, b) { return m[b].at - m[a].at; })
-      .map(function (k) { return byKey[k]; });
+    var m = App.history.all(), out = [], pre = S.kind + ':';
+    Object.keys(m).sort(function (a, b) { return m[b].at - m[a].at; }).forEach(function (k) {
+      if (k.indexOf(pre) !== 0) return;
+      var it = S.byId[k.slice(pre.length)];
+      if (it) out.push(it);
+    });
+    return out;
   }
 
-  /** « Récemment ajoutés » : 100 derniers titres selon la date donnée par le fournisseur. */
-  function recentItems() {
-    return S.all.filter(function (it) { return it.added > 0; })
-      .sort(function (a, b) { return b.added - a.added; }).slice(0, 100);
+  /** « Récemment ajoutés » : 100 derniers titres (un seul passage, sans trier tout le catalogue). */
+  function recentItems(all) {
+    var top = [];
+    for (var i = 0; i < all.length; i++) {
+      var it = all[i], a = it.added;
+      if (!(a > 0) || (top.length === 100 && a <= top[99].added)) continue;
+      var j = top.length < 100 ? top.length : 99;
+      while (j > 0 && top[j - 1].added < a) { top[j] = top[j - 1]; j--; }
+      top[j] = it;
+    }
+    return top;
   }
 
   /** Où on en est (0 → 1) d'un film / d'une série, pour la barre dorée de l'affiche. */
   function progressOf(item) {
-    var p = App.history.get(App.favKey(item));
+    var p = App.history.all()[item.kind + ':' + item.id];
     return p && p.dur > 0 ? Math.min(1, p.pos / p.dur) : 0;
   }
 
   function itemsOf(id) {
-    if (id === FAV) return S.all.filter(function (it) { return App.isFav(it); });
+    if (id === FAV) {   // depuis la liste des favoris (quelques dizaines) plutôt que tout le catalogue
+      var pre = S.kind + ':', out = [];
+      App.state.favorites.forEach(function (k) { k = String(k); var it = k.indexOf(pre) === 0 && S.byId[k.slice(pre.length)]; if (it) out.push(it); });
+      return out;
+    }
     if (id === CONT) return continueItems();
     if (id === RECENT) return S.recent;
     if (id === ALL) return S.all;
@@ -211,19 +224,27 @@
     save();
   }
 
+  var MEMO = {};
   function buildData(data, kind) {
     var all = (data && data.items) || [];
-    var byCat = {};
-    var favCount = 0;
-    for (var i = 0; i < all.length; i++) {
-      var it = all[i];
-      if (!it.kind) it.kind = kind;
-      var c = it.cat;
-      (byCat[c] || (byCat[c] = [])).push(it);
-      if (App.isFav(it)) favCount++;
+    // Classement par catégorie, index par identifiant et « Récemment ajoutés » : calculés une fois par catalogue
+    // (gardés avec lui) au lieu de repasser sur les 150 000 films à chaque ouverture de l'écran.
+    var memo = MEMO[kind];
+    if (!memo || memo.data !== data || memo.n !== all.length) {
+      var byCat = {}, byId = {};
+      for (var i = 0; i < all.length; i++) {
+        var it = all[i];
+        if (!it.kind) it.kind = kind;
+        (byCat[it.cat] || (byCat[it.cat] = [])).push(it);
+        byId[it.id] = it;
+      }
+      memo = { data: data, n: all.length, byCat: byCat, byId: byId, recent: recentItems(all) };
+      MEMO[kind] = memo;   // à part du catalogue (qui est enregistré dans la base de la télé)
     }
-    S.all = all;
-    S.recent = recentItems();
+    var favCount = 0, pre = kind + ':';
+    App.state.favorites.forEach(function (k) { if (String(k).indexOf(pre) === 0 && memo.byId[String(k).slice(pre.length)]) favCount++; });
+    S.all = all; S.byCat = memo.byCat; S.byId = memo.byId; S.recent = memo.recent;
+    var byCat = memo.byCat;
     var cats = [{ id: FAV, name: T('vod_favorites') }, { id: CONT, name: T('vod_continue'), count: continueItems().length }];
     if (S.recent.length) cats.push({ id: RECENT, name: T('vod_recent'), count: S.recent.length });
     cats.push({ id: ALL, name: T(S.kind === 'series' ? 'vod_all_series' : 'vod_all_movie'), count: all.length });
@@ -231,7 +252,7 @@
       var n = byCat[c.id] ? byCat[c.id].length : 0;
       if (n > 0) cats.push({ id: c.id, name: c.name, count: n });
     });
-    S.byCat = byCat; S.cats = cats; S.favCount = favCount;
+    S.cats = cats; S.favCount = favCount;
   }
 
   function render(params, entry) {
@@ -239,7 +260,7 @@
     var kind = params.kind === 'series' ? 'series' : 'movie';
     var sel = selStore(kind);
     var restore = (entry && entry.restore) || { cat: sel.cat, index: sel.index };
-    var s = S = { kind: kind, all: [], byCat: {}, cats: [], current: [], favCount: 0, catId: null, loaded: false, catTimer: null, left: false };
+    var s = S = { kind: kind, all: [], byCat: {}, byId: {}, cats: [], current: [], favCount: 0, catId: null, loaded: false, catTimer: null, left: false };
 
     var root = el('div.vod.lp-dark');
     root.appendChild(UI.header(T(kind === 'movie' ? 'vod_movies' : 'vod_series')));
