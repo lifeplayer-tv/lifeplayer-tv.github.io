@@ -392,6 +392,21 @@
     });
   }
 
+  // Public visé d'un film ou d'une série, pour le bandeau du début de lecture (playback.js) : { age, warn }
+  function audienceOf(item) {
+    return App.details(item).then(function (d) {
+      d = d || {};
+      var ag = ageYears(d.age);
+      if (d.audDone || !/^\d+$/.test(String(d.tmdb || '')) || !(+d.tmdb > 0)) return { age: ag, warn: d.warnings || [] };
+      return lookupAge(d.tmdb, item.kind === 'series').then(function (res) {
+        d.audDone = true; d.warnings = res.warn;
+        if (ag == null && res.years >= 0) { d.age = res.years === 0 ? 'TP' : String(res.years); ag = res.years; }
+        return { age: ag, warn: res.warn };
+      }, function () { return { age: ag, warn: d.warnings || [] }; });
+    });
+  }
+  window.LPAudience = { of: audienceOf };
+
   function fillDetails(d) {
     var it = S.item;
     var back = d.backdrop || it.logo;

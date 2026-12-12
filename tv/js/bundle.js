@@ -6503,6 +6503,21 @@ var App = (function () {
     });
   }
 
+  // Public visé d'un film ou d'une série, pour le bandeau du début de lecture (playback.js) : { age, warn }
+  function audienceOf(item) {
+    return App.details(item).then(function (d) {
+      d = d || {};
+      var ag = ageYears(d.age);
+      if (d.audDone || !/^\d+$/.test(String(d.tmdb || '')) || !(+d.tmdb > 0)) return { age: ag, warn: d.warnings || [] };
+      return lookupAge(d.tmdb, item.kind === 'series').then(function (res) {
+        d.audDone = true; d.warnings = res.warn;
+        if (ag == null && res.years >= 0) { d.age = res.years === 0 ? 'TP' : String(res.years); ag = res.years; }
+        return { age: ag, warn: res.warn };
+      }, function () { return { age: ag, warn: d.warnings || [] }; });
+    });
+  }
+  window.LPAudience = { of: audienceOf };
+
   function fillDetails(d) {
     var it = S.item;
     var back = d.backdrop || it.logo;
@@ -6863,6 +6878,12 @@ var App = (function () {
       '.pb-spin { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:22px; }',
       '.pb-spin .ring { width:110px; height:110px; border-radius:50%; border:10px solid rgba(226,184,90,.2); border-top-color:var(--accent); animation:pbspin 1s linear infinite; }',
       '.pb-spin .txt { font-size:30px; font-weight:700; text-shadow:0 2px 8px #000; }',
+      /* public visé au début d'un film / épisode (façon Netflix) */
+      '.pb-aud { position:absolute; left:0; top:150px; display:flex; align-items:center; gap:22px; padding:16px 160px 16px 64px; background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 60%,transparent); transition:opacity .9s; z-index:5; }',
+      '.pb-aud.off { opacity:0; }',
+      '.pb-aud .bar { width:8px; height:78px; border-radius:2px; }',
+      '.pb-aud .age { font-size:44px; font-weight:800; color:#fff; line-height:1.1; }',
+      '.pb-aud .warn { font-size:28px; color:rgba(255,255,255,.92); }',
       '@keyframes pbspin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }',
       /* barre du haut (films / séries) */
       '.pb .osd-top { display:flex; align-items:center; gap:24px; }',
@@ -7080,6 +7101,34 @@ var App = (function () {
   var S = null;
 
   function alive(s) { return S === s && !s.left; }
+
+  /** Bandeau « 12+ · violence, langage grossier » en haut à gauche pendant 1 minute au début d'un film ou d'un épisode. */
+  function showAudience(s, e) {
+    if (s.audEl) { s.audEl.remove(); s.audEl = null; }
+    clearTimeout(s.audTimer);
+    var it = e && e.item;
+    if (!it || !window.LPAudience) return;
+    var target = it.kind === 'movie' ? it
+      : (it.kind === 'episode' && it.seriesId ? { kind: 'series', id: String(it.seriesId).replace(/^series:/, '') } : null);
+    if (!target) return;
+    var tok = s.token;
+    LPAudience.of(target).then(function (a) {
+      if (!alive(s) || tok !== s.token || !a || (a.age == null && !(a.warn && a.warn.length))) return;
+      var color = a.age == null ? 'var(--accent)' : a.age <= 0 ? '#2e7d32' : a.age < 12 ? '#9e7a10' : a.age < 16 ? '#d96f12' : a.age < 18 ? '#c4441a' : '#b71c1c';
+      var txt = [];
+      if (a.age != null) txt.push(el('div.age', { text: a.age <= 0 ? T('sh_age_all') : a.age + '+' }));
+      if (a.warn && a.warn.length) txt.push(el('div.warn', { text: a.warn.map(function (w) { return T('sh_w_' + w); }).join(', ') }));
+      var bar = el('div.bar'); bar.style.background = color;
+      var box = el('div.pb-aud', null, [bar, el('div', null, txt)]);
+      s.root.appendChild(box);
+      s.audEl = box;
+      s.audTimer = setTimeout(function () {
+        if (s.audEl !== box) return;
+        box.classList.add('off');
+        setTimeout(function () { box.remove(); if (s.audEl === box) s.audEl = null; }, 1000);
+      }, 60000);
+    }, function () {});
+  }
   function entry() { return S.list[S.index]; }
 
   function friendlyError(e, codecs) {
@@ -7858,7 +7907,7 @@ var App = (function () {
     s.reconnecting = false;
     hideError();
     s.audioSel = null; s.textSel = null;
-    if (!s.live) vodHeader();
+    if (!s.live) { vodHeader(); showAudience(s, e); }
     else if (s.headerIdx !== i) liveHeader();
     showOsd();
     if (!e || !e.url) { showError(T('pb_err_url'), ''); return; }
