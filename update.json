@@ -1,14 +1,16 @@
 {
-    "versionCode":  31,
-    "versionName":  "2.19",
-    "url":  "https://lifeplayertv.com/dl/v2.19/LifePlayer.apk",
-    "sha256":  "f2d5ca3abae48b8819cfa5797f564eae1867588fc3125f4a71da9f55ca0484ac",
-    "size":  46362691,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.19/LifePlayer-arm64.apk",
-    "sha256_arm64":  "fc70de4d14198fa45a81aa4a7f8f264f2ff52c46a520eafd59bd29ed745f3ab9",
-    "size_arm64":  59152953,
-    "notes":  {
-                  "fr":  "• Zapping plus fluide : la chaîne s\u0027ouvre quand vous arrêtez d\u0027appuyer\n• Avance et retour rapides cumulés en un seul saut\n• Films et séries s\u0027ouvrent plus vite\n• L\u0027accueil passe au Direct sans couper la chaîne\n• Moins de demandes au fournisseur (guide TV, compte, rechargement)",
-                  "en":  "• Smoother zapping: the channel opens when you stop pressing\n• Fast forward and rewind combined into a single jump\n• Movies and series open faster\n• Home switches to Live without cutting the channel\n• Fewer requests to the provider (TV guide, account, reload)"
-              }
+    "versionCode": 31,
+    "versionName": "2.19",
+    "url": "https://lifeplayertv.com/dl/v2.19/LifePlayer.apk",
+    "sha256": "f2d5ca3abae48b8819cfa5797f564eae1867588fc3125f4a71da9f55ca0484ac",
+    "size": 46362691,
+    "url_arm64": "https://lifeplayertv.com/dl/v2.19/LifePlayer-arm64.apk",
+    "sha256_arm64": "fc70de4d14198fa45a81aa4a7f8f264f2ff52c46a520eafd59bd29ed745f3ab9",
+    "size_arm64": 59152953,
+    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.19/LifePlayer.apk",
+    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.19/LifePlayer-arm64.apk",
+    "notes": {
+        "fr": "• Zapping plus fluide : la chaîne s'ouvre quand vous arrêtez d'appuyer\n• Avance et retour rapides cumulés en un seul saut\n• Films et séries s'ouvrent plus vite\n• L'accueil passe au Direct sans couper la chaîne\n• Moins de demandes au fournisseur (guide TV, compte, rechargement)",
+        "en": "• Smoother zapping: the channel opens when you stop pressing\n• Fast forward and rewind combined into a single jump\n• Movies and series open faster\n• Home switches to Live without cutting the channel\n• Fewer requests to the provider (TV guide, account, reload)"
+    }
 }
