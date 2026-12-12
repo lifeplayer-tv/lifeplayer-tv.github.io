@@ -578,7 +578,10 @@
     S.epgRetry = false;
     S.epg = null;
     renderEpg();
-    loadEpg();
+    // Guide demandé seulement quand le zapping s'arrête (450 ms sans appui) : touche maintenue = 1 requête
+    clearTimeout(S.epgLoadTimer);
+    var s = S;
+    S.epgLoadTimer = setTimeout(function () { if (alive(s)) loadEpg(); }, 450);
   }
 
   function loadEpg() {
@@ -865,13 +868,24 @@
   }
 
   function seek(deltaMs) {
-    Player.seekBy(deltaMs);
-    S.pos = Math.max(0, (S.pos || 0) + deltaMs);
-    if (S.dur > 0) S.pos = Math.min(S.pos, S.dur);
-    S.seekEl.textContent = (deltaMs < 0 ? '−' : '+') + Math.abs(deltaMs / 1000) + ' s';
-    S.seekEl.classList.remove('hidden');
-    clearTimeout(S.seekTimer);
-    S.seekTimer = setTimeout(function () { if (S && S.seekEl) S.seekEl.classList.add('hidden'); }, 900);
+    // Les appuis sont additionnés et un seul saut part 700 ms après le dernier : 1 requête au serveur
+    // au lieu d'une par appui. Le saut vise une position absolue : juste même si un saut précédent est en cours.
+    var s = S;
+    if (s.seekTarget == null) { s.seekTarget = s.pos || 0; s.seekTotal = 0; }
+    s.seekTarget = Math.max(0, s.seekTarget + deltaMs);
+    if (s.dur > 0) s.seekTarget = Math.min(s.seekTarget, s.dur);
+    s.seekTotal += deltaMs;
+    s.pos = s.seekTarget;
+    clearTimeout(s.seekSend);
+    s.seekSend = setTimeout(function () {
+      var tg = s.seekTarget; s.seekTarget = null;
+      if (alive(s) && tg != null) { s.seekSentAt = Date.now(); Player.seekTo(tg); }
+    }, 700);
+    var tot = s.seekTotal;
+    s.seekEl.textContent = (tot < 0 ? '−' : '+') + Math.abs(tot / 1000) + ' s';
+    s.seekEl.classList.remove('hidden');
+    clearTimeout(s.seekTimer);
+    s.seekTimer = setTimeout(function () { if (S && S.seekEl) S.seekEl.classList.add('hidden'); }, 1200);
     showOsd();
   }
 
@@ -1149,6 +1163,8 @@
       },
       onTime: function (t) {
         if (!alive(s) || tok !== s.token || s.live) return;
+        // Pendant un saut demandé ou en cours, on garde la position visée (le lecteur donne encore l'ancienne)
+        if (s.seekTarget != null || Date.now() - (s.seekSentAt || 0) < 1500) { if (t.dur > 0) s.dur = t.dur; return; }
         s.pos = t.pos || 0;
         if (t.dur > 0) s.dur = t.dur;
         // Position notée toutes les 10 s
@@ -1266,7 +1282,7 @@
     saveProgress(S);
     stopUpNext(S); clearTimeout(S.learnTimer);
     S.left = true;
-    clearTimeout(S.hideTimer); clearTimeout(S.zapTimer); clearTimeout(S.digitTimer); clearTimeout(S.seekTimer);
+    clearTimeout(S.hideTimer); clearTimeout(S.zapTimer); clearTimeout(S.digitTimer); clearTimeout(S.seekTimer); clearTimeout(S.seekSend); clearTimeout(S.epgLoadTimer);
     clearInterval(S.tick); clearInterval(S.secTimer); clearTimeout(S.sleepTimer);
     Player.stop();
   }

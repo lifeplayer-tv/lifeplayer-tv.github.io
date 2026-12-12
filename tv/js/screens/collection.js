@@ -456,7 +456,7 @@
           render: function (it, i, st) { return UI.channelRow(it, i, st, { fav: App.isFav(it) }); },
           onFocus: function (it) { channelFocused(it); },
           onSelect: function (it, i) {
-            if (S.pv && S.pv.id === it.id && Player.state !== 'idle' && !S.pvErr) App.go('playback', { list: S.items, index: i, live: true });
+            if (S.pv && S.pv.id === it.id && Player.state !== 'idle' && !S.pvErr) App.go('playback', { list: S.items.map(function (c) { return { title: U.splitTitle(c.name).title, url: c.url, logo: c.logo, item: c }; }), index: i, live: true });
             else startPreview(it, i);
           },
           onLong: onLong,

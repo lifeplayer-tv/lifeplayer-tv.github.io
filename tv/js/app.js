@@ -246,14 +246,23 @@ var App = (function () {
 
   /** force = « Recharger » : nouvelles listes demandées au fournisseur (sinon les listes gardées servent). */
   function reloadAll(force) {
-    state.catalogs = {}; state.epg = {}; state.details = {};
+    state.catalogs = {}; state.epg = {}; state.details = {}; epgPending = {}; epgFailAt = {};
     if (force) forceReload = { live: true, movie: true, series: true };
   }
 
+  // Guide : une seule demande à la fois par chaîne, échec retenu 5 min, rien demandé pendant une pause fournisseur
+  var epgPending = {}, epgFailAt = {};
   function epg(ch) {
     var e = state.epg[ch.id];
     if (e && Date.now() - e.at < 30 * 60000) return Promise.resolve(e.list);
-    return state.provider.shortEpg(ch).then(function (list) { state.epg[ch.id] = { at: Date.now(), list: list }; return list; }, function () { return []; });
+    if (epgPending[ch.id]) return epgPending[ch.id];
+    if (Date.now() - (epgFailAt[ch.id] || 0) < 5 * 60000 || Net.paused()) return Promise.resolve(e ? e.list : []);
+    var p = state.provider.shortEpg(ch).then(function (list) {
+      delete epgPending[ch.id]; delete epgFailAt[ch.id];
+      state.epg[ch.id] = { at: Date.now(), list: list }; return list;
+    }, function () { delete epgPending[ch.id]; epgFailAt[ch.id] = Date.now(); return e ? e.list : []; });
+    epgPending[ch.id] = p;
+    return p;
   }
 
   function details(item) {

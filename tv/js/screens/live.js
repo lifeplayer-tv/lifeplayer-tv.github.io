@@ -484,7 +484,14 @@
     s.chanList.setIndex(i);
     var ch = s.channels[i];
     channelFocused(ch, i);
-    startPreview(ch, i);
+    // Zapping CH+/CH- : la sélection suit tout de suite, mais le flux ne s'ouvre qu'après 450 ms sans
+    // nouvel appui (comme en plein écran) : 10 appuis rapides = 1 seule connexion au fournisseur.
+    s.previewIdx = i;
+    clearTimeout(s.zapTimer);
+    s.zapTimer = setTimeout(function () {
+      if (!s.alive || s.channels[i] !== ch) return;
+      startPreview(ch, i);
+    }, 450);
   }
 
   /* ------------------------------------------------------------------ Saisie d'un numéro */
@@ -560,7 +567,7 @@
   /* ------------------------------------------------------------------ Cycle de vie */
   function cleanup(s) {
     s.alive = false;
-    clearTimeout(s.epgTimer); clearTimeout(s.numTimer); clearInterval(s.progTimer);
+    clearTimeout(s.epgTimer); clearTimeout(s.numTimer); clearTimeout(s.zapTimer); clearInterval(s.progTimer);
   }
 
   App.register('live', {

@@ -4,6 +4,11 @@ var Net = (function () {
   'use strict';
   var DEV = !U.onTizen() && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
+  // Quand le fournisseur refuse (403 / 429 / 509), les demandes secondaires (guide, fiches) sont mises en pause
+  // 3 min au lieu d'insister : insister aggrave le blocage de l'adresse IP.
+  var pauseUntil = 0;
+  function paused() { return Date.now() < pauseUntil; }
+
   function url(u) { return DEV ? '/proxy?url=' + encodeURIComponent(u) : u; }
 
   function request(method, u, opts) {
@@ -18,6 +23,7 @@ var Net = (function () {
         else {
           var err = new Error('HTTP ' + x.status);
           err.status = x.status; err.body = x.responseText;
+          if (!opts.direct && (x.status === 403 || x.status === 429 || x.status === 509)) pauseUntil = Date.now() + 3 * 60000;
           reject(err);
         }
       };
@@ -49,5 +55,5 @@ var Net = (function () {
     return e.message || T('err_generic');
   }
 
-  return { text: text, json: json, postJson: postJson, friendly: friendly, DEV: DEV };
+  return { text: text, json: json, postJson: postJson, friendly: friendly, paused: paused, DEV: DEV };
 })();

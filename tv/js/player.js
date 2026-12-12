@@ -309,6 +309,17 @@ var Player = (function () {
     } catch (e) {}
   }
 
+  /** Va à la position absolue targetMs (films et séries). */
+  function seekTo(targetMs) {
+    var target = Math.max(0, targetMs);
+    var dur = safeDuration();
+    if (dur > 0) target = Math.min(target, dur - 2000);
+    try {
+      if (useAv()) av.seekTo(Math.floor(target), function () {}, function () {});
+      else vidEl.currentTime = target / 1000;
+    } catch (e) {}
+  }
+
   /** Pistes audio et sous-titres (AVPlay uniquement). */
   function tracks() {
     if (!useAv()) return { audio: [], text: [] };
@@ -336,7 +347,7 @@ var Player = (function () {
 
   if (typeof I18N !== 'undefined') I18N.add({ fr: { pl_video: 'vidéo', pl_audio: 'son' }, en: { pl_video: 'video', pl_audio: 'audio' } });
 
-  return { play: play, stop: stop, pause: pause, resume: resume, toggle: toggle, seekBy: seekBy, setRect: setRect,
+  return { play: play, stop: stop, pause: pause, resume: resume, toggle: toggle, seekBy: seekBy, seekTo: seekTo, setRect: setRect,
     position: position, duration: safeDuration, tracks: tracks, selectTrack: selectTrack, subtitlesOff: subtitlesOff,
     describe: describe, codecName: codecName, streamInfo: streamInfo, bitrate: bitrate, setFormat: setFormat,
     _simulate: function (err) { handleError(err); },   // tests : simuler une panne (coupure, format refusé)
