@@ -1,16 +1,16 @@
 {
-    "versionCode":  33,
-    "versionName":  "2.21",
-    "url":  "https://lifeplayertv.com/dl/v2.21/LifePlayer.apk",
-    "sha256":  "a459d0e96f641657d907166d1b6173c6c798951c42f137de6f161da068f8df22",
-    "size":  46363123,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.21/LifePlayer-arm64.apk",
-    "sha256_arm64":  "74acf5c6abb8c463a550da423be903283620de8180aef7389f7c14d7cd9c54e8",
-    "size_arm64":  59153385,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.21/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.21/LifePlayer-arm64.apk",
+    "versionCode":  34,
+    "versionName":  "2.22",
+    "url":  "https://lifeplayertv.com/dl/v2.22/LifePlayer.apk",
+    "sha256":  "061d24475eeb01fbe0c2875c43eff21fef68745d87e76fe2a1723ca4c62055db",
+    "size":  46384295,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.22/LifePlayer-arm64.apk",
+    "sha256_arm64":  "e1e2cf3513ca89b83040a041b40835b13ca4dc9cf581db0213307c94d7c425cd",
+    "size_arm64":  59174557,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.22/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.22/LifePlayer-arm64.apk",
     "notes":  {
-                  "fr":  "• Films et séries : la fiche affiche l\u0027âge conseillé (Tous publics, 10+, 12+, 16+, 18+)\n• L\u0027âge vient du fournisseur, sinon de Wikidata",
-                  "en":  "• Movies and series: the details page shows the age rating (All ages, 10+, 12+, 16+, 18+)\n• The rating comes from the provider, otherwise from Wikidata"
+                  "fr":  "• Films et séries : la fiche indique le public visé (âge) et les avertissements : violence, peur, langage grossier, drogues…\n• Informations issues de Wikidata quand le fournisseur ne les donne pas",
+                  "en":  "• Movies and series: the details page shows the intended audience (age) and content warnings: violence, fear, coarse language, drugs…\n• Information from Wikidata when the provider doesn\u0027t supply it"
               }
 }
