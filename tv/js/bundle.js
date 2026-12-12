@@ -6122,7 +6122,9 @@ var App = (function () {
       sh_play_ep: 'Lecture {ep}',
       sh_continue: 'Reprendre {ep}',
       sh_fav: 'Ajouter aux favoris', sh_fav_on: 'Retirer des favoris', sh_director_l: 'Réalisation', sh_cast_l: 'Avec', sh_same: 'Dans la même catégorie',
-      sh_age_all: 'Tous publics',
+      sh_age_all: 'Tous publics', sh_aud_l: 'Public visé', sh_aud_all: 'tous publics', sh_aud_min: '{n} ans et plus',
+      sh_w_violence: 'violence', sh_w_fear: 'peur', sh_w_sex: 'sexe', sh_w_nudity: 'nudité', sh_w_language: 'langage grossier',
+      sh_w_drugs: 'drogues ou alcool', sh_w_discrimination: 'discrimination', sh_w_themes: 'thèmes sensibles',
       sh_seasons1: '1 saison', sh_seasonsN: '{n} saisons',
       sh_season: 'Saison {n}',
       sh_episode: 'Épisode {n}',
@@ -6142,7 +6144,9 @@ var App = (function () {
       sh_play_ep: 'Play {ep}',
       sh_continue: 'Resume {ep}',
       sh_fav: 'Add to favorites', sh_fav_on: 'Remove from favorites', sh_director_l: 'Director', sh_cast_l: 'Cast', sh_same: 'In the same category',
-      sh_age_all: 'All ages',
+      sh_age_all: 'All ages', sh_aud_l: 'Audience', sh_aud_all: 'all ages', sh_aud_min: '{n} and over',
+      sh_w_violence: 'violence', sh_w_fear: 'fear', sh_w_sex: 'sex', sh_w_nudity: 'nudity', sh_w_language: 'coarse language',
+      sh_w_drugs: 'drugs or alcohol', sh_w_discrimination: 'discrimination', sh_w_themes: 'sensitive themes',
       sh_seasons1: '1 season', sh_seasonsN: '{n} seasons',
       sh_season: 'Season {n}',
       sh_episode: 'Episode {n}',
@@ -6459,26 +6463,43 @@ var App = (function () {
     return c;
   }
 
-  // Âge conseillé retrouvé sur Wikidata (gratuit, sans clé) par numéro TMDB quand le fournisseur ne le donne pas.
-  // Préférence : France (CNC), puis Allemagne (FSK), puis États-Unis (MPAA). -1 = rien trouvé. Jamais chez le fournisseur IPTV.
+  // Public visé retrouvé sur Wikidata (gratuit, sans clé) par numéro TMDB : âge (France CNC, puis FSK, puis MPAA)
+  // et avertissements de contenu (descripteurs des classifications) ramenés à 8 familles. Jamais chez le fournisseur IPTV.
   var AGE_CACHE = {}, AGE_KEYS = [];
+  var WARN_ORDER = ['violence', 'fear', 'sex', 'nudity', 'language', 'drugs', 'discrimination', 'themes'];
+  function warnFamily(label) {
+    var s = String(label || '').toLowerCase();
+    if (/discrimination|racism/.test(s)) return 'discrimination';
+    if (/nudity/.test(s)) return 'nudity';
+    if (/sex/.test(s)) return 'sex';
+    if (/drug|alcohol|smoking|tobacco/.test(s)) return 'drugs';
+    if (/language|profanity/.test(s)) return 'language';
+    if (/fear|horror|frightening|corpse|scary/.test(s)) return 'fear';
+    if (/violen|murder|aggression|gore/.test(s)) return 'violence';
+    if (/sensitive|suicide|self-harm/.test(s)) return 'themes';
+    return null;
+  }
   function lookupAge(tmdb, series) {
     var key = (series ? 's' : 'm') + tmdb;
     if (key in AGE_CACHE) return Promise.resolve(AGE_CACHE[key]);
-    var q = 'SELECT ?p ?l WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
-      'VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } LIMIT 20';
+    var q = 'SELECT ?p ?l ?d WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
+      '{ VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } UNION ' +
+      '{ VALUES ?ps { p:P2684 p:P3216 p:P3156 p:P3650 p:P1657 p:P2758 p:P1981 } ?f ?ps ?st . ?st pq:P7367 ?dv . ?dv rdfs:label ?d . FILTER(lang(?d) = "en") } } LIMIT 80';
     return Net.json('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { direct: true, timeout: 8000 }).then(function (r) {
-      var rows = (r && r.results && r.results.bindings) || [], by = {};
+      var rows = (r && r.results && r.results.bindings) || [], by = {}, fam = {};
       rows.forEach(function (b) {
+        var f = b.d && warnFamily(b.d.value);
+        if (f) fam[f] = true;
         var p = String(b.p && b.p.value || '').split('/').pop(), l = b.l || {};
         if (!p || !l.value) return;
         (by[p] = by[p] || [])[l['xml:lang'] === 'fr' ? 'unshift' : 'push'](l.value);
       });
       var out = -1, props = ['P2758', 'P1981', 'P1657'];
       for (var i = 0; i < props.length && out < 0; i++) (by[props[i]] || []).some(function (v) { var n = ageYears(v); if (n != null) { out = n; return true; } return false; });
-      AGE_CACHE[key] = out; AGE_KEYS.push(key);
+      var res = { years: out, warn: WARN_ORDER.filter(function (w) { return fam[w]; }) };
+      AGE_CACHE[key] = res; AGE_KEYS.push(key);
       if (AGE_KEYS.length > 300) delete AGE_CACHE[AGE_KEYS.shift()];
-      return out;
+      return res;
     });
   }
 
@@ -6493,14 +6514,6 @@ var App = (function () {
     if (r) S.chips.appendChild(UI.chip(r, true));
     var ag = ageYears(d.age);
     if (ag != null) S.chips.appendChild(ageChip(ag));
-    else if (/^\d+$/.test(String(d.tmdb || '')) && +d.tmdb > 0) {
-      var s0 = S, chips = S.chips, hasR = !!r;
-      lookupAge(d.tmdb, it.kind === 'series').then(function (n) {
-        if (S !== s0 || S.left || n < 0) return;
-        d.age = n === 0 ? 'TP' : String(n);   // gardé dans la fiche : affiché directement la prochaine fois
-        chips.insertBefore(ageChip(n), hasR ? chips.children[1] || null : chips.firstChild);
-      }, function () {});
-    }
     var y = year(d.release);
     if (y) S.chips.appendChild(UI.chip(y));
     var du = fmtDur(d.duration);
@@ -6517,10 +6530,34 @@ var App = (function () {
     S.plot.classList.toggle('muted', !d.plot);
     S.meta.innerHTML = '';
     function metaLine(k, v) { return el('div.sh-meta.ellipsis', null, [el('span.k', { text: T(k) }), el('span', { text: v })]); }
+    // « Public visé » façon Netflix : âge puis avertissements (violence, langage grossier…)
+    var aud = el('div');
+    S.meta.appendChild(aud);
+    function showAudience() {
+      var a = ageYears(d.age), parts = [];
+      if (a != null) parts.push(a <= 0 ? T('sh_aud_all') : T('sh_aud_min', { n: a }));
+      var w = (d.warnings || []).map(function (k) { return T('sh_w_' + k); }).join(', ');
+      if (w) parts.push(w);
+      aud.innerHTML = '';
+      if (parts.length) aud.appendChild(metaLine('sh_aud_l', parts.join('  ·  ')));
+    }
+    showAudience();
+    if (!d.audDone && /^\d+$/.test(String(d.tmdb || '')) && +d.tmdb > 0) {
+      var s0 = S, chips = S.chips, hasR = !!r;
+      lookupAge(d.tmdb, it.kind === 'series').then(function (res) {
+        if (S !== s0 || S.left) return;
+        d.audDone = true;   // gardé dans la fiche : affiché directement la prochaine fois
+        d.warnings = res.warn;
+        if (ag == null && res.years >= 0) {
+          d.age = res.years === 0 ? 'TP' : String(res.years);
+          chips.insertBefore(ageChip(res.years), hasR ? chips.children[1] || null : chips.firstChild);
+        }
+        showAudience();
+      }, function () {});
+    }
     if (d.director) S.meta.appendChild(metaLine('sh_director_l', d.director));
     if (d.cast) S.meta.appendChild(metaLine('sh_cast_l', d.cast));
-  }
-  function buildSeries(restore) {
+  }  function buildSeries(restore) {
     var seasons = [];
     S.eps.forEach(function (e) { if (seasons.indexOf(e.season) < 0) seasons.push(e.season); });
     seasons.sort(function (a, b) { return a - b; });
