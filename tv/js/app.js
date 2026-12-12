@@ -527,7 +527,9 @@ var App = (function () {
   }
 
   /* Scène de démarrage : logo animé ~3 s, l'écran d'accueil se prépare dessous */
-  var introOn = !!document.getElementById('intro'), introT0 = Date.now(), introTimer = null;
+  // 3,6 s comptées depuis l'ouverture de l'appli (et non depuis la fin du chargement de l'interface)
+  var introOn = !!document.getElementById('intro'), introTimer = null,
+    introT0 = Date.now() - (window.performance && performance.now ? performance.now() : 0);
   function endIntro() {
     if (!introOn) return;
     introOn = false; clearTimeout(introTimer);
