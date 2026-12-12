@@ -255,7 +255,7 @@
 
     App.catalog('live').then(function (data) {
       if (!s.alive) return;
-      loaded(data, sel, restore);
+      loaded(data, sel, restore, params);
     }, function (e) {
       if (!s.alive) return;
       s.msg.innerHTML = '';
@@ -266,7 +266,7 @@
   }
 
   /* ------------------------------------------------------------------ Données */
-  function loaded(data, sel, restore) {
+  function loaded(data, sel, restore, params) {
     var s = S;
     s.data = data;
     var items = (data && data.items) || [];
@@ -300,13 +300,22 @@
 
     var chIdx = -1;
     if (sel && sel.id) for (var j = 0; j < s.channels.length; j++) if (s.channels[j].id === sel.id) { chIdx = j; break; }
+    // Chaîne absente du groupe noté (favori retiré, groupe changé…) : on la cherche dans « Toutes les chaînes »
+    if (chIdx < 0 && sel && sel.id && s.catId !== ALL_ID) {
+      var all = s.data && s.data.items || [];
+      for (var k = 0; k < all.length; k++) if (all[k].id === sel.id) {
+        for (var a = 0; a < cats.length; a++) if (cats[a].id === ALL_ID) { s.catList.setIndex(a); break; }
+        selectCategory(ALL_ID, true); chIdx = k; break;
+      }
+    }
     if (chIdx >= 0) s.chanList.setIndex(chIdx);
+    var fromHome = params && params.preview && chIdx >= 0;
 
     var focusCats = !s.channels.length || chIdx < 0 || (restore && restore.focus === 'cats');
     Nav.focus(focusCats ? s.catList : s.chanList);
     s.catList.redraw(); s.chanList.redraw();
     if (s.channels.length) channelFocused(s.chanList.item(), s.chanList.index);
-    if (restore && restore.preview && chIdx >= 0) startPreview(s.channels[chIdx], chIdx);
+    if ((restore && restore.preview && chIdx >= 0) || fromHome) startPreview(s.channels[chIdx], chIdx);
 
     s.progTimer = setInterval(function () {
       if (!s.alive || !s.root.isConnected) return;

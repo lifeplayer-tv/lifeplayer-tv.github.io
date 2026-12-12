@@ -168,7 +168,10 @@
   window.LPLastChannel = {
     save: function (e) {
       if (!e || !e.url) return;
-      U.store.set('last_channel', { src: plKey(App.state.source), title: e.title || '', logo: e.logo || null, url: e.url });
+      // Groupe et chaîne notés aussi : la tuile de l'accueil rouvre Direct sur cette chaîne, dans son groupe
+      var sel = App.state.liveSel || {};
+      U.store.set('last_channel', { src: plKey(App.state.source), title: e.title || '', logo: e.logo || null, url: e.url,
+        id: e.item && e.item.id != null ? e.item.id : null, cat: sel.cat || null });
     },
     get: function () {
       var c = U.store.get('last_channel', null);
@@ -253,7 +256,12 @@
       }
       // Mêmes proportions que l'accueil Android : grande tuile 1,05 part, grille 2 × 2 à droite, espaces de 28 px
       var TOP = 194, H = 672, GAP = 28, BW = 908, RX = 60 + BW + GAP, W2 = (1920 - 60 - RX - GAP) / 2, H2 = (H - GAP) / 2;
-      var first = tile(T('ho_live'), 'img/tile_live.jpg', 'live', [60, TOP, BW, H], function () { stopHomePreview(); App.go('live'); }, { big: true, sub: T('ho_live_sub') });
+      var first = tile(T('ho_live'), 'img/tile_live.jpg', 'live', [60, TOP, BW, H], function () {
+        stopHomePreview();
+        var lc = window.LPLastChannel.get();
+        if (lc && lc.id != null) { App.state.liveSel = { cat: lc.cat || '__all', id: lc.id }; App.go('live', { preview: true }); }
+        else App.go('live');
+      }, { big: true, sub: T('ho_live_sub') });
       root.appendChild(first);
       // Dernière chaîne regardée en fond de la tuile ; s'il n'y en a pas (ou si elle ne démarre pas), l'image reste
       var last = window.LPLastChannel.get();
