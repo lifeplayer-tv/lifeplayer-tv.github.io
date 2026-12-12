@@ -116,13 +116,13 @@
       '.col-bar > *:last-child { margin-right: 0; }',
       '.col-bar .col-spacer { flex: 1; }',
       '.col-bar .col-input { width: 640px; flex: 0 0 640px; margin-left: 16px; }',
-      '.col-help { position: absolute; left: 154px; right: 40px; top: 232px; font-size: 24px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.col-help { position: absolute; left: 154px; right: 40px; top: 232px; font-size: 26px; color: var(--muted); white-space: pre; overflow: hidden; text-overflow: ellipsis; }',
       '.col-content { position: absolute; left: 150px; right: 40px; top: 276px; bottom: 24px; }',
       '.col-listwrap { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 10px; }',
       '.col-empty { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }',
-      '.col-empty-ic { font-size: 150px; line-height: 1; color: var(--accent); margin-bottom: 26px; }',
-      '.col-empty-t { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 14px; }',
-      '.col-empty-s { font-size: 26px; color: var(--muted); max-width: 1100px; line-height: 1.5; }',
+      '.col-empty-ic { font-size: 128px; line-height: 1; color: var(--accent); margin-bottom: 20px; }',
+      '.col-empty-t { font-size: 44px; font-weight: 800; color: #fff; margin-bottom: 20px; }',
+      '.col-empty-s { font-size: 30px; color: var(--muted); max-width: 1100px; line-height: 1.5; }',
       /* ---- Recherche comme Android : champ avec loupe + « Effacer », chaînes à gauche, aperçu et programme à droite ---- */
       '.col-screen.col-search { background: transparent !important; }',
       '.col-bg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: #0a0412; }',
@@ -137,11 +137,11 @@
       
       '.col-search .col-help { font-size: 26px; top: 238px; }',
       '.col-search .col-content { top: 300px; }',
-      '.col-search .col-split { right: auto; width: 730px; padding: 0; }',
+      '.col-search .col-split { right: auto; width: 760px; padding: 0; }',
       '.col-search .col-split .row-item { height: 88px; }',
       '.col-search .col-split .row-item > div > .ellipsis { font-size: 30px; }',
       '.col-search .col-split .row-item .ctag { font-size: 18px; padding: 4px 8px; border-radius: 6px; vertical-align: 4px; margin-right: 16px; }',
-      '.col-pv { position: absolute; left: 754px; top: 0; width: 976px; height: 420px; background: #000; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; }',
+      '.col-pv { position: absolute; left: 784px; top: 0; width: 946px; height: 400px; background: #000; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; }',
       '.col-pv.playing { background: transparent; border-color: var(--accent); }',
       '.col-pv .pv-hint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 28px; }',
       '.col-pv .pv-hint .pv-play { width: 96px; height: 96px; border-radius: 50%; border: 6px solid var(--accent); background: #1a0b2e; color: var(--accent); font-size: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 26px; padding-left: 8px; box-sizing: border-box; }',
@@ -152,7 +152,7 @@
       '.col-pv .pv-tag { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 22px; font-size: 26px; font-weight: 800; background: linear-gradient(180deg, transparent, rgba(0,0,0,.85)); display: none; }',
       '.col-pv.playing .pv-tag { display: block; }',
       '.col-pv.playing:before { content: attr(data-live); position: absolute; left: 18px; top: 18px; z-index: 2; padding: 4px 16px; border-radius: 8px; background: linear-gradient(180deg, #f8e7b0, #e2b85a 50%, #b07a22); color: var(--on-accent); font-size: 22px; font-weight: 800; }',
-      '.col-progwrap { position: absolute; left: 754px; top: 444px; width: 976px; bottom: 0; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; background: #120a1c; }',
+      '.col-progwrap { position: absolute; left: 784px; top: 420px; width: 946px; bottom: 0; border: 2px solid #2a1a40; border-radius: 22px; overflow: hidden; background: #120a1c; }',
       '.col-progwrap .lv-prog { position: absolute; left: 0; top: 0; width: auto; right: 0; bottom: 0; height: auto; }',
       '.col-progwrap .lv-info { margin-top: 4px; }',
       /* grille des films / séries : 6 colonnes comme Android */
@@ -303,7 +303,7 @@
     }
 
     /* ---------------- Recherche de chaînes : aperçu et programme (comme l'écran Direct) */
-    var PV_PAGE = { x: 150 + 754, y: 300, w: 976, h: 420 };   // position de l'aperçu à l'écran
+    var PV_PAGE = { x: 150 + 784, y: 300, w: 946, h: 400 };   // position de l'aperçu à l'écran
 
     function setPv(text) {
       if (!S.pvState) return;
