@@ -101,6 +101,8 @@ var UI = (function () {
       var y = r.top + index * rowH - top;
       return { left: r.left, right: r.right, top: y, bottom: y + rowH, width: r.width, height: rowH };
     };
+    // Hauteur visible de toute la liste : sert à ◀ / ▶ depuis une colonne voisine (sinon une icône de la barre latérale à la même hauteur l'emportait)
+    this.area = function () { return root.getBoundingClientRect(); };
     this.focus = function () { focused = true; draw(); if (o.onFocus && items[index]) o.onFocus(items[index], index); };
     this.blur = function () { focused = false; draw(); };
     this.key = function (k) {

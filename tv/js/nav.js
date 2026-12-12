@@ -67,7 +67,8 @@ var Nav = (function () {
     var best = null, bestScore = Infinity;
     candidates().forEach(function (z) {
       if (z === current) return;
-      var r = z.rect();
+      // ◀ / ▶ vers une liste : on vise la colonne entière, pas seulement sa ligne choisie
+      var r = (dir === 'left' || dir === 'right') && z.area ? z.area() : z.rect();
       var x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
       var dx = x - fx, dy = y - fy, main, cross, overlap;
       if (dir === 'left') { if (r.right > from.left + 4) return; main = from.left - r.right; cross = Math.abs(dy); overlap = r.bottom > from.top && r.top < from.bottom; }
