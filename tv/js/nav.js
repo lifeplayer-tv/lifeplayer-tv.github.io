@@ -107,9 +107,11 @@ var Nav = (function () {
   }
 
   function register(zone) { zones.push(zone); return zone; }
+  /** Oublie une zone remplacée sans changer d'écran (sinon elle reste en mémoire jusqu'au prochain écran). */
+  function unregister(zone) { var i = zones.indexOf(zone); if (i >= 0) zones.splice(i, 1); if (current === zone) current = null; }
 
   return {
-    register: register, setScope: setScope, focus: focus, handle: handle, move: move,
+    register: register, unregister: unregister, setScope: setScope, focus: focus, handle: handle, move: move,
     get current() { return current; }, get scope() { return scope; }, memory: memory
   };
 })();

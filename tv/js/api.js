@@ -37,8 +37,18 @@ var Api = (function () {
     }
     var liveFormat = U.store.get('live_format', 'ts');
 
+    // Infos du compte : une seule demande pour 60 s (connexion + date d'expiration + contrôles après un échec de lecture)
+    var infoP = null, infoAt = 0;
+    function info() {
+      if (infoP && Date.now() - infoAt < 60000) return infoP;
+      infoAt = Date.now();
+      infoP = Net.json(api());
+      infoP.catch(function () { infoP = null; });
+      return infoP;
+    }
+
     this.check = function () {
-      return Net.json(api()).then(function (r) {
+      return info().then(function (r) {
         if (!r || !r.user_info) throw new Error(T('api_not_xtream'));
         if (String(r.user_info.auth) !== '1') throw new Error(T('api_rejected'));
         // Compte reconnu mais inutilisable : on dit pourquoi (suspendu, expiré)
@@ -53,7 +63,7 @@ var Api = (function () {
     };
 
     this.expiry = function () {
-      return Net.json(api()).then(function (r) {
+      return info().then(function (r) {
         var e = r && r.user_info && r.user_info.exp_date;
         if (!e || e === 'null') return T('api_unlimited');
         return U.dateStr(Number(e) * 1000);

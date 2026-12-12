@@ -414,6 +414,7 @@
       var tok = S.token = {};
       var content = S.content;
       content.innerHTML = '';
+      if (S.list && Nav.unregister) Nav.unregister(S.list);   // l'ancienne liste de résultats est libérée
       S.list = null;
       S.items = [];
 

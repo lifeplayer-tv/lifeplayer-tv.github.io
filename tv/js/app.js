@@ -49,8 +49,19 @@ var App = (function () {
     root.innerHTML = '';
     U.$('#overlay').innerHTML = '';
     keyStack = [];
-    var def = screens[entry.name];
-    var node = def.render(entry.params || {}, entry);
+    var def = screens[entry.name], node;
+    try {
+      node = def.render(entry.params || {}, entry);
+      if (!node) throw new Error('écran vide');
+    } catch (e) {
+      // Un écran qui plante au dessin : retour à l'accueil plutôt qu'un écran noir
+      try { console.error('écran ' + entry.name, e); } catch (x) {}
+      cur = null;
+      var back = state.source ? 'home' : 'setup';
+      if (entry.name !== back && screens[back]) { stack = []; UI.toast(T('app_screen_error'), 4000); show({ name: back }); return; }
+      def = { key: function () { return false; } };
+      node = U.el('div', { text: T('app_screen_error'), style: { padding: '200px 160px', fontSize: '40px', color: '#fff' } });
+    }
     root.appendChild(node);
     cur = { name: entry.name, params: entry.params, def: def, el: node, entry: entry };
     applyTheme();
@@ -254,6 +265,8 @@ var App = (function () {
   /** force = « Recharger » : nouvelles listes demandées au fournisseur (sinon les listes gardées servent). */
   function reloadAll(force) {
     state.catalogs = {}; state.epg = {}; state.details = {}; epgPending = {}; epgFailAt = {};
+    epgQ.splice(0).forEach(function (j) { j.rej(DROPPED); });   // demandes de guide de l'ancienne liste abandonnées
+    epgQ.splice(0).forEach(function (j) { j.rej(DROPPED); });
     if (force) forceReload = { live: true, movie: true, series: true };
   }
 
@@ -264,15 +277,36 @@ var App = (function () {
     for (var i = 0; i < ks.length - max; i++) delete m[ks[i]];
   }
   var epgPending = {}, epgFailAt = {};
+  /* Plafond commun à tous les écrans : 2 demandes de guide à la fois, 150 ms entre deux, file de 12 au plus
+     (la plus récente passe d'abord ; les plus anciennes sont abandonnées, sans compter comme un échec). */
+  var EPG_MAX = 2, epgRun = 0, epgQ = [], DROPPED = { dropped: true };
+  function epgLimited(fn) {
+    return new Promise(function (res, rej) {
+      epgQ.push({ fn: fn, res: res, rej: rej });
+      if (epgQ.length > 12) epgQ.shift().rej(DROPPED);
+      epgNext();
+    });
+  }
+  function epgNext() {
+    while (epgRun < EPG_MAX && epgQ.length) epgRunJob(epgQ.pop());
+  }
+  function epgRunJob(j) {
+    epgRun++;
+    function end() { epgRun--; setTimeout(epgNext, 150); }
+    var r;
+    try { r = j.fn(); } catch (e) { r = Promise.reject(e); }
+    r.then(function (v) { end(); j.res(v); }, function (e) { end(); j.rej(e); });
+  }
   function epg(ch) {
     var e = state.epg[ch.id];
     if (e && Date.now() - e.at < 30 * 60000) return Promise.resolve(e.list);
     if (epgPending[ch.id]) return epgPending[ch.id];
     if (Date.now() - (epgFailAt[ch.id] || 0) < 5 * 60000 || Net.paused()) return Promise.resolve(e ? e.list : []);
-    var p = state.provider.shortEpg(ch).then(function (list) {
+    var prov = state.provider;
+    var p = epgLimited(function () { return prov.shortEpg(ch); }).then(function (list) {
       delete epgPending[ch.id]; delete epgFailAt[ch.id];
       state.epg[ch.id] = { at: Date.now(), list: list }; trim(state.epg, 400); return list;
-    }, function () { delete epgPending[ch.id]; epgFailAt[ch.id] = Date.now(); return e ? e.list : []; });
+    }, function (err) { delete epgPending[ch.id]; if (err !== DROPPED) epgFailAt[ch.id] = Date.now(); return e ? e.list : []; });
     epgPending[ch.id] = p;
     return p;
   }
@@ -504,17 +538,26 @@ var App = (function () {
   }
 
   function panelLoop() {
-    Panel.hello(state.source, function (src) {
-      // Playlist envoyée depuis le site : même fenêtre de bascule (ou connexion directe s'il n'y en a pas encore)
-      if (state.source && !switching) switchPlaylist(src);
-      else { UI.toast(T('app_playlist_received'), 4000); connect(src).catch(function (e) { UI.toast(Net.friendly(e), 5000); }); }
-    }, applyPlaylistCmds).then(function () {
+    // Le contrôle suivant est toujours programmé, même si celui-ci échoue ou plante (sinon plus aucun contrôle d'activation)
+    var scheduled = false;
+    function again() {
+      if (scheduled) return; scheduled = true;
+      // 15 s en attente d'activation ou de playlist ; sinon 4 à 6 min au hasard (charge du panel faible et étalée)
+      setTimeout(panelLoop, (Panel.locked() || !state.source) ? 15000 : 240000 + Math.floor(Math.random() * 120000));
+    }
+    var p;
+    try {
+      p = Panel.hello(state.source, function (src) {
+        // Playlist envoyée depuis le site : même fenêtre de bascule (ou connexion directe s'il n'y en a pas encore)
+        if (state.source && !switching) switchPlaylist(src);
+        else { UI.toast(T('app_playlist_received'), 4000); connect(src).catch(function (e) { UI.toast(Net.friendly(e), 5000); }); }
+      }, applyPlaylistCmds);
+    } catch (e) { again(); return; }
+    Promise.resolve(p).then(function () {
       if (Panel.locked() && (!cur || cur.name !== 'activation')) { Player.stop(); stack = []; cur = null; show({ name: 'activation' }); }
       else if (!Panel.locked() && cur && cur.name === 'activation') { stack = []; cur = null; show({ name: state.source ? 'home' : 'setup' }); }
       if (cur && cur.def.refresh) cur.def.refresh();
-      // 15 s en attente d'activation ou de playlist ; sinon 4 à 6 min au hasard (charge du panel faible et étalée)
-      setTimeout(panelLoop, (Panel.locked() || !state.source) ? 15000 : 240000 + Math.floor(Math.random() * 120000));
-    });
+    }).catch(function (e) { try { console.warn('panel', e); } catch (x) {} }).then(again, again);
   }
 
   /* ------------------------------------------------------------------ Démarrage */
@@ -571,12 +614,14 @@ var App = (function () {
       app_exit_q: 'Quitter Life Player ?', app_exit: 'Quitter', app_exit_sub: 'Vos chaînes, films et séries vous attendent.',
       app_fav_added: '★ {name} ajouté aux favoris', app_fav_removed: '{name} retiré des favoris',
       app_playlist_received: 'Nouvelle playlist reçue depuis le site : chargement…',
+      app_screen_error: 'Cet écran n\'a pas pu s\'afficher. Retour à l\'accueil.',
       app_intro_tag: 'Votre lecteur multimédia, tout simplement intelligent'
     },
     en: {
       app_exit_q: 'Exit Life Player?', app_exit: 'Exit', app_exit_sub: 'Your channels, movies and series will be waiting for you.',
       app_fav_added: '★ {name} added to favorites', app_fav_removed: '{name} removed from favorites',
       app_playlist_received: 'New playlist received from the website: loading…',
+      app_screen_error: 'This screen could not be shown. Back to home.',
       app_intro_tag: 'Your multimedia player, simply clever'
     }
   });
