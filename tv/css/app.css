@@ -35,9 +35,10 @@ body { font-family: "SamsungOne", "Roboto", "Segoe UI", Arial, sans-serif; color
    Halo violet, le ruban infini se dessine depuis le bouton lecture, éclat + reflet doré,
    le nom monte, les filets s'ouvrent depuis le téléviseur, puis la phrase et la barre. */
 #intro { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; overflow: hidden;
-  background: radial-gradient(ellipse at 50% 45%, #2a1145 0%, #12081f 45%, #000 100%); transition: opacity .6s ease; }
+  /* Fond + halo violet figés dans une image : en dégradés CSS, la télé les recalculait à chaque image de l'animation (démarrage 8 s → ~1,5 s) */
+  background: #12081f url(../img/intro_bg.jpg) center / 1920px 1080px no-repeat; transition: opacity .6s ease; }
 #intro.out { opacity: 0; }
-#intro .intro-glow { position: absolute; left: 50%; top: 360px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%;
+#intro .intro-glow { display: none !important; position: absolute; left: 50%; top: 360px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%;
   background: radial-gradient(circle, rgba(155,79,232,.30) 0%, rgba(226,184,90,.10) 35%, transparent 68%);
   opacity: 0; -webkit-animation: introFade 2.2s ease-out 0s forwards; animation: introFade 2.2s ease-out 0s forwards; }
 #intro .intro-ribbon { position: absolute; left: 50%; top: 160px; width: 800px; height: 392px; margin-left: -400px;
