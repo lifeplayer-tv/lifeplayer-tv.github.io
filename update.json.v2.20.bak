@@ -1,0 +1,16 @@
+{
+    "versionCode": 32,
+    "versionName": "2.20",
+    "url": "https://lifeplayertv.com/dl/v2.20/LifePlayer.apk",
+    "sha256": "075270d312b85d271bddcf3f77229e1512e62be510b776aa53cfbc3dfd28dfc5",
+    "size": 46362691,
+    "url_arm64": "https://lifeplayertv.com/dl/v2.20/LifePlayer-arm64.apk",
+    "sha256_arm64": "aeb56e36a3d2d68f4154f32eaf24fbb28882f007f88b0c81681a391d543468e1",
+    "size_arm64": 59152953,
+    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.20/LifePlayer.apk",
+    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.20/LifePlayer-arm64.apk",
+    "notes": {
+        "fr": "• Replay : les émissions d'une chaîne déjà consultée s'affichent tout de suite\n• Séries : les épisodes d'une série déjà ouverte s'affichent tout de suite\n• Moins de demandes au fournisseur",
+        "en": "• Replay: shows of a channel you already opened appear instantly\n• Series: episodes of a series you already opened appear instantly\n• Fewer requests to the provider"
+    }
+}
