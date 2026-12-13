@@ -4483,7 +4483,7 @@ var App = (function () {
 
   /* Scène de démarrage : logo animé ~3 s, l'écran d'accueil se prépare dessous */
   // 3,6 s comptées depuis l'ouverture de l'appli (et non depuis la fin du chargement de l'interface)
-  var introOn = !!document.getElementById('intro'), introTimer = null,
+  var introOn = !!document.getElementById('intro'), introTimer = null, introPct = 0,
     introT0 = Date.now() - (window.performance && performance.now ? performance.now() : 0);
   function endIntro() {
     if (!introOn) return;
@@ -4494,7 +4494,12 @@ var App = (function () {
   }
   function scheduleIntroEnd() {
     if (!introOn) return;
-    introTimer = setTimeout(endIntro, Math.max(0, 3600 - (Date.now() - introT0)));
+    // fin après 3,6 s, mais pas avant que la barre de chargement ait atteint 100 % (6 s au plus)
+    function tryEnd() {
+      if (introPct < 100 && Date.now() - introT0 < 6000) { introTimer = setTimeout(tryEnd, 100); return; }
+      introTimer = setTimeout(endIntro, introPct < 100 ? 0 : 250);
+    }
+    introTimer = setTimeout(tryEnd, Math.max(0, 3600 - (Date.now() - introT0)));
   }
 
   /** Empêche l'économiseur d'écran / la veille de la télé tant que l'appli est au premier plan. */
@@ -4526,10 +4531,10 @@ var App = (function () {
         try { var cs = getComputedStyle(fill); cp = cs.clipPath || cs.webkitClipPath || ''; } catch (e) {}
         m = /inset\(\s*[\d.]+px\s+([\d.]+)%/.exec(cp);
         var pct = m ? 100 - parseFloat(m[1]) : (/inset\(\s*0(px)?\s+0(px)?/.test(cp) ? 100 : 0);
-        pc.textContent = Math.round(pct) + '%';
+        introPct = pct; pc.textContent = Math.round(pct) + '%';
         if (introOn && pct < 100) (window.requestAnimationFrame || function (f) { setTimeout(f, 40); })(tick);
       })();
-    }
+    } else introPct = 100;
       scheduleIntroEnd();
       show({ name: Panel.locked() ? 'activation' : (state.source ? 'home' : 'setup') });
       panelLoop();
