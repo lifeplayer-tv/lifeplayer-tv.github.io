@@ -2833,7 +2833,7 @@ var Api = (function () {
       var act = item.kind === 'movie' ? 'get_vod_info&vod_id=' : 'get_series_info&series_id=';
       return Net.json(api(null) + '&action=' + act + encodeURIComponent(item.id)).then(function (r) {
         var i = (r && r.info) || {};
-        function pick() { for (var a = 0; a < arguments.length; a++) { var v = i[arguments[a]]; if (v && v !== 'null') return String(v); } return ''; }
+        function pick() { for (var a = 0; a < arguments.length; a++) { var v = String(i[arguments[a]] == null ? '' : i[arguments[a]]).trim(); if (v && v !== 'null') return v; } return ''; }
         var backdrop = Array.isArray(i.backdrop_path) ? i.backdrop_path[0] : i.backdrop_path;
         var details = { plot: pick('plot', 'description'), genre: pick('genre'), release: pick('releasedate', 'releaseDate', 'release_date', 'year'),
           rating: pick('rating'), duration: pick('duration'), cast: pick('cast', 'actors'), director: pick('director'),
