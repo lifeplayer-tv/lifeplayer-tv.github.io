@@ -147,7 +147,7 @@
     var src = String(window.LP_SOURCE || ''), v = src.indexOf('remote ') === 0 ? src.slice(7) : '';
     var m = v.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);
     var ui = m ? T('set_ui_online', { v: m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] }) : T('set_ui_local');
-    return 'Life Player Samsung ' + (pkg || '1.1') + '  ·  ' + ui;
+    return 'Life Player ' + (window.LP_APP_VERSION ? window.LP_APP_VERSION + '  ·  Samsung ' : 'Samsung ') + (pkg || '1.1') + '  ·  ' + ui;
   }
   var SECTIONS = [
     { id: 'account', icon: '👤', label: 'set_tab_account', help: 'set_help_account' },

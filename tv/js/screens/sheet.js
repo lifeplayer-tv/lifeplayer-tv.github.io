@@ -372,7 +372,7 @@
     var key = (series ? 's' : 'm') + tmdb;
     if (key in AGE_CACHE) return Promise.resolve(AGE_CACHE[key]);
     var q = 'SELECT ?p ?l ?d WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
-      '{ VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } UNION ' +
+      '{ VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 wdt:P2684 wdt:P3216 wdt:P2637 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } UNION ' +
       '{ VALUES ?ps { p:P2684 p:P3216 p:P3156 p:P3650 p:P1657 p:P2758 p:P1981 } ?f ?ps ?st . ?st pq:P7367 ?dv . ?dv rdfs:label ?d . FILTER(lang(?d) = "en") } } LIMIT 80';
     // Wikidata bloque l'identité « SMART-TV » des télés (erreur 429 « robot ») : on passe par le relais de lifeplayertv.com,
     // et seulement s'il ne répond pas, directement chez Wikidata avec l'en-tête Api-User-Agent.
@@ -389,7 +389,8 @@
         (by[p] = by[p] || [])[l['xml:lang'] === 'fr' ? 'unshift' : 'push'](l.value);
       });
       var ages = [];
-      ['P2758', 'P1981', 'P1657'].forEach(function (p) {
+      // France, Allemagne, États-Unis ; puis Pays-Bas, Brésil, Russie (souvent les seules connues pour les séries)
+      ['P2758', 'P1981', 'P1657', 'P2684', 'P3216', 'P2637'].forEach(function (p) {
         (by[p] || []).some(function (v) { var n = ageYears(v); if (n != null) { ages.push(n); return true; } return false; });
       });
       var warn = WARN_ORDER.filter(function (w) { return fam[w]; });
