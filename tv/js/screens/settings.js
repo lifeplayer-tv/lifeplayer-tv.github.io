@@ -351,7 +351,8 @@
       '.set-screen .set-main { margin-right: 36px; }',
       '.set-screen .set-v { white-space: normal; overflow: visible; }',
       /* fenêtre d'une playlist (appui long) */
-      '.set-plmenu .field { width: 100%; margin: 10px 0 6px; }',
+      '.dialog.lux.set-plmenu { width: 980px; max-width: 980px; }',
+      '.set-plmenu .field { width: 100%; margin: 10px 0 6px; box-sizing: border-box; }',
       '.set-plmenu .lux-sub { text-align: left; }'
     ].join('\n');
     document.head.appendChild(s);
