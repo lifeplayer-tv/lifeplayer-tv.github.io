@@ -1,0 +1,16 @@
+{
+    "versionCode":  36,
+    "versionName":  "2.24",
+    "url":  "https://lifeplayertv.com/dl/v2.24/LifePlayer.apk",
+    "sha256":  "a2d1e9f5c8464aa82b3395b2e74e51d358988e2f4708dceb29fd4158867f4dd7",
+    "size":  46384295,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.24/LifePlayer-arm64.apk",
+    "sha256_arm64":  "ceefc53612fa5ecf26bd8a81decaf6d1382266a8d8e1e72afde450fab158d2ea",
+    "size_arm64":  59174557,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.24/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.24/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Le bandeau « public visé » s'affiche maintenant tout en haut de l'écran\n• L'âge et les avertissements sont toujours cohérents (plus de « Tous publics » avec des avertissements)",
+                  "en":  "• The intended-audience banner now appears at the very top of the screen\n• Age and content warnings are always consistent (no more \"All ages\" with warnings)"
+              }
+}
