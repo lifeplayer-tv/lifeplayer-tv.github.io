@@ -8,6 +8,13 @@
     fr: {
       set_title: 'Réglages',
       set_tab_account: 'Abonnement',
+      set_nav_account: 'Compte et playlists', set_nav_about: 'À propos et aide', set_nav_terms: 'Conditions d\'utilisation',
+      set_sum_pl1: '1 playlist', set_sum_pln: '{n} playlists', set_sum_live: 'Flux {f}', set_sum_fav0: 'Aucun favori', set_sum_fav: '{n} favoris',
+      set_sum_version: 'Version {v} · télécommande', set_sum_terms: 'Ce que Life Player fait et ne fait pas',
+      set_pl_long: 'Appui long sur OK sur une playlist : la renommer ou la supprimer', set_pl_until: 'abonnement jusqu\'au {d}',
+      set_pl_name: 'Nom de la playlist (laissez vide pour afficher l\'adresse)', set_pl_save: 'Enregistrer', set_pl_del: 'Supprimer',
+      set_pl_del_q: 'Supprimer la playlist « {n} » de cette télé ?', set_maint: 'Entretien',
+      set_f_nav: 'Choisir une rubrique', set_f_enter: 'Entrer dans la rubrique', set_f_ok: 'Valider', set_f_back: 'Revenir', set_f_long: 'Appui long',
       set_tab_playback: 'Lecture',
       set_tab_language: 'Langue',
       set_tab_about: 'À propos',
@@ -75,6 +82,13 @@
     en: {
       set_title: 'Settings',
       set_tab_account: 'Subscription',
+      set_nav_account: 'Account and playlists', set_nav_about: 'About and help', set_nav_terms: 'Terms of use',
+      set_sum_pl1: '1 playlist', set_sum_pln: '{n} playlists', set_sum_live: '{f} stream', set_sum_fav0: 'No favorites', set_sum_fav: '{n} favorites',
+      set_sum_version: 'Version {v} · remote control', set_sum_terms: 'What Life Player does and doesn\'t do',
+      set_pl_long: 'Long press OK on a playlist: rename or delete it', set_pl_until: 'subscription until {d}',
+      set_pl_name: 'Playlist name (leave empty to show its address)', set_pl_save: 'Save', set_pl_del: 'Delete',
+      set_pl_del_q: 'Delete the playlist « {n} » from this TV?', set_maint: 'Maintenance',
+      set_f_nav: 'Choose a section', set_f_enter: 'Open the section', set_f_ok: 'Confirm', set_f_back: 'Go back', set_f_long: 'Long press',
       set_tab_playback: 'Playback',
       set_tab_language: 'Language',
       set_tab_about: 'About',
@@ -151,14 +165,49 @@
     var ui = m ? T('set_ui_online', { v: m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] }) : T('set_ui_local');
     return 'Life Player ' + (window.LP_APP_VERSION ? window.LP_APP_VERSION + '  ·  Samsung ' : 'Samsung ') + (pkg || '1.1') + '  ·  ' + ui;
   }
+  // Rubriques de la colonne de gauche : nom + état actuel en une ligne (summary)
   var SECTIONS = [
-    { id: 'account', icon: '👤', label: 'set_tab_account', help: 'set_help_account' },
-    { id: 'playback', icon: '▶', label: 'set_tab_playback', help: 'set_help_playback' },
-    { id: 'language', icon: '🌐', label: 'set_tab_language', help: 'set_help_language' },
-    { id: 'theme', icon: '◆', label: 'set_tab_theme', help: 'set_help_theme' },
-    { id: 'about', icon: 'ℹ', label: 'set_tab_about', help: 'set_help_about' },
-    { id: 'terms', icon: '§', label: 'set_tab_terms', help: 'set_help_terms' }
+    { id: 'account', icon: '👤', label: 'set_nav_account' },
+    { id: 'playback', icon: '▶', label: 'set_tab_playback' },
+    { id: 'favorites', icon: '★', label: 'set_tab_favorites' },
+    { id: 'language', icon: '🌐', label: 'set_tab_language' },
+    { id: 'theme', icon: '◆', label: 'set_tab_theme' },
+    { id: 'about', icon: 'ℹ', label: 'set_nav_about' },
+    { id: 'terms', icon: '§', label: 'set_nav_terms' }
   ];
+
+  function summary(id) {
+    try {
+      if (id === 'account') {
+        var n = App.state.playlists.length;
+        return { gold: Panel.label(), rest: n ? (n === 1 ? T('set_sum_pl1') : T('set_sum_pln', { n: n })) : '' };
+      }
+      if (id === 'playback') {
+        var pic = U.store.get('pic_size', 'fit');
+        return { rest: T('set_sum_live', { f: U.store.get('live_format', 'ts') === 'm3u8' ? 'HLS' : 'TS' }) + ' · ' + T(pic === 'zoom' ? 'pb_fmt_zoom' : pic === 'stretch' ? 'pb_fmt_stretch' : 'pb_fmt_fit') };
+      }
+      if (id === 'favorites') {
+        var radios = U.store.get('radio_favorites', []) || [], f = App.state.favorites.length + radios.length;
+        return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
+      }
+      if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
+      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : 'set_theme_gold') };
+      if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
+      if (id === 'terms') return { rest: T('set_sum_terms') };
+    } catch (e) {}
+    return { rest: '' };
+  }
+  function updateSummaries() {
+    if (!S || !S.subs) return;
+    SECTIONS.forEach(function (s) {
+      var box = S.subs[s.id], m = summary(s.id);
+      if (!box) return;
+      box.innerHTML = '';
+      if (m.gold) box.appendChild(el('span.g', { text: m.gold }));
+      if (m.gold && m.rest) box.appendChild(document.createTextNode(' · '));
+      if (m.rest) box.appendChild(document.createTextNode(m.rest));
+    });
+  }
 
   function injectCss() {
     if (document.getElementById('css-settings')) return;
@@ -255,7 +304,55 @@
       '.set-pill { font-size: 28px; padding: 8px 24px; }',
       '.set-k { width: 340px; flex: 0 0 340px; font-size: 28px; }',
       '.set-v { font-size: 28px; font-weight: 600; }',
-      '.set-foot { font-size: 24px; }'
+      '.set-foot { font-size: 24px; }',
+      /* ---- Nouvelle mise en page (maquette validée) : rubriques à gauche, contenu à droite, touches en bas ---- */
+      '.set-screen { background: radial-gradient(1200px 700px at 80% -10%, rgba(139,92,199,.18), transparent 60%), #0b0612; }',
+      '.set-nav { position: absolute; left: 140px; top: 112px; width: 560px; bottom: 70px; padding: 26px 26px 0 26px; border-right: 1px solid rgba(226,184,90,.14); }',
+      '.set-nav-h { font-size: 44px; font-weight: 800; margin: 0 0 14px 8px; }',
+      '.set-it { display: flex; align-items: center; padding: 12px 20px; margin-bottom: 8px; border-radius: 20px; border: 3px solid transparent; }',
+      '.set-it .ic { width: 58px; height: 58px; flex: 0 0 58px; margin-right: 22px; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: #231536; color: var(--accent); font-size: 26px; }',
+      '.set-it .tx { flex: 1; min-width: 0; }',
+      '.set-it .t { font-size: 28px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.set-it .s { font-size: 20px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.set-it .s .g { color: var(--accent); }',
+      '.set-it .chev { font-size: 32px; color: var(--muted); margin-left: 14px; }',
+      '.set-it.selected { background: rgba(226,184,90,.07); border-color: rgba(226,184,90,.35); }',
+      '.set-it.focused { background: linear-gradient(90deg, rgba(226,184,90,.18), rgba(226,184,90,.05)); border-color: var(--accent); box-shadow: 0 0 0 6px rgba(226,184,90,.12), 0 18px 40px rgba(0,0,0,.45); }',
+      '.set-it.focused .ic { background: var(--accent); color: var(--on-accent); }',
+      '.set-it.focused .chev { color: var(--accent); }',
+      '.set-screen .set-panel { left: 720px; top: 112px; right: 40px; bottom: 70px; padding: 34px 30px 30px 34px; }',
+      '.set-foot-keys { position: absolute; left: 120px; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; padding-left: 46px; border-top: 1px solid rgba(226,184,90,.14); background: #08040e; font-size: 21px; color: var(--muted); }',
+      '.set-foot-keys > div { margin-right: 44px; white-space: nowrap; }',
+      '.set-foot-keys b { display: inline-block; padding: 3px 12px; border-radius: 8px; background: #231536; color: #f6eedd; margin-right: 10px; font-size: 19px; }',
+      /* carte d'accès */
+      '.set-hero { position: relative; overflow: hidden; display: flex; align-items: center; padding: 30px 38px; margin-bottom: 34px; border-radius: 26px; background: linear-gradient(120deg, #2a1745 0%, #1a1029 55%, #24163a 100%); border: 1px solid rgba(226,184,90,.35); }',
+      '.set-hero-b { width: 104px; height: 104px; flex: 0 0 104px; margin-right: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 30%, #f6d98d, #b07a22); color: var(--on-accent); font-size: 48px; box-shadow: 0 10px 30px rgba(226,184,90,.35); }',
+      '.set-hero-m { flex: 1; min-width: 0; }',
+      '.set-hero-k { font-size: 22px; color: var(--muted); }',
+      '.set-hero-v { font-size: 42px; font-weight: 800; margin-top: 6px; color: #f6eedd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.set-hero-f { margin-left: 30px; font-size: 22px; }',
+      '.set-hero-f > div { display: flex; margin: 6px 0; }',
+      '.set-hero-f span { color: var(--muted); width: 190px; }',
+      '.set-hero-f b { font-family: Consolas, monospace; letter-spacing: 1px; }',
+      '.set-sec-t { font-size: 21px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: 800; margin: 0 0 14px 4px; }',
+      '.set-screen .set-pl { max-width: none; padding: 18px 26px; margin-bottom: 12px; border-radius: 18px; background: #1a1029; border: 3px solid transparent; }',
+      '.set-screen .set-pl.current { background: #1a1029; border-color: transparent; }',
+      '.set-screen .set-pl.focused { background: var(--focus-bg); border-color: var(--accent); box-shadow: 0 0 0 6px rgba(226,184,90,.12); }',
+      '.set-screen .set-pl-badge { border-radius: 30px; font-size: 22px; padding: 6px 18px; }',
+      '.set-screen .set-pl.current .set-pl-badge { background: rgba(94,227,155,.14); color: #5ee39b; border-color: transparent; }',
+      '.set-screen .set-pl.focused:not(.current) .set-pl-badge { background: var(--accent); color: var(--on-accent); }',
+      '.set-pl.add { background: transparent; border: 3px dashed rgba(226,184,90,.4); }',
+      '.set-pl.add .set-pl-n { color: var(--accent); }',
+      '.set-pl-plus { width: 54px; height: 54px; flex: 0 0 54px; margin-right: 26px; border-radius: 14px; background: #231536; color: var(--accent); font-size: 30px; display: flex; align-items: center; justify-content: center; }',
+      '.set-hint { font-size: 21px; color: var(--muted); margin: 6px 4px 26px; }',
+      '.set-screen .set-qr { width: 420px; flex: 0 0 420px; padding: 32px; border-radius: 26px; background: #1a1029; border: 1px solid rgba(226,184,90,.14); }',
+      '.set-screen .set-qr-title { font-size: 30px; margin-bottom: 18px; }',
+      '.set-screen .set-qr-t { font-size: 22px; color: var(--muted); }',
+      '.set-screen .set-main { margin-right: 36px; }',
+      '.set-screen .set-v { white-space: normal; overflow: visible; }',
+      /* fenêtre d'une playlist (appui long) */
+      '.set-plmenu .field { width: 100%; margin: 10px 0 6px; }',
+      '.set-plmenu .lux-sub { text-align: left; }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -297,71 +394,95 @@
     return el('div', { style: { margin: '10px 0 18px', maxWidth: '760px' } }, [el('div.label', { text: T('set_rename') }), i]);
   }
 
+  /** Appui long sur une playlist : la renommer ou la supprimer. */
+  function plMenu(pl) {
+    var ov = U.$('#overlay');
+    var prevScope = Nav.scope, prevFocus = Nav.current;
+    var bg = el('div.dialog-bg.lux-bg');
+    function close() { bg.remove(); App.popKeys(); Nav.setScope(prevScope, prevFocus); }
+    var input = el('input.field.focusable', { type: 'text', placeholder: T('set_rename_ph'), autocomplete: 'off', maxlength: '40' });
+    input.value = pl.name || '';
+    input.addEventListener('select', function () { input.focus(); });
+    var save = UI.button(T('set_pl_save'), '✓', { primary: true, onSelect: function () {
+      App.renamePlaylist(pl, input.value); close(); showSection('account');
+    } });
+    var del = UI.button(T('set_pl_del'), '✕', { onSelect: function () {
+      var name = Api.label(pl); close();
+      UI.confirm(T('set_pl_del_q', { n: name }), T('set_pl_remove_yes'), function () { App.removePlaylist(pl); showSection('account'); });
+    } });
+    var cancel = UI.button(T('cancel'), null, { onSelect: close });
+    bg.appendChild(el('div.dialog.lux.set-plmenu', null, [
+      el('div.lux-line'),
+      el('div.lux-title', { text: Api.label(pl) }),
+      el('div.lux-sub', { text: T('set_pl_name') }),
+      input,
+      el('div.lux-actions', null, [save, del, cancel])
+    ]));
+    ov.appendChild(bg);
+    App.pushKeys(function (k) { if (k === 'back') { close(); return true; } return false; });
+    Nav.setScope(bg, input);
+  }
+
   function buildAccount() {
     var src = App.state.source;
-    var type = '—';
-    if (src) {
-      var r = Api.resolve(src);
-      type = src.type === 'xtream' ? 'Xtream' : (r && r.type === 'xtream' ? 'M3U (Xtream)' : 'M3U');
-    }
-    var exp = line(T('set_expiry'), expiryText());
-    var acc = line(T('set_access'), Panel.label(), 'accent');
-    S.expiryEl = exp.value;
-    S.accessEl = acc.value;
+    var acc = el('div.set-hero-v', { text: Panel.label() || '—' });
+    S.accessEl = acc;
+    var hero = el('div.set-hero', null, [
+      el('div.set-hero-b', { text: '✦' }),
+      el('div.set-hero-m', null, [el('div.set-hero-k', { text: T('set_access') }), acc]),
+      el('div.set-hero-f', null, [
+        el('div', null, [el('span', { text: T('set_mac') }), el('b', { text: Panel.mac || '—' })]),
+        el('div', null, [el('span', { text: T('set_code') }), el('b', { text: Panel.code || '—' })])
+      ])
+    ]);
 
-    var change = UI.button(T('set_pl_remove'), '✕', {
-      onSelect: function () { UI.confirm(T('set_pl_remove_q'), T('set_pl_remove_yes'), function () { App.logout(); }); }
-    });
-
-    // Plusieurs playlists : OK sur une ligne = l'utiliser
+    // Playlists : OK = l'utiliser ; appui long = renommer / supprimer
     var plBox = el('div.set-pls');
     App.state.playlists.forEach(function (pl) {
       var current = App.samePlaylist(pl, src);
       var r = Api.resolve(pl);
       var kind = pl.type === 'xtream' ? 'Xtream' : (r && r.type === 'xtream' ? 'M3U (Xtream)' : 'M3U');
-      var badge = el('span.set-pl-badge', { text: current ? T('set_pl_current') : T('set_pl_use') });
+      var sub = el('div.set-pl-k', { text: kind });
+      if (current) {
+        var ex = expiryText();
+        if (ex && ex !== '—') { var exEl = el('span', { text: T('set_pl_until', { d: ex }) }); sub.appendChild(document.createTextNode(' · ')); sub.appendChild(exEl); S.expiryEl = exEl; }
+      }
+      var badge = el('span.set-pl-badge', { text: current ? '● ' + T('set_pl_current') : T('set_pl_use') });
       var row = el('div.set-pl.focusable' + (current ? '.current' : ''), null, [
         window.LPIcon ? window.LPIcon.pico('live', 54) : null,
-        el('div.set-pl-txt', null, [el('div.set-pl-n', { text: Api.label(pl) }), el('div.set-pl-k', { text: kind })]),
+        el('div.set-pl-txt', null, [el('div.set-pl-n', { text: Api.label(pl) }), sub]),
         badge
       ]);
-      row.addEventListener('select', function () {
-        if (current) return;
-        App.switchPlaylist(pl);   // fenêtre de bascule (connexion, échec expliqué, confirmation)
-      });
+      row.addEventListener('select', function () { if (!current) App.switchPlaylist(pl); });
+      row.addEventListener('longselect', function () { plMenu(pl); });
       plBox.appendChild(row);
     });
-    var add = App.state.playlists.length < App.MAX_PLAYLISTS
-      ? UI.button(T('set_pl_add'), '＋', { onSelect: function () { App.go('setup', { adding: true }); } })
-      : el('div.set-desc', { text: T('set_pl_full') });
+    if (App.state.playlists.length < App.MAX_PLAYLISTS) {
+      var add = el('div.set-pl.add.focusable', null, [
+        el('div.set-pl-plus', { text: '＋' }),
+        el('div.set-pl-txt', null, [el('div.set-pl-n', { text: T('set_pl_add') }), el('div.set-pl-k', { text: T('set_pl_help', { n: App.MAX_PLAYLISTS }) })])
+      ]);
+      add.addEventListener('select', function () { App.go('setup', { adding: true }); });
+      plBox.appendChild(add);
+    } else plBox.appendChild(el('div.set-desc', { text: T('set_pl_full') }));
 
     var main = el('div.set-main', null, [
-      el('div.set-title', { text: T('set_pl_title') }),
-      el('div.set-desc', { text: T('set_pl_help', { n: App.MAX_PLAYLISTS }), style: { marginBottom: '16px' } }),
+      el('div.set-sec-t', { text: T('set_pl_title') }),
       plBox,
-      el('div', { style: { margin: '6px 0 34px' } }, [add]),
-      el('div.set-title', { text: T('set_tab_account') }),
-      line(T('set_playlist'), Api.label(src)).row,
-      src ? renameRow(src) : null,
-      line(T('set_type'), type).row,
-      exp.row,
-      line(T('set_mac'), Panel.mac, 'mono').row,
-      line(T('set_code'), Panel.code, 'mono').row,
-      acc.row,
-      el('div.set-actions', null, [
-        UI.button(T('set_reload_lists'), '⟳', { onSelect: function () { resetLists(); UI.toast(T('set_reloaded'), 3500); } }),
-        change
+      App.state.playlists.length ? el('div.set-hint', { text: T('set_pl_long') }) : null,
+      el('div.set-sec-t', { text: T('set_maint') }),
+      el('div.set-actions', { style: { marginTop: '0' } }, [
+        UI.button(T('set_reload_lists'), '⟳', { onSelect: function () { resetLists(); UI.toast(T('set_reloaded'), 3500); } })
       ])
     ]);
     var qr = el('div.set-qr', null, [
       el('div.set-qr-title', { text: T('set_qr_title') }),
-      UI.qr(Panel.siteUrl(), 260),
+      UI.qr(Panel.siteUrl(), 220),
       el('div.set-qr-t', { text: T('set_qr_text') }),
       el('div.set-qr-site', { text: Panel.siteLabel })
     ]);
-    return el('div.set-cols', null, [main, qr]);
+    return el('div', null, [hero, el('div.set-cols', null, [main, qr])]);
   }
-
   function buildPlayback() {
     var options = [{
       key: 'live_format', def: 'ts', label: T('set_opt_format'), desc: T('set_opt_format_desc'), note: T('set_opt_format_note'),
@@ -387,6 +508,7 @@
         pill.textContent = o.values[cur].t;
         if (o.onChange) o.onChange(o.values[cur].v);
         UI.toast(T('set_saved', { label: o.label, value: o.values[cur].t, note: o.note }), 3500);
+        updateSummaries();
       });
       box.appendChild(row);
     });
@@ -502,17 +624,12 @@
     if (!BUILDERS[id]) id = 'account';
     var focusInPanel = Nav.current && Nav.current.el && S.panel.contains(Nav.current.el);
     S.section = id;
-    SECTIONS.forEach(function (s) {
-      S.tabs[s.id].classList.toggle('selected', s.id === id);
-      if (s.id !== id) return;
-      // Comme Android : description de l'onglet, puis « OK : choisir ou modifier »
-      S.help.innerHTML = '';
-      S.help.appendChild(el('span', { text: T(s.help) }));
-      if (id !== 'terms') S.help.appendChild(el('span.ok', { text: T('set_ok_hint') }));
-    });
+    SECTIONS.forEach(function (s) { S.tabs[s.id].classList.toggle('selected', s.id === id); });
     S.accessEl = null; S.expiryEl = null;
     S.panel.innerHTML = '';
+    S.panel.scrollTop = 0;
     S.panel.appendChild(BUILDERS[id]());
+    updateSummaries();
     if (focusInPanel) Nav.focus(S.tabs[id]);
   }
 
@@ -520,17 +637,23 @@
     render: function (params, entry) {
       injectCss();
       var r = (entry && entry.restore) || {};
-      S = { section: r.section || params.section || 'account', tabs: {}, accessEl: null, expiryEl: null };
+      S = { section: r.section || params.section || 'account', tabs: {}, subs: {}, accessEl: null, expiryEl: null };
 
       var root = S.root = el('div.set-screen');
       root.appendChild(UI.header(T('set_title')));
       root.appendChild(window.LPRail('settings'));
       root.classList.add('lp-dark');
 
-      var bar = el('div.set-bar');
+      // Colonne des rubriques : nom + état actuel ; la rubrique s'affiche dès qu'elle reçoit le focus
+      var nav = el('div.set-nav', null, [el('div.set-nav-h', { text: T('set_title') })]);
       SECTIONS.forEach(function (s) {
-        var t = UI.tab(s.icon, T(s.label), null, false, function () { showSection(s.id); });
-        // La rubrique s'affiche dès que l'onglet reçoit le focus (pas besoin d'appuyer sur OK)
+        var sub = el('div.s');
+        var t = el('div.set-it.focusable', null, [
+          el('div.ic', { text: s.icon }),
+          el('div.tx', null, [el('div.t', { text: T(s.label) }), sub]),
+          el('div.chev', { text: '›' })
+        ]);
+        t.addEventListener('select', function () { showSection(s.id); });
         t._zone = {
           el: t, simple: true,
           rect: function () { return t.getBoundingClientRect(); },
@@ -539,20 +662,22 @@
           key: function (k) { if (k === 'enter') { t.dispatchEvent(new CustomEvent('select')); return true; } return false; },
           onFocus: function () { if (S && S.section !== s.id) showSection(s.id); }
         };
-        S.tabs[s.id] = t;
-        bar.appendChild(t);
+        S.tabs[s.id] = t; S.subs[s.id] = sub;
+        nav.appendChild(t);
       });
-      root.appendChild(bar);                // « Recharger les listes » est dans l'onglet Abonnement (comme Android)
+      root.appendChild(nav);
 
-      S.help = el('div.set-help');
-      root.appendChild(S.help);
       S.panel = el('div.panel.set-panel.vscroll');
       root.appendChild(S.panel);
+
+      function fk(k, txt) { return el('div', null, [el('b', { text: k }), document.createTextNode(txt)]); }
+      root.appendChild(el('div.set-foot-keys', null, [
+        fk('▲ ▼', T('set_f_nav')), fk('►', T('set_f_enter')), fk('OK', T('set_f_ok')), fk(T('set_k_back_key'), T('set_f_back'))
+      ]));
 
       showSection(S.section);
       return root;
     },
-
     firstFocus: function () { return S.tabs[S.section]; },
 
     saveState: function () { return { section: S.section }; },

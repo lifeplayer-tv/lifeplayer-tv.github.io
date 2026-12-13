@@ -456,6 +456,15 @@ var App = (function () {
   }
 
   /** Retire une playlist ; si c'était celle en cours, on passe à la suivante (ou à l'écran de connexion). */
+  /** Renomme une playlist enregistrée (vide = afficher son adresse) ; met à jour la playlist en cours si c'est elle. */
+  function renamePlaylist(pl, name) {
+    var v = String(name || '').trim().slice(0, 40);
+    function apply(x) { if (v) x.name = v; else delete x.name; }
+    for (var i = 0; i < state.playlists.length; i++) if (samePl(state.playlists[i], pl)) apply(state.playlists[i]);
+    if (state.source && samePl(state.source, pl)) { apply(state.source); U.store.set('source', state.source); }
+    savePlaylists();
+  }
+
   function removePlaylist(src) {
     state.playlists = state.playlists.filter(function (x) { return !samePl(x, src); });
     savePlaylists();
@@ -667,6 +676,6 @@ var App = (function () {
 
   return { register: register, go: go, back: back, home: home, exit: exitApp, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
-    removePlaylist: removePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
+    removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
     pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };
 })();
