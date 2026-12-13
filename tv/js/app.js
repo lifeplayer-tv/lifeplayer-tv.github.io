@@ -245,7 +245,12 @@ var App = (function () {
       if (hit && hit.data && hit.data.items && hit.data.items.length) {
         if (Date.now() - hit.at > CACHE_FRESH) {
           // Ancienne : on l'affiche et on la met à jour discrètement (elle reste si le fournisseur ne répond pas)
-          fromProvider().then(function (data) { if (state.catalogs[kind] === c && state.provider === prov) c.data = data; }, function () {});
+          fromProvider().then(function (data) {
+            if (state.catalogs[kind] !== c || state.provider !== prov || !data || !data.items || !data.items.length) return;
+            // La liste à jour remplace l'ancienne partout : écrans ouverts ensuite ET écran de liste affiché maintenant
+            c.data = data; c.promise = Promise.resolve(data);
+            refreshListScreen(kind);
+          }, function () {});
         }
         return hit.data;
       }
@@ -260,6 +265,19 @@ var App = (function () {
       c.loading = false; c.error = Net.friendly(e); delete state.catalogs[kind]; throw e;
     });
     return c.promise;
+  }
+
+  /** Réaffiche l'écran de liste en cours (même position) quand sa liste vient d'être mise à jour en arrière-plan. */
+  function refreshListScreen(kind) {
+    // Pas pendant une fenêtre ouverte (elle serait effacée) : la liste à jour servira à la prochaine ouverture
+    if (!cur || !cur.def || U.$('#overlay').children.length) return;
+    var n = cur.name, p = cur.params || {};
+    var uses = kind === 'live' ? (n === 'live' || n === 'guide' || n === 'replay')
+      : (n === 'vod' && (p.kind === 'series' ? 'series' : 'movie') === kind);
+    if (!uses) return;
+    var st = null;
+    try { st = cur.def.saveState ? cur.def.saveState() : null; } catch (e) {}
+    show({ name: n, params: p, restore: st });
   }
 
   /** force = « Recharger » : nouvelles listes demandées au fournisseur (sinon les listes gardées servent). */
