@@ -1,0 +1,16 @@
+{
+    "versionCode":  38,
+    "versionName":  "2.26",
+    "url":  "https://lifeplayertv.com/dl/v2.26/LifePlayer.apk",
+    "sha256":  "81590f42743b7e20f4bef3c7b0af098f61382448ffee7441a0a0bf915351f732",
+    "size":  46384295,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.26/LifePlayer-arm64.apk",
+    "sha256_arm64":  "2d42b2a3ba8fdb68747b2a11ae3e70deb0058d3e15a1ffd56f4cf8f0ddb8a24e",
+    "size_arm64":  59174557,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.26/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.26/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Au lancement d'un film ou d'un épisode, le bandeau « public visé » ne passe plus sous la barre du lecteur",
+                  "en":  "• When a movie or episode starts, the intended-audience banner no longer overlaps the player bar"
+              }
+}
