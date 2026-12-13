@@ -4514,6 +4514,18 @@ var App = (function () {
     I18N.init(function () {
       document.documentElement.lang = I18N.lang;
       var tag = U.$('#intro-tag'); if (tag) tag.textContent = T('app_intro_tag');
+    // Pourcentage de la barre de chargement, au rythme du remplissage (CSS : 1,3 s à partir de 2,1 s)
+    var bar = U.$('#intro .intro-bar');
+    if (bar) {
+      var pc = bar.querySelector('.intro-pct');
+      if (!pc) { pc = document.createElement('div'); pc.className = 'intro-pct'; bar.appendChild(pc); }
+      (function tick() {
+        var x = Math.max(0, Math.min(1, (Date.now() - introT0 - 2100) / 1300));
+        var e = x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+        pc.textContent = Math.round(e * 100) + '%';
+        if (introOn && x < 1) (window.requestAnimationFrame || function (f) { setTimeout(f, 40); })(tick);
+      })();
+    }
       scheduleIntroEnd();
       show({ name: Panel.locked() ? 'activation' : (state.source ? 'home' : 'setup') });
       panelLoop();

@@ -36,7 +36,7 @@ body { font-family: "SamsungOne", "Roboto", "Segoe UI", Arial, sans-serif; color
    le nom monte, les filets s'ouvrent depuis le téléviseur, puis la phrase et la barre. */
 #intro { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; overflow: hidden;
   /* Fond + halo violet figés dans une image : en dégradés CSS, la télé les recalculait à chaque image de l'animation (démarrage 8 s → ~1,5 s) */
-  background: #12081f url(../img/intro_bg.jpg) center / 1920px 1080px no-repeat; transition: opacity .6s ease; }
+  background: #000; transition: opacity .6s ease; }
 #intro.out { opacity: 0; }
 #intro .intro-glow { display: none !important; position: absolute; left: 50%; top: 360px; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; border-radius: 50%;
   background: radial-gradient(circle, rgba(155,79,232,.30) 0%, rgba(226,184,90,.10) 35%, transparent 68%);
@@ -65,14 +65,26 @@ body { font-family: "SamsungOne", "Roboto", "Segoe UI", Arial, sans-serif; color
   -webkit-clip-path: inset(0 44% 0 44%); clip-path: inset(0 44% 0 44%);
   -webkit-animation: introOpen .8s cubic-bezier(.22,1,.36,1) 1.7s forwards; animation: introOpen .8s cubic-bezier(.22,1,.36,1) 1.7s forwards; }
 #intro .intro-div img { width: 100%; height: 100%; display: block; }
-#intro .intro-tag { position: absolute; left: 0; right: 0; top: 818px; text-align: center; font-size: 34px; color: var(--muted); letter-spacing: 2px;
+#intro .intro-tag { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-size: 34px; color: var(--muted); letter-spacing: 2px;
   opacity: 0; -webkit-transform: translateY(24px); transform: translateY(24px);
   -webkit-animation: introUp .7s ease-out 2.05s forwards; animation: introUp .7s ease-out 2.05s forwards; }
-#intro .intro-bar { position: absolute; left: 50%; top: 910px; width: 480px; height: 8px; margin-left: -240px; border-radius: 4px;
-  background: rgba(255,255,255,.1); overflow: hidden; opacity: 0; -webkit-animation: introFade .4s ease-out 2.05s forwards; animation: introFade .4s ease-out 2.05s forwards; }
-#intro .intro-bar > div { width: 100%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--violet-light), var(--accent));
-  -webkit-transform-origin: 0 0; transform-origin: 0 0; -webkit-transform: scaleX(0); transform: scaleX(0);
-  -webkit-animation: introBar 1.3s ease-in-out 2.1s forwards; animation: introBar 1.3s ease-in-out 2.1s forwards; }
+/* Barre de chargement : contour or, remplissage rayé violet → or, pourcentage dans la case de droite (ajouté par app.js) */
+#intro .intro-bar { position: absolute; left: 50%; top: 880px; width: 760px; height: 66px; margin-left: -380px; border-radius: 33px; overflow: hidden;
+  background: linear-gradient(90deg, #9a6a1c, #f6d98d 55%, #e2b85a 80%, #b07a22);
+  opacity: 0; -webkit-animation: introFade .4s ease-out 2.05s forwards; animation: introFade .4s ease-out 2.05s forwards; }
+#intro .intro-bar:before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; right: 154px; border-radius: 29px 0 0 29px; background: #17110a; }
+#intro .intro-bar:after { content: ''; position: absolute; right: 4px; top: 4px; bottom: 4px; width: 150px; border-radius: 0 29px 29px 0;
+  background: linear-gradient(135deg, #f6d98d, #e2b85a 50%, #b07a22); }
+#intro .intro-bar > div { position: absolute; left: 13px; top: 11px; bottom: 11px; width: 584px; border-radius: 22px; z-index: 1;
+  background: repeating-linear-gradient(60deg, rgba(255,248,225,0) 0, rgba(255,248,225,0) 22px, rgba(255,248,225,.55) 22px, rgba(255,248,225,.55) 30px),
+    linear-gradient(90deg, #4a1f73, #8b5cc7 35%, #e2b85a 85%, #f6d98d);
+  -webkit-clip-path: inset(0 100% 0 0 round 22px); clip-path: inset(0 100% 0 0 round 22px);
+  -webkit-animation: introFill 1.3s ease-in-out 2.1s forwards; animation: introFill 1.3s ease-in-out 2.1s forwards; }
+#intro .intro-pct { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 150px; z-index: 2; display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
+  font-size: 34px; font-weight: 700; color: #1a0b2e; letter-spacing: 1px; }
+@-webkit-keyframes introFill { to { -webkit-clip-path: inset(0 0 0 0 round 22px); clip-path: inset(0 0 0 0 round 22px); } }
+@keyframes introFill { to { -webkit-clip-path: inset(0 0 0 0 round 22px); clip-path: inset(0 0 0 0 round 22px); } }
 @keyframes introRibbon { to { opacity: 1; -webkit-transform: scale(1); transform: scale(1); } }
 @keyframes introDraw { to { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); } }
 @keyframes introShine { to { background-position: 0 0; } }
