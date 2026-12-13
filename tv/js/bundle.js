@@ -6503,7 +6503,8 @@ var App = (function () {
     var q = 'SELECT ?p ?l ?d WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
       '{ VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } UNION ' +
       '{ VALUES ?ps { p:P2684 p:P3216 p:P3156 p:P3650 p:P1657 p:P2758 p:P1981 } ?f ?ps ?st . ?st pq:P7367 ?dv . ?dv rdfs:label ?d . FILTER(lang(?d) = "en") } } LIMIT 80';
-    return Net.json('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { direct: true, timeout: 8000 }).then(function (r) {
+    // Wikidata refuse l'identité « SMART-TV » des télés (erreur 429 « robot ») : l'en-tête Api-User-Agent la remplace
+    return Net.json('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q), { direct: true, timeout: 8000, headers: { 'Api-User-Agent': 'LifePlayer TV (https://lifeplayertv.com)' } }).then(function (r) {
       var rows = (r && r.results && r.results.bindings) || [], by = {}, fam = {};
       rows.forEach(function (b) {
         var f = b.d && warnFamily(b.d.value);
