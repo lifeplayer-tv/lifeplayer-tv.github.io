@@ -46,7 +46,10 @@
       col_pick_channel: 'Choisissez une chaîne pour voir son programme.',
       col_epg_loading: 'Chargement du programme…',
       col_epg_none: 'Programme indisponible pour cette chaîne',
-      col_live_badge: 'DIRECT'
+      col_live_badge: 'DIRECT',
+      col_all: 'Tout', col_live_now: '● En direct', col_film: 'Film', col_serie: 'Série',
+      col_nres_one: '1 résultat', col_nres: '{n} résultats', col_sec_mv: 'Films et séries',
+      col_f_ok: 'Ouvrir le clavier / regarder', col_f_rows: 'Passer d\'une rangée à l\'autre', col_f_long: 'Ajouter aux favoris', col_f_back: 'Revenir', col_f_long_key: 'OK long'
     },
     en: {
       col_fav_title: 'Favorites',
@@ -88,7 +91,10 @@
       col_pick_channel: 'Pick a channel to see its programme.',
       col_epg_loading: 'Loading programme guide…',
       col_epg_none: 'No programme guide for this channel',
-      col_live_badge: 'LIVE'
+      col_live_badge: 'LIVE',
+      col_all: 'All', col_live_now: '● Live', col_film: 'Movie', col_serie: 'Series',
+      col_nres_one: '1 result', col_nres: '{n} results', col_sec_mv: 'Movies and series',
+      col_f_ok: 'Open the keyboard / watch', col_f_rows: 'Move between rows', col_f_long: 'Add to favorites', col_f_back: 'Go back', col_f_long_key: 'Long OK'
     }
   });
 
@@ -159,7 +165,54 @@
       /* grille des films / séries : 6 colonnes comme Android */
       '#stage .col-search .poster { width: 266px; }',
       '#stage .col-search .poster .img { height: 398px; }',
-      '#stage .col-search .poster .title { height: 104px; padding-top: 20px; font-size: 24px; }'
+      '#stage .col-search .poster .title { height: 104px; padding-top: 20px; font-size: 24px; }',
+      /* ---- Recherche premium (maquette validée) : grande barre dorée, filtres en pastilles, résultats rangés par type ---- */
+      '.col-s2 .col-bg { background: radial-gradient(1200px 700px at 75% -10%, rgba(139,92,199,.20), transparent 60%), #0b0612; }',
+      '.col-s2 .srch-top { position: absolute; left: 150px; right: 50px; top: 136px; height: 104px; display: flex; align-items: center; }',
+      '.col-s2 .srch-top .col-input { flex: 1; width: auto; min-width: 0; height: 104px; font-size: 42px; font-weight: 700; padding-left: 112px; padding-right: 300px; border-radius: 28px; border: 2px solid rgba(226,184,90,.55); color: #f6eedd; ' +
+        'background: linear-gradient(120deg, #2a1745, #1a1029 60%, #24163a); }',
+      '.col-s2 .srch-top .col-input.focused { border-color: #e2b85a; box-shadow: 0 0 0 8px rgba(226,184,90,.10), 0 24px 60px rgba(0,0,0,.5); }',
+      '.col-s2 .srch-top .col-input::placeholder { color: #8f7fa3; font-weight: 500; font-size: 34px; }',
+      '.col-s2 .srch-mg { position: absolute; left: 26px; top: 23px; width: 58px; height: 58px; border-radius: 50%; pointer-events: none; ' +
+        'background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Ccircle cx=%2710%27 cy=%2710%27 r=%276%27 fill=%27none%27 stroke=%27%231a0f05%27 stroke-width=%272.4%27/%3E%3Cpath d=%27M14.5 14.5l5 5%27 stroke=%27%231a0f05%27 stroke-width=%272.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E") center / 30px no-repeat, radial-gradient(circle at 30% 30%, #f6d98d, #b07a22); }',
+      '.col-s2 .srch-n { position: absolute; right: 40px; top: 0; height: 104px; line-height: 104px; font-size: 24px; color: #b9a9c9; pointer-events: none; white-space: nowrap; }',
+      '.col-s2 .srch-top .btn { margin-left: 18px; }',
+      '.col-s2 .srch-top.has-clear .srch-n { right: 250px; }',
+      '.col-s2 .col-bar { top: 262px; height: 72px; left: 150px; }',
+      '.col-s2 .col-bar .tab { border-radius: 40px; padding: 10px 26px; background: #1a1029; border: 2px solid transparent; font-size: 26px; font-weight: 700; height: auto; }',
+      '.col-s2 .col-bar .tab > span:first-child { display: none; }',
+      '.col-s2 .col-bar .tab .count { margin-left: 14px; font-size: 21px; padding: 2px 12px; border-radius: 20px; background: #231536; color: #e2b85a; }',
+      '.col-s2 .col-bar .tab.selected { background: rgba(226,184,90,.10); border-color: rgba(226,184,90,.5); color: #e2b85a; }',
+      '.col-s2 .col-bar .tab.selected .count { background: #e2b85a; color: #1a0f05; }',
+      '.col-s2 .col-bar .tab.focused { background: #e2b85a; color: #1a0f05; border-color: #fff; }',
+      '.col-s2 .col-bar .tab.focused .count { background: #1a0f05; color: #e2b85a; }',
+      '.col-s2 .col-help { display: none; }',
+      '.col-s2 .col-content { top: 350px; bottom: 76px; left: 150px; right: 40px; }',
+      '.col-s2 .col-pv { height: 330px; }',
+      '.col-s2 .col-progwrap { top: 350px; }',
+      '.col-s2 .srch-st { font-size: 21px; letter-spacing: 3px; text-transform: uppercase; color: #e2b85a; font-weight: 800; margin: 6px 0 16px 4px; }',
+      '.col-s2 .srch-st span { color: #8f7fa3; letter-spacing: 0; text-transform: none; font-weight: 500; margin-left: 16px; font-size: 20px; }',
+      '.col-s2 .srch-row { display: flex; margin-bottom: 30px; }',
+      '.col-s2 .srch-ch { width: 324px; flex: 0 0 324px; height: 112px; margin-right: 22px; border-radius: 20px; background: #1a1029; display: flex; align-items: center; padding: 0 20px; border: 3px solid transparent; }',
+      '.col-s2 .srch-ch .lg { width: 70px; height: 70px; flex: 0 0 70px; border-radius: 16px; background: linear-gradient(135deg, #3b1a63, #231536); margin-right: 18px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #e2b85a; font-size: 22px; overflow: hidden; }',
+      '.col-s2 .srch-ch .lg img { max-width: 62px; max-height: 62px; }',
+      '.col-s2 .srch-ch .tx { flex: 1; min-width: 0; }',
+      '.col-s2 .srch-ch .t { font-size: 24px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.col-s2 .srch-ch .s { font-size: 18px; color: #8f7fa3; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.col-s2 .srch-ch .s b { color: #5ee39b; font-weight: 600; }',
+      '.col-s2 .srch-ch.focused { border-color: #e2b85a; background: linear-gradient(90deg, rgba(226,184,90,.20), rgba(226,184,90,.05)); box-shadow: 0 0 0 6px rgba(226,184,90,.12), 0 18px 40px rgba(0,0,0,.45); -webkit-transform: scale(1.04); transform: scale(1.04); }',
+      '.col-s2 .srch-pt { width: 222px; flex: 0 0 222px; margin-right: 24px; }',
+      '.col-s2 .srch-pt .im { height: 318px; border-radius: 18px; position: relative; overflow: hidden; border: 3px solid transparent; background: linear-gradient(160deg, #3b1a63, #140a22) center / cover no-repeat; display: flex; align-items: center; justify-content: center; font-size: 54px; font-weight: 800; color: rgba(226,184,90,.5); }',
+      '.col-s2 .srch-pt .rt { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.65); border: 1px solid #e2b85a; color: #e2b85a; font-size: 17px; font-weight: 800; padding: 2px 9px; border-radius: 8px; }',
+      '.col-s2 .srch-pt .fv { position: absolute; top: 10px; left: 10px; color: #e2b85a; font-size: 26px; text-shadow: 0 2px 6px #000; }',
+      '.col-s2 .srch-pt .t { font-size: 22px; font-weight: 700; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.col-s2 .srch-pt .s { font-size: 18px; color: #8f7fa3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }',
+      '.col-s2 .srch-pt.focused .im { border-color: #e2b85a; box-shadow: 0 0 0 6px rgba(226,184,90,.14), 0 20px 44px rgba(0,0,0,.55); }',
+      '.col-s2 .srch-pt.focused { -webkit-transform: scale(1.05); transform: scale(1.05); }',
+      '.col-s2 mark { background: none; color: #e2b85a; }',
+      '.col-s2 .srch-foot { position: absolute; left: 120px; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; padding-left: 46px; border-top: 1px solid rgba(226,184,90,.14); background: #08040e; font-size: 21px; color: #b9a9c9; }',
+      '.col-s2 .srch-foot > div { margin-right: 44px; white-space: nowrap; }',
+      '.col-s2 .srch-foot b { display: inline-block; padding: 3px 12px; border-radius: 8px; background: #231536; color: #f6eedd; margin-right: 10px; font-size: 19px; }'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -250,7 +303,22 @@
 
     function itemsFor(kind, data) { return isFav ? favItems(data) : results(kind, data); }
 
+    function totalCount() {
+      var n = 0, capped = false;
+      for (var i = 0; i < KINDS.length; i++) {
+        var d = loaded(KINDS[i].kind);
+        if (!d) return null;
+        var r = results(KINDS[i].kind, d); n += r.length; if (r.capped) capped = true;
+      }
+      return { n: n, capped: capped };
+    }
+
     function updateCounts() {
+      if (!isFav) {
+        var all = S.tabs.all && S.tabs.all.querySelector('.count'), tc = queryOk() ? totalCount() : null;
+        if (all) all.textContent = !queryOk() ? '–' : tc ? (tc.capped ? tc.n + '+' : String(tc.n)) : '…';
+        if (S.countEl) S.countEl.textContent = !queryOk() ? '' : tc ? (tc.n === 1 ? T('col_nres_one') : T('col_nres', { n: (tc.capped ? tc.n + '+' : tc.n) })) : '';
+      }
       KINDS.forEach(function (k) {
         var tab = S.tabs[k.kind], span = tab && tab.querySelector('.count');
         if (!span) return;
@@ -314,7 +382,9 @@
     }
 
     /* ---------------- Recherche de chaînes : aperçu et programme (comme l'écran Direct) */
-    var PV_PAGE = { x: 150 + 784, y: 300, w: 946, h: 400 };   // position de l'aperçu à l'écran
+    var PV_PAGE = isFav ? { x: 150 + 784, y: 300, w: 946, h: 400 } : { x: 150 + 784, y: 350, w: 946, h: 330 };   // position de l'aperçu à l'écran
+    var LIST_H = isFav ? CONTENT_H - 24 : 640;
+    var TABS = isFav ? KINDS : [{ kind: 'all', icon: '', label: 'col_all' }].concat(KINDS);
 
     function setPv(text) {
       if (!S.pvState) return;
@@ -403,6 +473,7 @@
       if (!S.clearBtn) return;
       var show = !!S.query;
       S.clearBtn.style.display = show ? '' : 'none';
+      if (S.top) S.top.classList.toggle('has-clear', show);
       S.clearBtn.classList.toggle('focusable', show);
     }
 
@@ -425,6 +496,7 @@
         return;
       }
 
+      if (S.kind === 'all') { renderAll(hadFocus, tok); return; }
       var kind = S.kind, data = loaded(kind);
       if (!data) {
         updateHelp();
@@ -462,7 +534,7 @@
         var lw = el('div.panel.col-listwrap.col-split');
         content.appendChild(lw);
         S.list = new UI.VList({
-          height: CONTENT_H - 24, rowH: 104, items: items, index: idx,
+          height: LIST_H, rowH: 104, items: items, index: idx,
           idOf: function (c) { return c.id; },
           render: function (it, i, st) { return UI.channelRow(it, i, st, { fav: App.isFav(it) }); },
           onFocus: function (it) { channelFocused(it); },
@@ -490,7 +562,7 @@
       }
       {
         S.list = new UI.VGrid({
-          width: 1740, height: CONTENT_H - 24, cols: 6, cellW: 290, cellH: 540, items: items,   // 6 colonnes comme Android
+          width: 1740, height: LIST_H, cols: 6, cellW: 290, cellH: 540, items: items,   // 6 colonnes comme Android
           render: function (it, i, st) { return UI.poster(it, st, App.isFav(it)); },
           onSelect: function (it) { App.go('sheet', { item: it }); },
           onLong: onLong,
@@ -503,13 +575,95 @@
       if (hadFocus) Nav.focus(items.length ? S.list : S.tabs[kind]);
     }
 
+    /** Titre avec les lettres trouvées en or. */
+    function hl(name) {
+      var title = U.splitTitle(name).title || name || '', q = String(S.query).trim();
+      var i = title.toLowerCase().indexOf(q.toLowerCase());
+      if (!q || i < 0) return [document.createTextNode(title)];
+      return [document.createTextNode(title.slice(0, i)), el('mark', { text: title.slice(i, i + q.length) }), document.createTextNode(title.slice(i + q.length))];
+    }
+
+    /** Les titres qui commencent par le mot cherché d'abord. */
+    function ranked(list) {
+      var q = norm(S.query).trim(), a = [], b = [];
+      list.forEach(function (it) { (norm(U.splitTitle(it.name).title).indexOf(q) === 0 ? a : b).push(it); });
+      return a.concat(b);
+    }
+
+    /** Onglet « Tout » : chaînes en cartes, puis films et séries en affiches. */
+    function renderAll(hadFocus, tok) {
+      var content = S.content, missing = null;
+      for (var i = 0; i < KINDS.length; i++) if (!loaded(KINDS[i].kind)) { missing = KINDS[i].kind; break; }
+      if (missing) {
+        updateHelp();
+        if (!App.state.provider) { content.appendChild(UI.message(T('col_no_source'))); return; }
+        content.appendChild(window.LPLoader(T('loading'), 'search'));
+        var p;
+        try { p = App.catalog(missing); } catch (e) { p = Promise.reject(e); }
+        p.then(function () {
+          if (tok !== S.token || !connected()) return;
+          updateCounts(); renderContent();
+        }, function (e) {
+          if (tok !== S.token || !connected()) return;
+          content.innerHTML = '';
+          content.appendChild(UI.message(Net.friendly(e), 'danger'));
+        });
+        return;
+      }
+      var live = ranked(results('live', loaded('live'))), mov = results('movie', loaded('movie')), ser = results('series', loaded('series'));
+      var vod = ranked(mov.concat(ser));
+      updateCounts();
+      if (!live.length && !vod.length) { content.appendChild(emptyFn()); if (hadFocus) Nav.focus(S.tabs.all); return; }
+      var box = el('div');
+      var first = null;
+      function sec(label, n) { return el('div.srch-st', null, [document.createTextNode(label), el('span', { text: n === 1 ? T('col_nres_one') : T('col_nres', { n: n }) })]); }
+      if (live.length) {
+        var lcat = prep('live', loaded('live')).cats, row = el('div.srch-row');
+        live.slice(0, 5).forEach(function (ch, i) {
+          var t = U.splitTitle(ch.name).title || '?';
+          var card = el('div.srch-ch.focusable', null, [
+            el('div.lg', null, [ch.logo ? el('img', { src: ch.logo, onerror: function () { this.remove(); } }) : t.slice(0, 2).toUpperCase()]),
+            el('div.tx', null, [el('div.t', null, hl(ch.name)), el('div.s', null, [el('b', { text: T('col_live_now') }), document.createTextNode(lcat[ch.cat] ? ' · ' + lcat[ch.cat] : '')])])
+          ]);
+          card.addEventListener('select', function () {
+            App.go('playback', { list: live.map(function (c) { return { title: U.splitTitle(c.name).title, url: c.url, logo: c.logo, item: c }; }), index: i, live: true });
+          });
+          card.addEventListener('longselect', function () { App.toggleFav(ch); UI.toast(App.isFav(ch) ? '★' : '☆', 1200); });
+          row.appendChild(card);
+          if (!first) first = card;
+        });
+        box.appendChild(sec(T('col_live'), live.length));
+        box.appendChild(row);
+      }
+      if (vod.length) {
+        var prow = el('div.srch-row'), mc = prep('movie', loaded('movie')).cats, sc = prep('series', loaded('series')).cats;
+        vod.slice(0, 7).forEach(function (it) {
+          var fav = el('span.fv', { text: App.isFav(it) ? '♥' : '' });
+          var im = el('div.im', it.logo ? { style: { backgroundImage: 'url("' + it.logo.replace(/"/g, '%22') + '"), linear-gradient(160deg, #3b1a63, #140a22)' } } : { text: (U.splitTitle(it.name).title || '?').slice(0, 2).toUpperCase() }, [
+            it.rating && Number(it.rating) > 0 ? el('span.rt', { text: '★ ' + Math.round(Number(it.rating)) }) : null, fav
+          ]);
+          var cat = (it.kind === 'series' ? sc : mc)[it.cat];
+          var card = el('div.srch-pt.focusable', null, [im, el('div.t', null, hl(it.name)),
+            el('div.s', { text: T(it.kind === 'series' ? 'col_serie' : 'col_film') + (cat ? ' · ' + cat : '') })]);
+          card.addEventListener('select', function () { App.go('sheet', { item: it }); });
+          card.addEventListener('longselect', function () { App.toggleFav(it); fav.textContent = App.isFav(it) ? '♥' : ''; });
+          prow.appendChild(card);
+          if (!first) first = card;
+        });
+        box.appendChild(sec(T('col_sec_mv'), vod.length));
+        box.appendChild(prow);
+      }
+      content.appendChild(box);
+      if (hadFocus && first) Nav.focus(first._zone || first);
+    }
+
     function selectKind(kind) {
       if (kind === S.kind) {
         if (S.list && S.items.length) Nav.focus(S.list);   // OK sur l'onglet déjà choisi : aller au contenu
         return;
       }
       S.kind = kind;
-      KINDS.forEach(function (k) { S.tabs[k.kind].classList.toggle('selected', k.kind === kind); });
+      TABS.forEach(function (k) { S.tabs[k.kind].classList.toggle('selected', k.kind === kind); });
       S.restoreIndex = 0;
       renderContent();
     }
@@ -542,9 +696,9 @@
       render: function (params, entry) {
         injectCss();
         var r = (entry && entry.restore) || {};
-        S = { kind: r.kind || params.kind || 'live', query: r.query || '', restoreIndex: r.index || 0, focusList: !!r.focusList,
+        S = { kind: r.kind || params.kind || (isFav ? 'live' : 'all'), query: r.query || '', restoreIndex: r.index || 0, focusList: !!r.focusList,
           results: {}, items: [], list: null, tabs: {}, timer: null, token: null, input: null };
-        if (!(S.kind === 'live' || S.kind === 'movie' || S.kind === 'series')) S.kind = 'live';
+        if (!(S.kind === 'live' || S.kind === 'movie' || S.kind === 'series' || (!isFav && S.kind === 'all'))) S.kind = isFav ? 'live' : 'all';
 
         var root = S.root = el('div.col-screen');
         // Fond dans un calque à part, percé à l'endroit de l'aperçu (sinon la vidéo de la télé est cachée).
@@ -555,9 +709,10 @@
         root.appendChild(UI.header(T(isFav ? 'col_fav_title' : 'col_search_title')));
         root.appendChild(window.LPRail(isFav ? 'favorites' : 'search'));
         root.classList.add('lp-dark');
+        if (!isFav) root.classList.add('col-s2');
 
         var bar = el('div.col-bar');
-        KINDS.forEach(function (k) {
+        TABS.forEach(function (k) {
           var t = UI.tab(k.icon, T(k.label), '…', k.kind === S.kind, function () { selectKind(k.kind); });
           S.tabs[k.kind] = t;
           bar.appendChild(t);
@@ -579,17 +734,24 @@
             clearTimeout(S.timer);
             if (connected()) setQuery(input.value);
           });
-          bar.appendChild(input);
+          var top = S.top = el('div.srch-top', null, [input, el('div.srch-mg')]);
+          S.countEl = el('div.srch-n');
+          top.appendChild(S.countEl);
           S.clearBtn = UI.button(T('col_erase'), '✕', { onSelect: function () {
             clearTimeout(S.timer);
             input.value = '';
             setQuery('');
             Nav.focus(input);
           } });
-          bar.appendChild(S.clearBtn);
+          top.appendChild(S.clearBtn);
+          root.appendChild(top);
           updateClear();
         }
         root.appendChild(bar);
+        if (!isFav) {
+          var fk = function (k, txt) { return el('div', null, [el('b', { text: k }), document.createTextNode(txt)]); };
+          root.appendChild(el('div.srch-foot', null, [fk('OK', T('col_f_ok')), fk('▲ ▼', T('col_f_rows')), fk(T('col_f_long_key'), T('col_f_long')), fk(T('set_k_back_key'), T('col_f_back'))]));
+        }
 
         S.help = el('div.col-help');
         root.appendChild(S.help);
