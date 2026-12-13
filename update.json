@@ -1,16 +1,16 @@
 {
-    "versionCode":  39,
-    "versionName":  "2.27",
-    "url":  "https://lifeplayertv.com/dl/v2.27/LifePlayer.apk",
-    "sha256":  "406781277511ddf112b6173517b13265f7974a66efb3386dc8283055d58ee6d4",
-    "size":  46386483,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.27/LifePlayer-arm64.apk",
-    "sha256_arm64":  "814cfc69b271fd33426a572ddd5269c502be31dbd90ba2a81b510dd1d4bb034c",
-    "size_arm64":  59176745,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.27/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.27/LifePlayer-arm64.apk",
+    "versionCode":  40,
+    "versionName":  "2.28",
+    "url":  "https://lifeplayertv.com/dl/v2.28/LifePlayer.apk",
+    "sha256":  "54ecfa6efa53648426cee8d8773f62416a2ca1df71c764ff1d7f6e9eb5aad878",
+    "size":  46432635,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.28/LifePlayer-arm64.apk",
+    "sha256_arm64":  "385839216d1eca6aa078cfd13df6ed20f65cd6baa75fb69f9b5b2a187f4282e7",
+    "size_arm64":  59222897,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.28/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.28/LifePlayer-arm64.apk",
     "notes":  {
-                  "fr":  "• Public visé trouvé pour beaucoup plus de films et séries (classifications officielles via TMDB)\n• Nouveau réglage « Taille de l'image » : image entière, plein écran ou étirée\n• Nouvel écran de démarrage sur fond noir avec barre de chargement",
-                  "en":  "• Intended audience found for many more movies and series (official ratings via TMDB)\n• New « Picture size » setting: fit, fill screen or stretched\n• New startup screen on a black background with a loading bar"
+                  "fr":  "• Réglages repensés : rubriques à gauche avec leur état, carte d\u0027accès, playlists à renommer ou supprimer par appui long\n• Recherche premium : résultats rangés par type (chaînes, films et séries), filtres Tout / Chaînes / Films / Séries, lettres trouvées en or",
+                  "en":  "• Redesigned settings: sections on the left with their status, access card, rename or delete a playlist with a long press\n• Premium search: results grouped by type (channels, movies and series), All / Channels / Movies / Series filters, matching letters in gold"
               }
 }
