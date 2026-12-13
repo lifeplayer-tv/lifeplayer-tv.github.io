@@ -625,11 +625,15 @@ var App = (function () {
     if (bar) {
       var pc = bar.querySelector('.intro-pct');
       if (!pc) { pc = document.createElement('div'); pc.className = 'intro-pct'; bar.appendChild(pc); }
+      // lu sur le remplissage lui-même (clip-path animé « inset(0 X% 0 0) ») pour que le chiffre suive exactement la barre
+      var fill = bar.firstElementChild;
       (function tick() {
-        var x = Math.max(0, Math.min(1, (Date.now() - introT0 - 2100) / 1300));
-        var e = x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
-        pc.textContent = Math.round(e * 100) + '%';
-        if (introOn && x < 1) (window.requestAnimationFrame || function (f) { setTimeout(f, 40); })(tick);
+        var cp = '', m = null;
+        try { var cs = getComputedStyle(fill); cp = cs.clipPath || cs.webkitClipPath || ''; } catch (e) {}
+        m = /inset\(\s*[\d.]+px\s+([\d.]+)%/.exec(cp);
+        var pct = m ? 100 - parseFloat(m[1]) : (/inset\(\s*0(px)?\s+0(px)?/.test(cp) ? 100 : 0);
+        pc.textContent = Math.round(pct) + '%';
+        if (introOn && pct < 100) (window.requestAnimationFrame || function (f) { setTimeout(f, 40); })(tick);
       })();
     }
       scheduleIntroEnd();
