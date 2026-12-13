@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.25';
+window.LP_APP_VERSION = '2.26';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -6920,7 +6920,9 @@ var App = (function () {
       '.pb-spin .ring { width:110px; height:110px; border-radius:50%; border:10px solid rgba(226,184,90,.2); border-top-color:var(--accent); animation:pbspin 1s linear infinite; }',
       '.pb-spin .txt { font-size:30px; font-weight:700; text-shadow:0 2px 8px #000; }',
       /* public visé au début d'un film / épisode (façon Netflix) */
-      '.pb-aud { position:absolute; left:0; top:28px; display:flex; align-items:center; gap:22px; padding:16px 160px 16px 64px; background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 60%,transparent); transition:opacity .9s; z-index:5; }',
+      '.pb-aud { position:absolute; left:0; top:28px; display:flex; align-items:center; gap:22px; padding:16px 160px 16px 64px; background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 60%,transparent); transition:opacity .9s, top .4s; z-index:5; }',
+      // Barre du haut du lecteur affichée (« Life Player », heure) : le bandeau passe juste en dessous
+      '.pb.pb-topon .pb-aud { top:130px; }',
       '.pb-aud.off { opacity:0; }',
       '.pb-aud .bar { width:8px; height:78px; border-radius:2px; }',
       '.pb-aud .age { font-size:44px; font-weight:800; color:#fff; line-height:1.1; }',
@@ -7312,7 +7314,7 @@ var App = (function () {
   function showOsd() {
     if (S.menu) return;
     S.osd.classList.remove('off');
-    if (S.top) S.top.classList.remove('off');
+    if (S.top) { S.top.classList.remove('off'); if (S.root) S.root.classList.add('pb-topon'); }
     refreshOsd();
     clearInterval(S.secTimer);
     var s0 = S;
@@ -7328,6 +7330,7 @@ var App = (function () {
     clearTimeout(S.hideTimer);
     S.osd.classList.add('off');
     if (S.top) S.top.classList.add('off');
+    if (S.root) S.root.classList.remove('pb-topon');
   }
 
   function refreshOsd() {
