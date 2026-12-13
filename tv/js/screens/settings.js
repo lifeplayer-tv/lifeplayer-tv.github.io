@@ -54,7 +54,7 @@
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
       set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste',
-      set_version: 'Version',
+      set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé',
       set_keys: 'Télécommande',
       set_k_ok: 'Ouvrir, valider',
@@ -120,7 +120,7 @@
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
       set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond',
-      set_version: 'Version',
+      set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model',
       set_keys: 'Remote control',
       set_k_ok: 'Open, confirm',
@@ -139,7 +139,16 @@
     }
   });
 
-  var VERSION = 'Life Player Samsung 1.0';
+  /** Version réellement en service : numéro du paquet installé + date de l'interface chargée depuis lifeplayertv.com/tv
+      (ou « installée » si la télé a démarré sur sa copie locale). */
+  function appVersion() {
+    var pkg = '';
+    try { pkg = tizen.application.getCurrentApplication().appInfo.version; } catch (e) { pkg = ''; }
+    var src = String(window.LP_SOURCE || ''), v = src.indexOf('remote ') === 0 ? src.slice(7) : '';
+    var m = v.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/);
+    var ui = m ? T('set_ui_online', { v: m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] }) : T('set_ui_local');
+    return 'Life Player Samsung ' + (pkg || '1.1') + '  ·  ' + ui;
+  }
   var SECTIONS = [
     { id: 'account', icon: '👤', label: 'set_tab_account', help: 'set_help_account' },
     { id: 'playback', icon: '▶', label: 'set_tab_playback', help: 'set_help_playback' },
@@ -411,7 +420,7 @@
 
     var info = el('div.set-main', null, [
       el('div.set-about-head', null, [el('img', { src: 'img/logo_mark.png', alt: '' }), el('img.set-about-word', { src: 'img/logo_word.png', alt: 'Life Player' })]),
-      line(T('set_version'), VERSION).row,
+      line(T('set_version'), appVersion()).row,
       line(T('set_mac'), Panel.mac, 'mono').row,
       model ? line(T('set_model'), model).row : null
     ]);

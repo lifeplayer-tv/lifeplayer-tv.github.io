@@ -8,7 +8,8 @@ var Panel = (function () {
     site: 'https://lifeplayertv.com',
     mirror: 'https://lifeplayer-tv.github.io'   // secours (même contenu) si le serveur ne répond pas
   };
-  var VERSION = 'Life Player Samsung 1.0';
+  var VERSION = 'Life Player Samsung';
+  try { VERSION += ' ' + tizen.application.getCurrentApplication().appInfo.version; } catch (e) {}
 
   function deviceSeed() {
     try { if (typeof webapis !== 'undefined' && webapis.productinfo) return 'tizen:' + webapis.productinfo.getDuid(); } catch (e) {}
