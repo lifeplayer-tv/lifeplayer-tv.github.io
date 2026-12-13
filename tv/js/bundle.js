@@ -6513,13 +6513,28 @@ var App = (function () {
         if (!p || !l.value) return;
         (by[p] = by[p] || [])[l['xml:lang'] === 'fr' ? 'unshift' : 'push'](l.value);
       });
-      var out = -1, props = ['P2758', 'P1981', 'P1657'];
-      for (var i = 0; i < props.length && out < 0; i++) (by[props[i]] || []).some(function (v) { var n = ageYears(v); if (n != null) { out = n; return true; } return false; });
-      var res = { years: out, warn: WARN_ORDER.filter(function (w) { return fam[w]; }) };
+      var ages = [];
+      ['P2758', 'P1981', 'P1657'].forEach(function (p) {
+        (by[p] || []).some(function (v) { var n = ageYears(v); if (n != null) { ages.push(n); return true; } return false; });
+      });
+      var warn = WARN_ORDER.filter(function (w) { return fam[w]; });
+      var out = ages.length ? ages[0] : -1;
+      // « Tous publics » et des avertissements (violence…) se contredisent : on prend l'âge le plus strict trouvé
+      if (out === 0 && warn.length) out = Math.max.apply(null, ages);
+      var res = { years: out, warn: out === 0 ? [] : warn };
       AGE_CACHE[key] = res; AGE_KEYS.push(key);
       if (AGE_KEYS.length > 300) delete AGE_CACHE[AGE_KEYS.shift()];
       return res;
     });
+  }
+
+  /** Ajoute à la fiche l'âge et les avertissements trouvés sur Wikidata. L'âge du fournisseur reste, sauf s'il manque
+      ou s'il dit « tous publics » alors que Wikidata signale des avertissements. Jamais « tous publics » + avertissements. */
+  function mergeAudience(d, res) {
+    var pa = ageYears(d.age);
+    if (res.years >= 0 && (pa == null || (pa === 0 && res.years > 0 && res.warn.length))) d.age = res.years === 0 ? 'TP' : String(res.years);
+    d.warnings = ageYears(d.age) === 0 ? [] : res.warn;
+    d.audDone = true;
   }
 
   // Public visé d'un film ou d'une série, pour le bandeau du début de lecture (playback.js) : { age, warn }
@@ -6529,9 +6544,8 @@ var App = (function () {
       var ag = ageYears(d.age);
       if (d.audDone || !/^\d+$/.test(String(d.tmdb || '')) || !(+d.tmdb > 0)) return { age: ag, warn: d.warnings || [] };
       return lookupAge(d.tmdb, item.kind === 'series').then(function (res) {
-        d.audDone = true; d.warnings = res.warn;
-        if (ag == null && res.years >= 0) { d.age = res.years === 0 ? 'TP' : String(res.years); ag = res.years; }
-        return { age: ag, warn: res.warn };
+        mergeAudience(d, res); ag = ageYears(d.age);
+        return { age: ag, warn: d.warnings };
       }, function () { return { age: ag, warn: d.warnings || [] }; });
     });
   }
@@ -6580,11 +6594,12 @@ var App = (function () {
       var s0 = S, chips = S.chips, hasR = !!r;
       lookupAge(d.tmdb, it.kind === 'series').then(function (res) {
         if (S !== s0 || S.left) return;
-        d.audDone = true;   // gardé dans la fiche : affiché directement la prochaine fois
-        d.warnings = res.warn;
-        if (ag == null && res.years >= 0) {
-          d.age = res.years === 0 ? 'TP' : String(res.years);
-          chips.insertBefore(ageChip(res.years), hasR ? chips.children[1] || null : chips.firstChild);
+        mergeAudience(d, res);   // d.audDone : gardé dans la fiche, affiché directement la prochaine fois
+        var na = ageYears(d.age);
+        if (na != null && na !== ag) {
+          var old = chips.querySelector('.age');
+          if (old) old.parentNode.removeChild(old);
+          chips.insertBefore(ageChip(na), hasR ? chips.children[1] || null : chips.firstChild);
         }
         showAudience();
       }, function () {});
@@ -6898,7 +6913,7 @@ var App = (function () {
       '.pb-spin .ring { width:110px; height:110px; border-radius:50%; border:10px solid rgba(226,184,90,.2); border-top-color:var(--accent); animation:pbspin 1s linear infinite; }',
       '.pb-spin .txt { font-size:30px; font-weight:700; text-shadow:0 2px 8px #000; }',
       /* public visé au début d'un film / épisode (façon Netflix) */
-      '.pb-aud { position:absolute; left:0; top:150px; display:flex; align-items:center; gap:22px; padding:16px 160px 16px 64px; background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 60%,transparent); transition:opacity .9s; z-index:5; }',
+      '.pb-aud { position:absolute; left:0; top:28px; display:flex; align-items:center; gap:22px; padding:16px 160px 16px 64px; background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 60%,transparent); transition:opacity .9s; z-index:5; }',
       '.pb-aud.off { opacity:0; }',
       '.pb-aud .bar { width:8px; height:78px; border-radius:2px; }',
       '.pb-aud .age { font-size:44px; font-weight:800; color:#fff; line-height:1.1; }',
