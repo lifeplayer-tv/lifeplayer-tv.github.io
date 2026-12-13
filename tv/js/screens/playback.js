@@ -38,7 +38,7 @@
       pb_chl_title: 'Chaînes', pb_chl_help: '▲▼ parcourir · CH page suivante · OK regarder · Retour fermer', pb_chl_now: 'EN COURS', pb_left: 'reste {n} min',
       pb_days: 'Dimanche|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi', pb_months: 'janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc.',
       pb_fav: 'Favori', pb_replay: 'Replay', pb_bitrate: 'Débit {n} Mb/s', pb_restart: 'Recommencer',
-      pb_fmt_fit: 'Image entière', pb_fmt_full: 'Plein écran', pb_fmt_now: 'Format : {t}', pb_sleep: 'Veille', pb_sleep_end: 'Fin de l\'épisode',
+      pb_fmt_fit: 'Image entière', pb_fmt_zoom: 'Plein écran', pb_fmt_stretch: 'Étirée', pb_fmt_now: 'Format : {t}', pb_sleep: 'Veille', pb_sleep_end: 'Fin de l\'épisode',
       pb_sleep_now: 'Veille : {t}', pb_sleep_off: 'Veille désactivée', pb_episodes: 'Épisodes', pb_next_btn: 'Suivant',
       pb_ep_of: 'Épisode {i} / {n}', pb_remaining: 'Reste {t}',
       pb_ep_pos: '{i} / {n}',
@@ -81,7 +81,7 @@
       pb_chl_title: 'Channels', pb_chl_help: '▲▼ browse · CH next page · OK watch · Back close', pb_chl_now: 'NOW', pb_left: '{n} min left',
       pb_days: 'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday', pb_months: 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
       pb_fav: 'Favorite', pb_replay: 'Catch-up', pb_bitrate: 'Bitrate {n} Mb/s', pb_restart: 'Restart',
-      pb_fmt_fit: 'Fit', pb_fmt_full: 'Full screen', pb_fmt_now: 'Format: {t}', pb_sleep: 'Sleep', pb_sleep_end: 'End of episode',
+      pb_fmt_fit: 'Fit', pb_fmt_zoom: 'Fill screen', pb_fmt_stretch: 'Stretched', pb_fmt_now: 'Format: {t}', pb_sleep: 'Sleep', pb_sleep_end: 'End of episode',
       pb_sleep_now: 'Sleep: {t}', pb_sleep_off: 'Sleep timer off', pb_episodes: 'Episodes', pb_next_btn: 'Next',
       pb_ep_of: 'Episode {i} / {n}', pb_remaining: '{t} left',
       pb_ep_pos: '{i} / {n}',
@@ -781,7 +781,9 @@
   }
 
   /* ---------- Films / séries : barre épurée en violet sombre, 10 options */
-  var FORMATS = ['fit', 'full'];
+  var FORMATS = ['fit', 'zoom', 'stretch'];   // taille de l'image ; la valeur de départ vient des Réglages (pic_size)
+  var FMT_KEYS = { fit: 'pb_fmt_fit', zoom: 'pb_fmt_zoom', stretch: 'pb_fmt_stretch' };
+  function savedFormat() { var i = FORMATS.indexOf(U.store.get('pic_size', 'fit')); return i < 0 ? 0 : i; }
   var SLEEPS = [0, 30, 60, 120, -1];   // minutes ; -1 = fin de l'épisode
 
   function buildVod(root) {
@@ -816,7 +818,7 @@
     ]);
     S.badge = el('div.badge-center.hidden', { text: '❚❚' });
     S.seekEl = el('div.pb-seek.hidden');
-    S.fmt = 0; S.sleep = 0; S.sleepAt = 0; S.btnIdx = -1;
+    S.fmt = savedFormat(); Player.setFormat(FORMATS[S.fmt]); S.sleep = 0; S.sleepAt = 0; S.btnIdx = -1;
     root.appendChild(S.top);
     root.appendChild(S.osd);
     root.appendChild(S.badge);
@@ -841,7 +843,7 @@
   /** Les boutons : [id, icône, libellé] ; Épisodes et Suivant seulement pour les séries. */
   function vodButtons() {
     var b = [['back', VICON.back, ''], ['play', VICON[Player.state === 'paused' ? 'play' : 'pause'], ''], ['fwd', VICON.fwd, ''], ['sp', '', ''],
-      ['audio', VICON.audio, T('pb_audio')], ['subs', VICON.subs, T('pb_subtitles')], ['format', VICON.format, T(S.fmt ? 'pb_fmt_full' : 'pb_fmt_fit')],
+      ['audio', VICON.audio, T('pb_audio')], ['subs', VICON.subs, T('pb_subtitles')], ['format', VICON.format, T(FMT_KEYS[FORMATS[S.fmt]])],
       ['sleep', VICON.sleep, S.sleep ? sleepName(S.sleep) : T('pb_sleep')]];
     if (S.list.length > 1) b.push(['episodes', VICON.episodes, T('pb_episodes')]);
     // « Épisode suivant » : affiché au-dessus de la progression, atteint avec ▶ après la dernière option
@@ -946,7 +948,7 @@
     else if (id === 'fwd') seek(30000);
     else if (id === 'restart') { Player.seekBy(-(S.pos || 0) - 1000); S.pos = 0; showOsd(); }
     else if (id === 'audio' || id === 'subs') { S.btnIdx = -1; openMenu(); return; }
-    else if (id === 'format') { S.fmt = (S.fmt + 1) % FORMATS.length; Player.setFormat(FORMATS[S.fmt]); UI.toast(T('pb_fmt_now', { t: T(S.fmt ? 'pb_fmt_full' : 'pb_fmt_fit') }), 2000); }
+    else if (id === 'format') { S.fmt = (S.fmt + 1) % FORMATS.length; Player.setFormat(FORMATS[S.fmt]); UI.toast(T('pb_fmt_now', { t: T(FMT_KEYS[FORMATS[S.fmt]]) }), 2000); }
     else if (id === 'sleep') setSleep();
     else if (id === 'episodes') { S.btnIdx = -1; openEpisodes(); return; }
     else if (id === 'next') { if (S.index < S.list.length - 1) start(S.index + 1); }
@@ -1222,6 +1224,7 @@
   }
 
   function render(params) {
+    Player.setFormat(U.store.get('pic_size', 'fit'));   // chaînes en direct comme films : taille choisie dans les Réglages
     injectCss();
     var list = params.list || [];
     var s = S = {

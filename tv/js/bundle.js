@@ -3117,11 +3117,37 @@ var Player = (function () {
   function emit(name, a, b) { if (cb[name]) try { cb[name](a, b); } catch (e) {} }
   function setState(s) { state = s; emit('onState', s); }
 
+  var fmt = 'fit';            // taille de l'image en plein écran : fit (image entière) | zoom (plein écran, bords rognés) | stretch (étirée)
+
+  /** Largeur et hauteur de la vidéo en cours (AVPlay), ou null si inconnues. */
+  function videoSize() {
+    try {
+      var v = (av.getCurrentStreamInfo() || []).filter(function (t) { return t.type === 'VIDEO'; })[0];
+      var x = v ? extraOf(v) : {}, w = +x.Width || +x.width, h = +x.Height || +x.height;
+      return w > 0 && h > 0 ? { w: w, h: h } : null;
+    } catch (e) { return null; }
+  }
+
   function applyRect() {
     var r = rect || { x: 0, y: 0, w: 1920, h: 1080 };
-    var elx = (av && !(ses && ses.html)) ? objEl : vidEl;
+    var mode = rect ? 'fit' : fmt;     // vignette (aperçu) : toujours l'image entière
+    var useAv = av && !(ses && ses.html);
+    var elx = useAv ? objEl : vidEl;
     elx.style.left = r.x + 'px'; elx.style.top = r.y + 'px'; elx.style.width = r.w + 'px'; elx.style.height = r.h + 'px';
-    if (av && !(ses && ses.html)) { try { av.setDisplayRect(r.x, r.y, r.w, r.h); } catch (e) {} }
+    if (!useAv) { vidEl.style.objectFit = mode === 'zoom' ? 'cover' : mode === 'stretch' ? 'fill' : 'contain'; return; }
+    var d = r, method = mode === 'fit' ? 'PLAYER_DISPLAY_MODE_LETTER_BOX' : 'PLAYER_DISPLAY_MODE_FULL_SCREEN';
+    if (mode === 'zoom') {
+      // Plein écran sans déformer : la vidéo est agrandie jusqu'à couvrir l'écran, les bords qui dépassent sont coupés
+      var s = videoSize();
+      if (s) {
+        var k = Math.max(r.w / s.w, r.h / s.h), w = Math.round(s.w * k), h = Math.round(s.h * k);
+        d = { x: r.x - Math.round((w - r.w) / 2), y: r.y - Math.round((h - r.h) / 2), w: w, h: h };
+      } else method = 'PLAYER_DISPLAY_MODE_LETTER_BOX';
+    }
+    try { av.setDisplayMethod(method); } catch (e) {}
+    try { av.setDisplayRect(d.x, d.y, d.w, d.h); } catch (e) {
+      try { av.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); av.setDisplayRect(r.x, r.y, r.w, r.h); } catch (e2) {}
+    }
   }
 
   /** Zone d'affichage : {x,y,w,h} en pixels 1920×1080, ou null pour le plein écran. */
@@ -3191,13 +3217,12 @@ var Player = (function () {
     try { var b = Number(av.getStreamingProperty('CURRENT_BANDWIDTH')); return b > 0 ? b / 1000000 : 0; } catch (e) { return 0; }
   }
   function useAvSafe() { return av && !(ses && ses.html); }
-  /** Format d'image : 'fit' (image entière) ou 'full' (plein écran). */
+  /** Taille de l'image en plein écran : 'fit' (image entière), 'zoom' (plein écran, bords rognés) ou 'stretch' (étirée). */
   function setFormat(mode) {
-    try {
-      if (useAvSafe()) av.setDisplayMethod(mode === 'full' ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX');
-      else vidEl.style.objectFit = mode === 'full' ? 'fill' : 'contain';
-    } catch (e) {}
+    fmt = mode === 'zoom' || mode === 'stretch' ? mode : 'fit';
+    if (state !== 'idle' || ses) applyRect();
   }
+  function getFormat() { return fmt; }
 
   /* ------------------------------------------------------------------ 1. Piste audio de secours */
   function fixAudio() {
@@ -3446,7 +3471,7 @@ var Player = (function () {
 
   return { play: play, stop: stop, pause: pause, resume: resume, toggle: toggle, seekBy: seekBy, seekTo: seekTo, setRect: setRect,
     position: position, duration: safeDuration, tracks: tracks, selectTrack: selectTrack, subtitlesOff: subtitlesOff,
-    describe: describe, codecName: codecName, streamInfo: streamInfo, bitrate: bitrate, setFormat: setFormat,
+    describe: describe, codecName: codecName, streamInfo: streamInfo, bitrate: bitrate, setFormat: setFormat, getFormat: getFormat,
     _simulate: function (err) { handleError(err); },   // tests : simuler une panne (coupure, format refusé)
     get state() { return state; }, get url() { return currentUrl; }, native: !!av };
 })();
@@ -6852,7 +6877,7 @@ var App = (function () {
       pb_chl_title: 'Chaînes', pb_chl_help: '▲▼ parcourir · CH page suivante · OK regarder · Retour fermer', pb_chl_now: 'EN COURS', pb_left: 'reste {n} min',
       pb_days: 'Dimanche|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi', pb_months: 'janv.|févr.|mars|avr.|mai|juin|juil.|août|sept.|oct.|nov.|déc.',
       pb_fav: 'Favori', pb_replay: 'Replay', pb_bitrate: 'Débit {n} Mb/s', pb_restart: 'Recommencer',
-      pb_fmt_fit: 'Image entière', pb_fmt_full: 'Plein écran', pb_fmt_now: 'Format : {t}', pb_sleep: 'Veille', pb_sleep_end: 'Fin de l\'épisode',
+      pb_fmt_fit: 'Image entière', pb_fmt_zoom: 'Plein écran', pb_fmt_stretch: 'Étirée', pb_fmt_now: 'Format : {t}', pb_sleep: 'Veille', pb_sleep_end: 'Fin de l\'épisode',
       pb_sleep_now: 'Veille : {t}', pb_sleep_off: 'Veille désactivée', pb_episodes: 'Épisodes', pb_next_btn: 'Suivant',
       pb_ep_of: 'Épisode {i} / {n}', pb_remaining: 'Reste {t}',
       pb_ep_pos: '{i} / {n}',
@@ -6895,7 +6920,7 @@ var App = (function () {
       pb_chl_title: 'Channels', pb_chl_help: '▲▼ browse · CH next page · OK watch · Back close', pb_chl_now: 'NOW', pb_left: '{n} min left',
       pb_days: 'Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday', pb_months: 'Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec',
       pb_fav: 'Favorite', pb_replay: 'Catch-up', pb_bitrate: 'Bitrate {n} Mb/s', pb_restart: 'Restart',
-      pb_fmt_fit: 'Fit', pb_fmt_full: 'Full screen', pb_fmt_now: 'Format: {t}', pb_sleep: 'Sleep', pb_sleep_end: 'End of episode',
+      pb_fmt_fit: 'Fit', pb_fmt_zoom: 'Fill screen', pb_fmt_stretch: 'Stretched', pb_fmt_now: 'Format: {t}', pb_sleep: 'Sleep', pb_sleep_end: 'End of episode',
       pb_sleep_now: 'Sleep: {t}', pb_sleep_off: 'Sleep timer off', pb_episodes: 'Episodes', pb_next_btn: 'Next',
       pb_ep_of: 'Episode {i} / {n}', pb_remaining: '{t} left',
       pb_ep_pos: '{i} / {n}',
@@ -7595,7 +7620,9 @@ var App = (function () {
   }
 
   /* ---------- Films / séries : barre épurée en violet sombre, 10 options */
-  var FORMATS = ['fit', 'full'];
+  var FORMATS = ['fit', 'zoom', 'stretch'];   // taille de l'image ; la valeur de départ vient des Réglages (pic_size)
+  var FMT_KEYS = { fit: 'pb_fmt_fit', zoom: 'pb_fmt_zoom', stretch: 'pb_fmt_stretch' };
+  function savedFormat() { var i = FORMATS.indexOf(U.store.get('pic_size', 'fit')); return i < 0 ? 0 : i; }
   var SLEEPS = [0, 30, 60, 120, -1];   // minutes ; -1 = fin de l'épisode
 
   function buildVod(root) {
@@ -7630,7 +7657,7 @@ var App = (function () {
     ]);
     S.badge = el('div.badge-center.hidden', { text: '❚❚' });
     S.seekEl = el('div.pb-seek.hidden');
-    S.fmt = 0; S.sleep = 0; S.sleepAt = 0; S.btnIdx = -1;
+    S.fmt = savedFormat(); Player.setFormat(FORMATS[S.fmt]); S.sleep = 0; S.sleepAt = 0; S.btnIdx = -1;
     root.appendChild(S.top);
     root.appendChild(S.osd);
     root.appendChild(S.badge);
@@ -7655,7 +7682,7 @@ var App = (function () {
   /** Les boutons : [id, icône, libellé] ; Épisodes et Suivant seulement pour les séries. */
   function vodButtons() {
     var b = [['back', VICON.back, ''], ['play', VICON[Player.state === 'paused' ? 'play' : 'pause'], ''], ['fwd', VICON.fwd, ''], ['sp', '', ''],
-      ['audio', VICON.audio, T('pb_audio')], ['subs', VICON.subs, T('pb_subtitles')], ['format', VICON.format, T(S.fmt ? 'pb_fmt_full' : 'pb_fmt_fit')],
+      ['audio', VICON.audio, T('pb_audio')], ['subs', VICON.subs, T('pb_subtitles')], ['format', VICON.format, T(FMT_KEYS[FORMATS[S.fmt]])],
       ['sleep', VICON.sleep, S.sleep ? sleepName(S.sleep) : T('pb_sleep')]];
     if (S.list.length > 1) b.push(['episodes', VICON.episodes, T('pb_episodes')]);
     // « Épisode suivant » : affiché au-dessus de la progression, atteint avec ▶ après la dernière option
@@ -7760,7 +7787,7 @@ var App = (function () {
     else if (id === 'fwd') seek(30000);
     else if (id === 'restart') { Player.seekBy(-(S.pos || 0) - 1000); S.pos = 0; showOsd(); }
     else if (id === 'audio' || id === 'subs') { S.btnIdx = -1; openMenu(); return; }
-    else if (id === 'format') { S.fmt = (S.fmt + 1) % FORMATS.length; Player.setFormat(FORMATS[S.fmt]); UI.toast(T('pb_fmt_now', { t: T(S.fmt ? 'pb_fmt_full' : 'pb_fmt_fit') }), 2000); }
+    else if (id === 'format') { S.fmt = (S.fmt + 1) % FORMATS.length; Player.setFormat(FORMATS[S.fmt]); UI.toast(T('pb_fmt_now', { t: T(FMT_KEYS[FORMATS[S.fmt]]) }), 2000); }
     else if (id === 'sleep') setSleep();
     else if (id === 'episodes') { S.btnIdx = -1; openEpisodes(); return; }
     else if (id === 'next') { if (S.index < S.list.length - 1) start(S.index + 1); }
@@ -8036,6 +8063,7 @@ var App = (function () {
   }
 
   function render(params) {
+    Player.setFormat(U.store.get('pic_size', 'fit'));   // chaînes en direct comme films : taille choisie dans les Réglages
     injectCss();
     var list = params.list || [];
     var s = S = {
@@ -8837,6 +8865,7 @@ var App = (function () {
       set_opt_format: 'Format du flux en direct',
       set_opt_format_desc: 'Essayez HLS si certaines chaînes ne se lancent pas ou coupent souvent',
       set_opt_format_note: 'appliqué au prochain chargement des chaînes',
+      set_opt_pic: 'Taille de l\'image', set_opt_pic_desc: 'Image entière : rien n\'est coupé · Plein écran : remplit l\'écran, bords coupés · Étirée : remplit l\'écran, image déformée', set_opt_pic_note: 'pour les chaînes, films et séries ; modifiable aussi pendant un film',
       set_saved: '{label} : {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatique (langue de la télé)',
@@ -8903,6 +8932,7 @@ var App = (function () {
       set_opt_format: 'Live stream format',
       set_opt_format_desc: 'Try HLS if some channels don\'t start or keep cutting out',
       set_opt_format_note: 'applied the next time channels are loaded',
+      set_opt_pic: 'Picture size', set_opt_pic_desc: 'Fit: nothing is cut · Fill screen: fills the screen, edges cut · Stretched: fills the screen, picture distorted', set_opt_pic_note: 'for channels, movies and series; can also be changed during a movie',
       set_saved: '{label}: {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatic (TV language)',
@@ -9154,6 +9184,10 @@ var App = (function () {
       key: 'live_format', def: 'ts', label: T('set_opt_format'), desc: T('set_opt_format_desc'), note: T('set_opt_format_note'),
       values: [{ v: 'ts', t: 'TS' }, { v: 'm3u8', t: 'HLS' }],
       onChange: resetLists
+    }, {
+      key: 'pic_size', def: 'fit', label: T('set_opt_pic'), desc: T('set_opt_pic_desc'), note: T('set_opt_pic_note'),
+      values: [{ v: 'fit', t: T('pb_fmt_fit') }, { v: 'zoom', t: T('pb_fmt_zoom') }, { v: 'stretch', t: T('pb_fmt_stretch') }],
+      onChange: function (v) { Player.setFormat(v); }
     }];
     var box = el('div');
     options.forEach(function (o) {

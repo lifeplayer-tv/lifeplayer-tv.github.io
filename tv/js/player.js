@@ -28,11 +28,37 @@ var Player = (function () {
   function emit(name, a, b) { if (cb[name]) try { cb[name](a, b); } catch (e) {} }
   function setState(s) { state = s; emit('onState', s); }
 
+  var fmt = 'fit';            // taille de l'image en plein écran : fit (image entière) | zoom (plein écran, bords rognés) | stretch (étirée)
+
+  /** Largeur et hauteur de la vidéo en cours (AVPlay), ou null si inconnues. */
+  function videoSize() {
+    try {
+      var v = (av.getCurrentStreamInfo() || []).filter(function (t) { return t.type === 'VIDEO'; })[0];
+      var x = v ? extraOf(v) : {}, w = +x.Width || +x.width, h = +x.Height || +x.height;
+      return w > 0 && h > 0 ? { w: w, h: h } : null;
+    } catch (e) { return null; }
+  }
+
   function applyRect() {
     var r = rect || { x: 0, y: 0, w: 1920, h: 1080 };
-    var elx = (av && !(ses && ses.html)) ? objEl : vidEl;
+    var mode = rect ? 'fit' : fmt;     // vignette (aperçu) : toujours l'image entière
+    var useAv = av && !(ses && ses.html);
+    var elx = useAv ? objEl : vidEl;
     elx.style.left = r.x + 'px'; elx.style.top = r.y + 'px'; elx.style.width = r.w + 'px'; elx.style.height = r.h + 'px';
-    if (av && !(ses && ses.html)) { try { av.setDisplayRect(r.x, r.y, r.w, r.h); } catch (e) {} }
+    if (!useAv) { vidEl.style.objectFit = mode === 'zoom' ? 'cover' : mode === 'stretch' ? 'fill' : 'contain'; return; }
+    var d = r, method = mode === 'fit' ? 'PLAYER_DISPLAY_MODE_LETTER_BOX' : 'PLAYER_DISPLAY_MODE_FULL_SCREEN';
+    if (mode === 'zoom') {
+      // Plein écran sans déformer : la vidéo est agrandie jusqu'à couvrir l'écran, les bords qui dépassent sont coupés
+      var s = videoSize();
+      if (s) {
+        var k = Math.max(r.w / s.w, r.h / s.h), w = Math.round(s.w * k), h = Math.round(s.h * k);
+        d = { x: r.x - Math.round((w - r.w) / 2), y: r.y - Math.round((h - r.h) / 2), w: w, h: h };
+      } else method = 'PLAYER_DISPLAY_MODE_LETTER_BOX';
+    }
+    try { av.setDisplayMethod(method); } catch (e) {}
+    try { av.setDisplayRect(d.x, d.y, d.w, d.h); } catch (e) {
+      try { av.setDisplayMethod('PLAYER_DISPLAY_MODE_LETTER_BOX'); av.setDisplayRect(r.x, r.y, r.w, r.h); } catch (e2) {}
+    }
   }
 
   /** Zone d'affichage : {x,y,w,h} en pixels 1920×1080, ou null pour le plein écran. */
@@ -102,13 +128,12 @@ var Player = (function () {
     try { var b = Number(av.getStreamingProperty('CURRENT_BANDWIDTH')); return b > 0 ? b / 1000000 : 0; } catch (e) { return 0; }
   }
   function useAvSafe() { return av && !(ses && ses.html); }
-  /** Format d'image : 'fit' (image entière) ou 'full' (plein écran). */
+  /** Taille de l'image en plein écran : 'fit' (image entière), 'zoom' (plein écran, bords rognés) ou 'stretch' (étirée). */
   function setFormat(mode) {
-    try {
-      if (useAvSafe()) av.setDisplayMethod(mode === 'full' ? 'PLAYER_DISPLAY_MODE_FULL_SCREEN' : 'PLAYER_DISPLAY_MODE_LETTER_BOX');
-      else vidEl.style.objectFit = mode === 'full' ? 'fill' : 'contain';
-    } catch (e) {}
+    fmt = mode === 'zoom' || mode === 'stretch' ? mode : 'fit';
+    if (state !== 'idle' || ses) applyRect();
   }
+  function getFormat() { return fmt; }
 
   /* ------------------------------------------------------------------ 1. Piste audio de secours */
   function fixAudio() {
@@ -357,7 +382,7 @@ var Player = (function () {
 
   return { play: play, stop: stop, pause: pause, resume: resume, toggle: toggle, seekBy: seekBy, seekTo: seekTo, setRect: setRect,
     position: position, duration: safeDuration, tracks: tracks, selectTrack: selectTrack, subtitlesOff: subtitlesOff,
-    describe: describe, codecName: codecName, streamInfo: streamInfo, bitrate: bitrate, setFormat: setFormat,
+    describe: describe, codecName: codecName, streamInfo: streamInfo, bitrate: bitrate, setFormat: setFormat, getFormat: getFormat,
     _simulate: function (err) { handleError(err); },   // tests : simuler une panne (coupure, format refusé)
     get state() { return state; }, get url() { return currentUrl; }, native: !!av };
 })();

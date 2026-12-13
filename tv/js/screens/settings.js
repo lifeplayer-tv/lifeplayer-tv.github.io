@@ -48,6 +48,7 @@
       set_opt_format: 'Format du flux en direct',
       set_opt_format_desc: 'Essayez HLS si certaines chaînes ne se lancent pas ou coupent souvent',
       set_opt_format_note: 'appliqué au prochain chargement des chaînes',
+      set_opt_pic: 'Taille de l\'image', set_opt_pic_desc: 'Image entière : rien n\'est coupé · Plein écran : remplit l\'écran, bords coupés · Étirée : remplit l\'écran, image déformée', set_opt_pic_note: 'pour les chaînes, films et séries ; modifiable aussi pendant un film',
       set_saved: '{label} : {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatique (langue de la télé)',
@@ -114,6 +115,7 @@
       set_opt_format: 'Live stream format',
       set_opt_format_desc: 'Try HLS if some channels don\'t start or keep cutting out',
       set_opt_format_note: 'applied the next time channels are loaded',
+      set_opt_pic: 'Picture size', set_opt_pic_desc: 'Fit: nothing is cut · Fill screen: fills the screen, edges cut · Stretched: fills the screen, picture distorted', set_opt_pic_note: 'for channels, movies and series; can also be changed during a movie',
       set_saved: '{label}: {value} — {note}',
       set_lang_desc: 'Choisissez la langue de l\'application · Choose the app language',
       set_lang_auto: 'Automatic (TV language)',
@@ -365,6 +367,10 @@
       key: 'live_format', def: 'ts', label: T('set_opt_format'), desc: T('set_opt_format_desc'), note: T('set_opt_format_note'),
       values: [{ v: 'ts', t: 'TS' }, { v: 'm3u8', t: 'HLS' }],
       onChange: resetLists
+    }, {
+      key: 'pic_size', def: 'fit', label: T('set_opt_pic'), desc: T('set_opt_pic_desc'), note: T('set_opt_pic_note'),
+      values: [{ v: 'fit', t: T('pb_fmt_fit') }, { v: 'zoom', t: T('pb_fmt_zoom') }, { v: 'stretch', t: T('pb_fmt_stretch') }],
+      onChange: function (v) { Player.setFormat(v); }
     }];
     var box = el('div');
     options.forEach(function (o) {
