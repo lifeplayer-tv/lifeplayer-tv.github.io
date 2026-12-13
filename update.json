@@ -1,16 +1,16 @@
 {
-    "versionCode":  35,
-    "versionName":  "2.23",
-    "url":  "https://lifeplayertv.com/dl/v2.23/LifePlayer.apk",
-    "sha256":  "a251ed78ce4499371797b039a7905f88593ae21a11add1ee71d4111576fd7333",
+    "versionCode":  36,
+    "versionName":  "2.24",
+    "url":  "https://lifeplayertv.com/dl/v2.24/LifePlayer.apk",
+    "sha256":  "a2d1e9f5c8464aa82b3395b2e74e51d358988e2f4708dceb29fd4158867f4dd7",
     "size":  46384295,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.23/LifePlayer-arm64.apk",
-    "sha256_arm64":  "1399f16b09f15874678757538610f801a5e3fd3430bd6f343bb6c545bdb7bc9f",
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.24/LifePlayer-arm64.apk",
+    "sha256_arm64":  "ceefc53612fa5ecf26bd8a81decaf6d1382266a8d8e1e72afde450fab158d2ea",
     "size_arm64":  59174557,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.23/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.23/LifePlayer-arm64.apk",
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.24/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.24/LifePlayer-arm64.apk",
     "notes":  {
-                  "fr":  "• Au début d\u0027un film ou d\u0027un épisode, un bandeau indique le public visé pendant 1 minute (ex. 12+ · violence, langage grossier)\n• La fiche indique aussi l\u0027âge et les avertissements",
-                  "en":  "• When a movie or episode starts, a banner shows the intended audience for 1 minute (e.g. 12+ · violence, coarse language)\n• The details page also shows the age and content warnings"
+                  "fr":  "• Le bandeau « public visé » s'affiche maintenant tout en haut de l'écran\n• L'âge et les avertissements sont toujours cohérents (plus de « Tous publics » avec des avertissements)",
+                  "en":  "• The intended-audience banner now appears at the very top of the screen\n• Age and content warnings are always consistent (no more \"All ages\" with warnings)"
               }
 }
