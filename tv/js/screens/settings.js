@@ -55,7 +55,7 @@
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
       set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
-      set_model: 'Modèle de la télé',
+      set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata · ce produit utilise l\'API TMDB sans être approuvé ni certifié par TMDB',
       set_keys: 'Télécommande',
       set_k_ok: 'Ouvrir, valider',
       set_k_long_key: 'OK (appui long)',
@@ -121,7 +121,7 @@
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
       set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
-      set_model: 'TV model',
+      set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata · this product uses the TMDB API but is not endorsed or certified by TMDB',
       set_keys: 'Remote control',
       set_k_ok: 'Open, confirm',
       set_k_long_key: 'OK (long press)',
@@ -422,7 +422,8 @@
       el('div.set-about-head', null, [el('img', { src: 'img/logo_mark.png', alt: '' }), el('img.set-about-word', { src: 'img/logo_word.png', alt: 'Life Player' })]),
       line(T('set_version'), appVersion()).row,
       line(T('set_mac'), Panel.mac, 'mono').row,
-      model ? line(T('set_model'), model).row : null
+      model ? line(T('set_model'), model).row : null,
+      line(T('set_agesrc'), T('set_agesrc_v')).row
     ]);
 
     function key(k, desc) { return el('div.set-key', null, [el('div.set-kbd', null, [el('span', { text: k })]), el('div', { text: desc })]); }
