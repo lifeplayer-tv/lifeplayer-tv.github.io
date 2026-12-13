@@ -8385,7 +8385,6 @@ var App = (function () {
       '.col-s2 .srch-top.has-clear .srch-n { right: 250px; }',
       '.col-s2 .col-bar { top: 262px; height: 72px; left: 150px; }',
       '.col-s2 .col-bar .tab { border-radius: 40px; padding: 10px 26px; background: #1a1029; border: 2px solid transparent; font-size: 26px; font-weight: 700; height: auto; }',
-      '.col-s2 .col-bar .tab > span:first-child { display: none; }',
       '.col-s2 .col-bar .tab .count { margin-left: 14px; font-size: 21px; padding: 2px 12px; border-radius: 20px; background: #231536; color: #e2b85a; }',
       '.col-s2 .col-bar .tab.selected { background: rgba(226,184,90,.10); border-color: rgba(226,184,90,.5); color: #e2b85a; }',
       '.col-s2 .col-bar .tab.selected .count { background: #e2b85a; color: #1a0f05; }',
@@ -8918,7 +8917,7 @@ var App = (function () {
 
         var bar = el('div.col-bar');
         TABS.forEach(function (k) {
-          var t = UI.tab(k.icon, T(k.label), '…', k.kind === S.kind, function () { selectKind(k.kind); });
+          var t = UI.tab(isFav ? k.icon : null, T(k.label), '…', k.kind === S.kind, function () { selectKind(k.kind); });
           S.tabs[k.kind] = t;
           bar.appendChild(t);
         });
