@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.26';
+window.LP_APP_VERSION = '2.27';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -6490,18 +6490,39 @@ var App = (function () {
   function warnFamily(label) {
     var s = String(label || '').toLowerCase();
     if (/discrimination|racism/.test(s)) return 'discrimination';
-    if (/nudity/.test(s)) return 'nudity';
+    if (/nudity|nudit|nudez|desnudo/.test(s)) return 'nudity';
     if (/sex/.test(s)) return 'sex';
-    if (/drug|alcohol|smoking|tobacco/.test(s)) return 'drugs';
-    if (/language|profanity/.test(s)) return 'language';
-    if (/fear|horror|frightening|corpse|scary/.test(s)) return 'fear';
-    if (/violen|murder|aggression|gore/.test(s)) return 'violence';
+    if (/drug|drog|alcohol|alcool|smoking|tobacco|tabac/.test(s)) return 'drugs';
+    if (/language|profanity|langage|linguagem|lenguaje/.test(s)) return 'language';
+    if (/fear|horror|horreur|frightening|corpse|scary|peur|medo|miedo/.test(s)) return 'fear';
+    if (/viol[eêé]n|murder|aggression|gore|meurtre/.test(s)) return 'violence';
     if (/sensitive|suicide|self-harm/.test(s)) return 'themes';
     return null;
   }
-  function lookupAge(tmdb, series) {
-    var key = (series ? 's' : 'm') + tmdb;
-    if (key in AGE_CACHE) return Promise.resolve(AGE_CACHE[key]);
+  // Âge officiel chez TMDB (via le relais de lifeplayertv.com, la clé reste sur le serveur) : France d'abord, puis pays voisins.
+  // null si TMDB ne répond pas ou n'a rien.
+  var TMDB_ORDER = ['FR', 'BE', 'CH', 'DE', 'NL', 'GB', 'US', 'CA', 'ES', 'IT', 'BR'];
+  function tmdbAudience(tmdb, series) {
+    return Net.json('https://lifeplayertv.com/tv/tmdb/' + (series ? 'tv/' : 'movie/') + tmdb, { direct: true, timeout: 8000 }).then(function (r) {
+      var by = {}, fam = {};
+      ((r && r.results) || []).forEach(function (c) {
+        var list = series ? [{ certification: c.rating, descriptors: c.descriptors }] : (c.release_dates || []);
+        list.forEach(function (x) {
+          var cert = String(x.certification || '').trim();
+          var n = cert === '0' ? 0 : ageYears(cert);   // FSK « 0 » = tous publics chez TMDB
+          if (n != null && !(c.iso_3166_1 in by)) by[c.iso_3166_1] = n;
+          (x.descriptors || []).forEach(function (d) { var f = warnFamily(d); if (f) fam[f] = true; });
+        });
+      });
+      var age = null;
+      TMDB_ORDER.some(function (cc) { if (by[cc] != null) { age = by[cc]; return true; } return false; });
+      if (age == null) Object.keys(by).some(function (cc) { age = by[cc]; return true; });
+      return { age: age, fam: fam };
+    }, function () { return null; });
+  }
+
+  // Wikidata : âges (France, Allemagne, États-Unis, puis Pays-Bas, Brésil, Russie) et avertissements de contenu.
+  function wikidataAudience(tmdb, series) {
     var q = 'SELECT ?p ?l ?d WHERE { ?f wdt:' + (series ? 'P4983' : 'P4947') + ' "' + tmdb + '" . ' +
       '{ VALUES ?p { wdt:P2758 wdt:P1981 wdt:P1657 wdt:P2684 wdt:P3216 wdt:P2637 } ?f ?p ?r . ?r rdfs:label ?l . FILTER(lang(?l) = "fr" || lang(?l) = "en") } UNION ' +
       '{ VALUES ?ps { p:P2684 p:P3216 p:P3156 p:P3650 p:P1657 p:P2758 p:P1981 } ?f ?ps ?st . ?st pq:P7367 ?dv . ?dv rdfs:label ?d . FILTER(lang(?d) = "en") } } LIMIT 80';
@@ -6520,11 +6541,24 @@ var App = (function () {
         (by[p] = by[p] || [])[l['xml:lang'] === 'fr' ? 'unshift' : 'push'](l.value);
       });
       var ages = [];
-      // France, Allemagne, États-Unis ; puis Pays-Bas, Brésil, Russie (souvent les seules connues pour les séries)
       ['P2758', 'P1981', 'P1657', 'P2684', 'P3216', 'P2637'].forEach(function (p) {
         (by[p] || []).some(function (v) { var n = ageYears(v); if (n != null) { ages.push(n); return true; } return false; });
       });
-      var warn = WARN_ORDER.filter(function (w) { return fam[w]; });
+      return { ages: ages, fam: fam };
+    }, function () { return null; });
+  }
+
+  /** Public visé : âge de TMDB (sinon Wikidata) + avertissements des deux. Échec réseau des deux = rien de gardé. */
+  function lookupAge(tmdb, series) {
+    var key = (series ? 's' : 'm') + tmdb;
+    if (key in AGE_CACHE) return Promise.resolve(AGE_CACHE[key]);
+    return Promise.all([tmdbAudience(tmdb, series), wikidataAudience(tmdb, series)]).then(function (two) {
+      var t = two[0], w = two[1];
+      if (!t && !w) throw new Error('audience');
+      var ages = (t && t.age != null ? [t.age] : []).concat(w ? w.ages : []);
+      var fam = {};
+      [t, w].forEach(function (x) { if (x) Object.keys(x.fam).forEach(function (k) { fam[k] = true; }); });
+      var warn = WARN_ORDER.filter(function (k) { return fam[k]; });
       var out = ages.length ? ages[0] : -1;
       // « Tous publics » et des avertissements (violence…) se contredisent : on prend l'âge le plus strict trouvé
       if (out === 0 && warn.length) out = Math.max.apply(null, ages);
