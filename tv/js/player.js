@@ -22,6 +22,10 @@ var Player = (function () {
 
   var MAX_RETRIES = 3;
   var STALL_MS = 30000;       // chargement bloqué plus longtemps que ça après le début = coupure
+  // Chaînes en direct : image bloquée 5 s = relance (jusqu'à 5 fois de suite, 1 s après la coupure)
+  var LIVE_STALL_MS = 5000, LIVE_MAX_RETRIES = 5;
+  function maxRetries() { return ses && ses.live ? LIVE_MAX_RETRIES : MAX_RETRIES; }
+  var watchTimer = null;
   // Sons que cette génération de télés Samsung ne décode pas
   var BAD_AUDIO = /DTS|TRUEHD|MLP/i;
 
@@ -171,6 +175,7 @@ var Player = (function () {
 
   function stop() {
     closeEngines();
+    clearInterval(watchTimer);
     currentUrl = null;
     ses = null;
     setState('idle');
@@ -190,9 +195,19 @@ var Player = (function () {
     currentUrl = url;
     ses = { url: url, live: !!(opts && opts.live), html: !av, retries: 0, played: false, pos: 0,
       resumeAt: (opts && opts.resumeAt) || 0, okSince: 0,
-      stallTimer: null, retryTimer: null };
+      stallTimer: null, retryTimer: null, progAt: 0 };
     setState('buffering');
     startEngine();
+    // Chaîne : image figée sans signal de chargement (le temps n'avance plus) = coupure, on relance
+    if (ses.live) {
+      var mine = ses;
+      watchTimer = setInterval(function () {
+        if (ses !== mine) { clearInterval(watchTimer); return; }
+        // En pause ou en chargement : le compte repart de zéro à la reprise
+        if (state !== 'playing') { if (ses.progAt) ses.progAt = Date.now(); return; }
+        if (ses.played && ses.progAt && Date.now() - ses.progAt > LIVE_STALL_MS) { ses.progAt = 0; handleError('NETWORK_STALLED'); }
+      }, 1000);
+    }
   }
 
   function startEngine() {
@@ -203,7 +218,8 @@ var Player = (function () {
   function onProgress(posMs) {
     if (!ses) return;
     if (posMs > 0) {
-      if (!ses.played) { ses.played = true; ses.okSince = posMs; }
+      if (!ses.played) { ses.played = true; ses.okSince = posMs; ses.progAt = Date.now(); }
+      if (posMs !== ses.pos) ses.progAt = Date.now();
       ses.pos = posMs;
       // Une minute de lecture sans souci depuis la dernière reconnexion : compteur remis à zéro
       if (ses.retries && posMs - ses.okSince > 60000) ses.retries = 0;
@@ -213,7 +229,7 @@ var Player = (function () {
   function bufferingStarted(my) {
     if (!ses || !ses.played) return;
     clearTimeout(ses.stallTimer);
-    ses.stallTimer = setTimeout(function () { if (my === sid) handleError('NETWORK_STALLED'); }, STALL_MS);
+    ses.stallTimer = setTimeout(function () { if (my === sid) handleError('NETWORK_STALLED'); }, ses.live ? LIVE_STALL_MS : STALL_MS);
   }
   function bufferingEnded() { if (ses) clearTimeout(ses.stallTimer); }
 
@@ -226,7 +242,7 @@ var Player = (function () {
         onbufferingstart: function () { if (my !== sid) return; setState('buffering'); bufferingStarted(my); },
         onbufferingcomplete: function () { if (my !== sid) return; bufferingEnded(); if (state !== 'paused') setState('playing'); },
         oncurrentplaytime: function (t) { if (my !== sid) return; onProgress(t); emit('onTime', { pos: t, dur: safeDuration() }); },
-        onstreamcompleted: function () { if (my !== sid) return; setState('idle'); emit('onEnd'); },
+        onstreamcompleted: function () { if (my !== sid) return; if (ses && ses.live) { handleError('NETWORK_STALLED'); return; } setState('idle'); emit('onEnd'); },
         onerror: function (e) { if (my === sid) handleError(String(e)); },
         onevent: function () {}
       });
@@ -258,7 +274,7 @@ var Player = (function () {
       onProgress(vidEl.currentTime * 1000);
       emit('onTime', { pos: vidEl.currentTime * 1000, dur: (vidEl.duration || 0) * 1000 });
     };
-    vidEl.onended = function () { if (my !== sid) return; setState('idle'); emit('onEnd'); };
+    vidEl.onended = function () { if (my !== sid) return; if (ses && ses.live) { handleError('NETWORK_STALLED'); return; } setState('idle'); emit('onEnd'); };
     vidEl.onerror = function () { if (my === sid) handleError('MEDIA_ERR_' + (vidEl.error ? vidEl.error.code : '?')); };
     vidEl.onloadedmetadata = function () {
       if (my !== sid || !ses || !(ses.resumeAt > 0) || ses.live) return;
@@ -288,7 +304,7 @@ var Player = (function () {
       return;
     }
     // 3. Coupure en cours de lecture : reconnexion et reprise
-    if (ses.played && isNetworkError(x) && ses.retries < MAX_RETRIES) {
+    if (ses.played && isNetworkError(x) && ses.retries < maxRetries()) {
       ses.retries++;
       var n = ses.retries;
       ses.resumeAt = ses.live ? 0 : ses.pos;
@@ -297,12 +313,12 @@ var Player = (function () {
       ses.wasPlaying = true;
       closeEngines();
       setState('buffering');
-      emit('onNotice', { type: 'reconnect', attempt: n, max: MAX_RETRIES });
-      ses.retryTimer = setTimeout(function () { if (ses && currentUrl === ses.url) startEngine(); }, 2000 * Math.pow(2, n - 1));
+      emit('onNotice', { type: 'reconnect', attempt: n, max: maxRetries() });
+      ses.retryTimer = setTimeout(function () { if (ses && currentUrl === ses.url) startEngine(); }, ses.live ? 1000 : 2000 * Math.pow(2, n - 1));
       return;
     }
     // Pendant une reconnexion, l'échec d'ouverture compte comme un nouvel essai
-    if (ses.wasPlaying && !ses.played && isNetworkError(x) && ses.retries < MAX_RETRIES) {
+    if (ses.wasPlaying && !ses.played && isNetworkError(x) && ses.retries < maxRetries()) {
       ses.played = true;
       handleError(err);
       return;
