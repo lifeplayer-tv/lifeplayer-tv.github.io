@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life Player · Activation</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=35">
+</head>
+<body class="site" data-page="activation">
+
+<header class="site-head">
+  <div class="site-bar">
+    <a href="./" class="site-logo"><img src="logo.png" alt="" class="lp-mark"><img src="logo-word.png" alt="Life Player" class="lp-word"></a>
+    <nav class="site-nav" id="siteNav">
+      <a href="./" data-nav="home" data-i18n="n_home">Accueil</a>
+      <a href="playlist.html" data-nav="playlist" data-i18n="n_playlist">Ajouter votre playlist</a>
+      <a href="activation.html" data-nav="activation" data-i18n="n_activation">Activation</a>
+      <a href="contact.html" data-nav="contact" data-i18n="n_contact">Nous contacter</a>
+      <a href="admin.html" class="nav-reseller" data-i18n="n_reseller">Espace revendeur</a>
+    </nav>
+    <div class="site-actions">
+      <a href="admin.html" class="head-reseller" title="Espace revendeur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0M5.5 12v8h13v-8M10 20v-5h4v5"/></svg><span data-i18n="n_reseller_short">Revendeur</span></a>
+      <div class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></div>
+      <button class="site-burger" id="siteBurger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="site-wrap act-page">
+  <div class="page-head">
+    <h1 data-i18n="a_title">Activation</h1>
+    <p class="sec-sub" data-i18n="a_intro"></p>
+  </div>
+
+  <div class="act-grid">
+    <!-- Vérification de la télé -->
+    <div class="card act-card">
+      <div class="act-head">
+        <div>
+          <h2 data-i18n="a_check">Vérifier ma télé</h2>
+          <p class="act-sub" data-i18n="a_check_help"></p>
+        </div>
+        <img class="act-art" src="img/act/tv-check.svg" alt="">
+      </div>
+      <div class="row act-fields">
+        <div>
+          <label for="mac" data-i18n="mac">Adresse MAC</label>
+          <input id="mac" class="mono" placeholder="AA:BB:CC:DD:EE:FF" maxlength="17" autocomplete="off">
+        </div>
+        <div class="act-code">
+          <label for="code" data-i18n="code">Code appareil</label>
+          <input id="code" class="mono" placeholder="123456" inputmode="numeric" maxlength="6" autocomplete="off">
+        </div>
+      </div>
+      <div id="tv" class="tvcard act-status">
+        <div class="tvrow"><span class="act-status-label" data-i18n="c_tv_access">Accès Life Player</span><span id="tvAccess"></span></div>
+        <div id="tvSeen" class="tvseen"></div>
+      </div>
+      <div class="msg" id="tvMsg"></div>
+    </div>
+
+    <!-- Comment activer -->
+    <div class="card act-card">
+      <div class="act-head">
+        <h2 data-i18n="a_how">Comment activer</h2>
+        <img class="act-art act-key" src="img/act/key-play.svg" alt="">
+      </div>
+      <ol class="how-steps act-steps">
+        <li><span class="num">1</span><span data-i18n-html="a_how1_html"></span></li>
+        <li><span class="num">2</span><span data-i18n-html="a_how2_html"></span></li>
+        <li><span class="num">3</span><span data-i18n-html="a_how3_html"></span></li>
+      </ol>
+      <p class="act-note" data-i18n="a_no_reseller"></p>
+    </div>
+  </div>
+
+  <h2 class="sec-title act-plans-title" data-i18n="a_plans">Formules</h2>
+  <div class="plans act-plans">
+    <div class="plan">
+      <img class="plan-ico" src="img/act/ic-play.svg" alt="">
+      <div class="plan-name" data-i18n="a_plan_trial">Essai gratuit</div>
+      <p data-i18n="a_plan_trial_d"></p>
+      <a href="playlist.html" class="btn btn-line" data-i18n="h_cta_playlist">Ajouter votre playlist</a>
+    </div>
+    <div class="plan">
+      <img class="plan-ico" src="img/act/ic-calendar.svg" alt="">
+      <div class="plan-name" data-i18n="a_plan_year">1 an</div>
+      <p data-i18n="a_plan_year_d"></p>
+      <div class="plan-amount"><b>8 €</b><span data-i18n="pl_per_year">/ an</span></div><div class="plan-price" data-i18n="pl_via"></div>
+    </div>
+    <div class="plan best">
+      <img class="plan-ico plan-ico-wide" src="img/act/ic-infinity.svg" alt="">
+      <div class="plan-name" data-i18n="a_plan_life">À vie</div>
+      <p data-i18n="a_plan_life_d"></p>
+      <div class="plan-amount"><b>15 €</b><span data-i18n="pl_once">paiement unique</span></div><div class="plan-price" data-i18n="pl_via"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-wrap foot-cols">
+    <div class="foot-brand">
+      <a href="./" class="site-logo"><img src="logo.png" alt="" class="lp-mark"><img src="logo-word.png" alt="Life Player" class="lp-word"></a>
+      <p data-i18n="f_tagline">Votre lecteur multimédia, tout simplement intelligent.</p>
+    </div>
+    <nav class="foot-col">
+      <h4 data-i18n="f_pages">Pages</h4>
+      <a href="./" data-i18n="n_home">Accueil</a>
+      <a href="playlist.html" data-i18n="n_playlist">Ajouter votre playlist</a>
+      <a href="activation.html" data-i18n="n_activation">Activation</a>
+      <a href="./#faq" data-i18n="n_faq">Questions</a>
+      <a href="contact.html" data-i18n="n_contact">Nous contacter</a>
+      <a href="privacy.html" data-i18n="n_privacy">Confidentialité</a>
+    </nav>
+    <nav class="foot-col">
+      <h4 data-i18n="f_resellers">Revendeurs</h4>
+      <a href="admin.html" data-i18n="f_panel">Se connecter au panel</a>
+      <a href="./#revendeur" data-i18n="f_become">Devenir revendeur</a>
+    </nav>
+  </div>
+  <div class="site-wrap foot-bottom">
+    <span class="foot-copy" data-year></span>
+    <p class="foot-notice" data-i18n="f_notice"></p>
+  </div>
+</footer>
+
+<script src="i18n.js?v=12"></script>
+<script src="site-i18n.js?v=9"></script>
+<script src="site.js?v=3"></script>
+<script src="config.js?v=3"></script>
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const { t } = I18N;
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmtDate = (sec) => new Date(sec * 1000).toLocaleDateString(I18N.locale());
+    const ERRORS = { bad_code: "c_err_bad_code", locked: "c_err_locked", bad_mac: "c_err_mac" };
+    let last = "", data = null;
+
+    $("mac").addEventListener("input", (e) => {
+      const hex = e.target.value.toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12);
+      e.target.value = hex.match(/.{1,2}/g)?.join(":") ?? "";
+      check();
+    });
+    $("code").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6); check(); });
+
+    function render() {
+      $("tvMsg").className = "msg";
+      if (!data) {
+        $("tvAccess").innerHTML = `<span class="muted small">${esc(t("a_status_unknown"))}</span>`;
+        $("tvSeen").textContent = "";
+        return;
+      }
+      const a = {
+        active: data.lifetime ? [t("lifetime"), "b-active"] : [t("c_active_until", { date: fmtDate(data.expires) }), "b-active"],
+        trial: [t("c_trial_until", { date: fmtDate(data.expires) }), "b-trial"],
+        expired: [t("c_expired"), "b-expired"],
+        blocked: [t("c_blocked"), "b-blocked"],
+      }[data.status] || [data.status, "b-pending"];
+      $("tvAccess").innerHTML = `<span class="badge ${a[1]}">${esc(a[0])}</span>`;
+      $("tvSeen").textContent = t("c_seen", { ago: I18N.ago(data.last_seen ? data.last_seen * 1000 : 0) });
+    }
+
+    async function check() {
+      const cfg = window.LIFE_CONFIG || {};
+      const mac = $("mac").value.trim(), code = $("code").value.trim();
+      if (!/^[0-9A-F]{2}(:[0-9A-F]{2}){5}$/.test(mac) || !/^\d{6}$/.test(code)) { last = ""; data = null; return render(); }
+      const key = mac + "|" + code;
+      if (key === last || !cfg.url) return;
+      last = key;
+      try {
+        const res = await fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/client_device_info", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey },
+          body: JSON.stringify({ p_mac: mac, p_code: code }),
+        });
+        const d = await res.json().catch(() => ({}));
+        if (key !== last) return;
+        if (!res.ok) throw new Error(I18N.isServerMessage(d.message) ? I18N.serverError(d.message) : t("c_err_server"));
+        if (d.error) throw new Error(t(ERRORS[d.error] || "c_err_bad_code"));
+        data = d; render();
+      } catch (err) {
+        data = null; render();
+        $("tvMsg").textContent = err instanceof TypeError ? t("net_error") : err.message;
+        $("tvMsg").className = "msg show err";
+      }
+    }
+    document.addEventListener("langchange", render);
+    render();
+  })();
+</script>
+</body>
+</html>

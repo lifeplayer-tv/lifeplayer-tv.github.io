@@ -187,6 +187,14 @@
         $("tvMsg").className = "msg show err";
       }
     }
+    // QR code de la télé : « activation.html#mac=…&code=… » → champs remplis et état affiché tout de suite
+    // (après « # » : la MAC et le code ne sont jamais envoyés au serveur du site)
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("mac") && h.get("code")) {
+      $("mac").value = h.get("mac").toUpperCase().replace(/[^0-9A-F]/g, "").slice(0, 12).match(/.{1,2}/g)?.join(":") ?? "";
+      $("code").value = h.get("code").replace(/\D/g, "").slice(0, 6);
+      check();
+    }
     document.addEventListener("langchange", render);
     render();
   })();
