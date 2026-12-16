@@ -1,16 +1,16 @@
 {
-    "versionCode":  40,
-    "versionName":  "2.28",
-    "url":  "https://lifeplayertv.com/dl/v2.28/LifePlayer.apk",
-    "sha256":  "54ecfa6efa53648426cee8d8773f62416a2ca1df71c764ff1d7f6e9eb5aad878",
-    "size":  46432635,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.28/LifePlayer-arm64.apk",
-    "sha256_arm64":  "385839216d1eca6aa078cfd13df6ed20f65cd6baa75fb69f9b5b2a187f4282e7",
-    "size_arm64":  59222897,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.28/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.28/LifePlayer-arm64.apk",
+    "versionCode":  41,
+    "versionName":  "2.29",
+    "url":  "https://lifeplayertv.com/dl/v2.29/LifePlayer.apk",
+    "sha256":  "e204080f920e094cc4cda21e055c80bcb2b8d6e3c398f6bb8b55c9c3d9eb6d42",
+    "size":  46446247,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.29/LifePlayer-arm64.apk",
+    "sha256_arm64":  "84716b0e9a29bc3006d753290dd7dc4a34904a9218d61ecfc1ece8617a0c0f1d",
+    "size_arm64":  59236509,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.29/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.29/LifePlayer-arm64.apk",
     "notes":  {
-                  "fr":  "• Réglages repensés : rubriques à gauche avec leur état, carte d\u0027accès, playlists à renommer ou supprimer par appui long\n• Recherche premium : résultats rangés par type (chaînes, films et séries), filtres Tout / Chaînes / Films / Séries, lettres trouvées en or",
-                  "en":  "• Redesigned settings: sections on the left with their status, access card, rename or delete a playlist with a long press\n• Premium search: results grouped by type (channels, movies and series), All / Channels / Movies / Series filters, matching letters in gold"
+                  "fr":  "• Chaîne bloquée : la lecture se relance toute seule après 5 secondes\n• Nouvel écran de bienvenue pendant l\u0027essai : licence par télé, jours restants, activation par QR code ou chez votre revendeur",
+                  "en":  "• Frozen channel: playback restarts by itself after 5 seconds\n• New welcome screen during the trial: one licence per TV, days left, activation by QR code or through your reseller"
               }
 }
