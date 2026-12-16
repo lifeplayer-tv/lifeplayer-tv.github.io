@@ -582,9 +582,21 @@ var App = (function () {
     } catch (e) { again(); return; }
     Promise.resolve(p).then(function () {
       if (Panel.locked() && (!cur || cur.name !== 'activation')) { Player.stop(); stack = []; cur = null; show({ name: 'activation' }); }
-      else if (!Panel.locked() && cur && cur.name === 'activation') { stack = []; cur = null; show({ name: state.source ? 'home' : 'setup' }); }
+      else if (!Panel.locked() && cur && cur.name === 'activation') { stack = []; cur = null; show({ name: welcomeWanted() ? 'welcome' : state.source ? 'home' : 'setup' }); }
+      // Licence activée pendant la bienvenue : on passe directement à l'appli
+      else if (cur && cur.name === 'welcome' && !Panel.inTrial()) welcomeDone();
       if (cur && cur.def.refresh) cur.def.refresh();
     }).catch(function (e) { try { console.warn('panel', e); } catch (x) {} }).then(again, again);
+  }
+
+  /* ------------------------------------------------------------------ Bienvenue (licence et essai) */
+  // Affichée à chaque ouverture pendant l'essai ; « Commencer l'essai » la ferme jusqu'à la prochaine ouverture
+  var welcomeClosed = false;
+  function welcomeWanted() { return !welcomeClosed && Panel.inTrial(); }
+  function welcomeDone() {
+    welcomeClosed = true;
+    stack = []; if (cur && cur.def.leave) try { cur.def.leave(); } catch (e) {} cur = null;
+    show({ name: Panel.locked() ? 'activation' : state.source ? 'home' : 'setup' });
   }
 
   /* ------------------------------------------------------------------ Démarrage */
@@ -651,7 +663,7 @@ var App = (function () {
       })();
     } else introPct = 100;
       scheduleIntroEnd();
-      show({ name: Panel.locked() ? 'activation' : (state.source ? 'home' : 'setup') });
+      show({ name: Panel.locked() ? 'activation' : welcomeWanted() ? 'welcome' : (state.source ? 'home' : 'setup') });
       panelLoop();
       if (state.provider) state.provider.expiry().then(function (e) { state.expiry = e; if (cur && cur.def.refresh) cur.def.refresh(); }, function () {});
     });
@@ -674,7 +686,7 @@ var App = (function () {
     }
   });
 
-  return { register: register, go: go, back: back, home: home, exit: exitApp, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
+  return { register: register, go: go, back: back, home: home, exit: exitApp, welcomeDone: welcomeDone, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
     pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };

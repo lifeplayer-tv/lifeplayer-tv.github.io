@@ -127,6 +127,10 @@ var Panel = (function () {
   }
   probe();
   function siteUrl() { probe(); return currentSite() + '/#mac=' + mac + '&code=' + code; }
+  /** Page d'activation du site, MAC et code déjà remplis (après « # », jamais envoyés au serveur). */
+  function activationUrl() { probe(); return currentSite() + '/activation.html#mac=' + mac + '&code=' + code; }
+  /** Écran de bienvenue : pendant l'essai, ou tant que le panel n'a jamais répondu. */
+  function inTrial() { return !state.access || effective(state.access) === 'trial'; }
 
   I18N.add({
     fr: {
@@ -140,6 +144,6 @@ var Panel = (function () {
   });
 
   return { mac: mac, code: code, state: state, hello: hello, report: report, locked: locked, label: label, effective: effective,
-    siteUrl: siteUrl, probe: probe,
+    siteUrl: siteUrl, probe: probe, activationUrl: activationUrl, inTrial: inTrial,
     get siteLabel() { return currentSite().replace(/^https?:\/\//, ''); } };
 })();
