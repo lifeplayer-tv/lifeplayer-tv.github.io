@@ -81,11 +81,17 @@ var Api = (function () {
               url: server + '/live/' + user + '/' + pass + '/' + s.stream_id + '.' + ext,
               archive: String(s.tv_archive) === '1' ? (Number(s.tv_archive_duration) || 1) : 0 };
           }
+          var o;
           if (kind === 'movie') {
-            return { id: String(s.stream_id), name: s.name || '', logo: s.stream_icon || '', cat: String(s.category_id), kind: 'movie',
+            o = { id: String(s.stream_id), name: s.name || '', logo: s.stream_icon || '', cat: String(s.category_id), kind: 'movie',
               url: server + '/movie/' + user + '/' + pass + '/' + s.stream_id + '.' + (s.container_extension || 'mp4'), rating: s.rating, added: +s.added || 0 };
+          } else {
+            o = { id: String(s.series_id), name: s.name || '', logo: s.cover || '', cat: String(s.category_id), kind: 'series', rating: s.rating, added: +(s.last_modified || s.added) || 0 };
           }
-          return { id: String(s.series_id), name: s.name || '', logo: s.cover || '', cat: String(s.category_id), kind: 'series', rating: s.rating, added: +(s.last_modified || s.added) || 0 };
+          // Numéro TMDB, si le fournisseur le met dans la liste : sert à afficher l'âge conseillé sur les affiches de la Recherche
+          var tm = String(s.tmdb || s.tmdb_id || '').trim();
+          if (/^\d{1,9}$/.test(tm) && +tm > 0) o.tmdb = tm;
+          return o;
         });
         return { categories: cats, items: items };
       });

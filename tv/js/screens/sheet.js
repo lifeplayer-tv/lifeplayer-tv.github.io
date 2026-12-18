@@ -459,7 +459,11 @@
       }, function () { return { age: ag, warn: d.warnings || [] }; });
     });
   }
-  window.LPAudience = { of: audienceOf };
+  // Âge conseillé seul, par numéro TMDB (affiches de la Recherche) : années (0 = tous publics) ou null
+  function ageByTmdb(tmdb, series) {
+    return lookupAge(tmdb, series).then(function (res) { return res.years >= 0 ? res.years : null; }, function () { return null; });
+  }
+  window.LPAudience = { of: audienceOf, byTmdb: ageByTmdb };
 
   function fillDetails(d) {
     var it = S.item;

@@ -49,7 +49,11 @@
       col_live_badge: 'DIRECT',
       col_all: 'Tout', col_live_now: '● En direct', col_film: 'Film', col_serie: 'Série',
       col_nres_one: '1 résultat', col_nres: '{n} résultats', col_sec_mv: 'Films et séries',
-      col_f_ok: 'Ouvrir le clavier / regarder', col_f_rows: 'Passer d\'une rangée à l\'autre', col_f_long: 'Ajouter aux favoris', col_f_back: 'Revenir', col_f_long_key: 'OK long'
+      col_f_ok: 'Ouvrir le clavier / regarder', col_f_rows: 'Passer d\'une rangée à l\'autre', col_f_long: 'Ajouter aux favoris', col_f_back: 'Revenir', col_f_long_key: 'OK long',
+      col_recent: 'Recherches récentes', col_recent_rm: 'Retirée des recherches récentes', col_tips: 'Astuces',
+      col_tip1_t: 'Chaînes, films et séries', col_tip1_d: 'Une seule recherche couvre tout : les résultats sont rangés par type.',
+      col_tip2_t: '2 lettres suffisent', col_tip2_d: 'Les accents et les majuscules ne comptent pas : « soeur » trouve « Sœurs ».',
+      col_tip3_t: 'Gardez vos trouvailles', col_tip3_d: 'Appui long sur OK sur un résultat pour l\'ajouter aux favoris. Appui long sur une recherche récente pour la retirer.'
     },
     en: {
       col_fav_title: 'Favorites',
@@ -94,7 +98,11 @@
       col_live_badge: 'LIVE',
       col_all: 'All', col_live_now: '● Live', col_film: 'Movie', col_serie: 'Series',
       col_nres_one: '1 result', col_nres: '{n} results', col_sec_mv: 'Movies and series',
-      col_f_ok: 'Open the keyboard / watch', col_f_rows: 'Move between rows', col_f_long: 'Add to favorites', col_f_back: 'Go back', col_f_long_key: 'Long OK'
+      col_f_ok: 'Open the keyboard / watch', col_f_rows: 'Move between rows', col_f_long: 'Add to favorites', col_f_back: 'Go back', col_f_long_key: 'Long OK',
+      col_recent: 'Recent searches', col_recent_rm: 'Removed from recent searches', col_tips: 'Tips',
+      col_tip1_t: 'Channels, movies and series', col_tip1_d: 'One search covers everything: results are grouped by type.',
+      col_tip2_t: '2 letters are enough', col_tip2_d: 'Accents and capitals don\'t matter: “soeur” finds “Sœurs”.',
+      col_tip3_t: 'Keep your finds', col_tip3_d: 'Long press OK on a result to add it to your favorites. Long press a recent search to remove it.'
     }
   });
 
@@ -209,12 +217,37 @@
       '.col-s2 .srch-pt.focused .im { border-color: #e2b85a; box-shadow: 0 0 0 6px rgba(226,184,90,.14), 0 20px 44px rgba(0,0,0,.55); }',
       '.col-s2 .srch-pt.focused { -webkit-transform: scale(1.05); transform: scale(1.05); }',
       '.col-s2 mark { background: none; color: #e2b85a; }',
+      '.col-s2 .srch-rc-row { display: flex; flex-wrap: wrap; margin-bottom: 22px; }',
+      '.col-s2 .srch-rc { display: flex; align-items: center; padding: 14px 26px; border-radius: 18px; background: #1a1029; margin: 0 16px 16px 0; font-size: 24px; color: #f6eedd; border: 3px solid transparent; }',
+      '.col-s2 .srch-rc i { font-style: normal; color: #8f7fa3; margin-right: 14px; }',
+      '.col-s2 .srch-rc.focused { border-color: #e2b85a; background: rgba(226,184,90,.12); }',
+      '.col-s2 .srch-tips { display: flex; }',
+      '.col-s2 .srch-tc { flex: 1; margin-right: 22px; border-radius: 22px; padding: 26px 30px; background: #1a1029; border: 1px solid rgba(226,184,90,.14); }',
+      '.col-s2 .srch-tc:last-child { margin-right: 0; }',
+      '.col-s2 .srch-tc .ic { width: 54px; height: 54px; border-radius: 14px; background: #231536; color: #e2b85a; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; margin-bottom: 16px; }',
+      '.col-s2 .srch-tc .t { font-size: 26px; font-weight: 700; color: #f6eedd; }',
+      '.col-s2 .srch-tc .d { font-size: 20px; color: #8f7fa3; margin-top: 6px; line-height: 1.4; }',
       '.col-s2 .srch-foot { position: absolute; left: 120px; right: 0; bottom: 0; height: 70px; display: flex; align-items: center; padding-left: 46px; border-top: 1px solid rgba(226,184,90,.14); background: #08040e; font-size: 21px; color: #b9a9c9; }',
       '.col-s2 .srch-foot > div { margin-right: 44px; white-space: nowrap; }',
       '.col-s2 .srch-foot b { display: inline-block; padding: 3px 12px; border-radius: 8px; background: #231536; color: #f6eedd; margin-right: 10px; font-size: 19px; }'
     ].join('\n');
     document.head.appendChild(s);
   }
+
+  /* Recherches récentes (8 au plus, la plus récente d'abord), gardées sur la télé */
+  var RECENT_KEY = 'search_recent';
+  function recentList() {
+    var a = U.store.get(RECENT_KEY, []);
+    return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x.trim(); }) : [];
+  }
+  function addRecent(q) {
+    q = String(q || '').trim();
+    if (q.length < 2) return;
+    var k = norm(q), a = recentList().filter(function (x) { return norm(x) !== k; });
+    a.unshift(q);
+    U.store.set(RECENT_KEY, a.slice(0, 8));
+  }
+  function removeRecent(q) { U.store.set(RECENT_KEY, recentList().filter(function (x) { return x !== q; })); }
 
   /** Minuscules sans accents (é → e, œ → oe) pour une recherche tolérante. */
   var ASCII = /^[\x00-\x7f]*$/;
@@ -489,7 +522,7 @@
       S.items = [];
 
       if (!isFav && !queryOk()) {
-        content.appendChild(emptyState(T('col_search_min'), T('col_type_hint')));
+        renderHome();
         updateHelp();
         if (hadFocus) Nav.focus(S.input);
         return;
@@ -589,6 +622,56 @@
       return a.concat(b);
     }
 
+    /** Recherche vide : recherches récentes (OK = relancer, appui long = retirer) et astuces. */
+    function renderHome() {
+      var box = el('div.srch-home'), rec = recentList();
+      if (rec.length) {
+        var row = el('div.srch-rc-row');
+        rec.forEach(function (q) {
+          var c = el('div.srch-rc.focusable', null, [el('i', { text: '↺' }), document.createTextNode(q)]);
+          c.addEventListener('select', function () {
+            clearTimeout(S.timer);
+            S.input.value = q;
+            setQuery(q);
+            var f = S.content.querySelector('.focusable');
+            Nav.focus(f || S.input);
+          });
+          c.addEventListener('longselect', function () {
+            removeRecent(q);
+            UI.toast(T('col_recent_rm'), 1500);
+            var next = c.nextSibling || c.previousSibling;
+            if (next) { c.parentNode.removeChild(c); Nav.focus(next); } else { renderContent(); Nav.focus(S.input); }
+          });
+          row.appendChild(c);
+        });
+        box.appendChild(el('div.srch-st', { text: T('col_recent') }));
+        box.appendChild(row);
+      }
+      var tips = el('div.srch-tips');
+      // pas d'émoji : les vieilles télés n'en ont pas toutes
+      [['TV', 1], ['Aa', 2], ['★', 3]].forEach(function (t) {
+        tips.appendChild(el('div.srch-tc', null, [el('div.ic', { text: t[0] }), el('div.t', { text: T('col_tip' + t[1] + '_t') }), el('div.d', { text: T('col_tip' + t[1] + '_d') })]));
+      });
+      box.appendChild(el('div.srch-st', { text: T('col_tips') }));
+      box.appendChild(tips);
+      S.content.appendChild(box);
+    }
+
+    /** Âge conseillé sur les affiches (numéro TMDB de la liste ; relais du serveur, jamais le fournisseur), une affiche après l'autre. */
+    function fillAges(list, tok) {
+      var A = window.LPAudience;
+      if (!A || !A.byTmdb) return;
+      (function next(i) {
+        if (i >= list.length || tok !== S.token || !connected()) return;
+        var it = list[i].it, badge = list[i].badge;
+        A.byTmdb(it.tmdb, it.kind === 'series').then(function (age) {
+          if (tok !== S.token) return;
+          if (age != null) { badge.textContent = age <= 0 ? 'TP' : age + '+'; badge.style.display = ''; }
+          next(i + 1);
+        });
+      })(0);
+    }
+
     /** Onglet « Tout » : chaînes en cartes, puis films et séries en affiches. */
     function renderAll(hadFocus, tok) {
       var content = S.content, missing = null;
@@ -635,11 +718,13 @@
         box.appendChild(row);
       }
       if (vod.length) {
-        var prow = el('div.srch-row'), mc = prep('movie', loaded('movie')).cats, sc = prep('series', loaded('series')).cats;
+        var prow = el('div.srch-row'), mc = prep('movie', loaded('movie')).cats, sc = prep('series', loaded('series')).cats, ages = [];
         vod.slice(0, 7).forEach(function (it) {
           var fav = el('span.fv', { text: App.isFav(it) ? '♥' : '' });
+          var badge = el('span.rt', { style: { display: 'none' } });   // âge conseillé, affiché dès qu'il est connu
+          if (it.tmdb) ages.push({ it: it, badge: badge });
           var im = el('div.im', it.logo ? { style: { backgroundImage: 'url("' + it.logo.replace(/"/g, '%22') + '"), linear-gradient(160deg, #3b1a63, #140a22)' } } : { text: (U.splitTitle(it.name).title || '?').slice(0, 2).toUpperCase() }, [
-            it.rating && Number(it.rating) > 0 ? el('span.rt', { text: '★ ' + Math.round(Number(it.rating)) }) : null, fav
+            badge, fav
           ]);
           var cat = (it.kind === 'series' ? sc : mc)[it.cat];
           var card = el('div.srch-pt.focusable', null, [im, el('div.t', null, hl(it.name)),
@@ -651,6 +736,7 @@
         });
         box.appendChild(sec(T('col_sec_mv'), vod.length));
         box.appendChild(prow);
+        fillAges(ages, tok);
       }
       content.appendChild(box);
       if (hadFocus && first) Nav.focus(first._zone || first);
@@ -779,6 +865,7 @@
       },
 
       saveState: function () {
+        if (!isFav && queryOk()) addRecent(S.query);   // on quitte la Recherche vers un résultat : recherche gardée
         return { kind: S.kind, query: S.query, index: S.list ? S.list.index : 0, focusList: !!S.list && Nav.current === S.list };
       },
 
