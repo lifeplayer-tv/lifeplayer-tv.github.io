@@ -1,0 +1,16 @@
+{
+    "versionCode":  41,
+    "versionName":  "2.29",
+    "url":  "https://lifeplayertv.com/dl/v2.29/LifePlayer.apk",
+    "sha256":  "e204080f920e094cc4cda21e055c80bcb2b8d6e3c398f6bb8b55c9c3d9eb6d42",
+    "size":  46446247,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.29/LifePlayer-arm64.apk",
+    "sha256_arm64":  "84716b0e9a29bc3006d753290dd7dc4a34904a9218d61ecfc1ece8617a0c0f1d",
+    "size_arm64":  59236509,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.29/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.29/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Chaîne bloquée : la lecture se relance toute seule après 5 secondes\n• Nouvel écran de bienvenue pendant l\u0027essai : licence par télé, jours restants, activation par QR code ou chez votre revendeur",
+                  "en":  "• Frozen channel: playback restarts by itself after 5 seconds\n• New welcome screen during the trial: one licence per TV, days left, activation by QR code or through your reseller"
+              }
+}
