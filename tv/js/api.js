@@ -138,6 +138,18 @@ var Api = (function () {
   }
 
   /* ================================================================== M3U */
+  // Titre d'une ligne #EXTINF : tout ce qui suit la premiere virgule hors des guillemets des attributs
+  // (un titre peut contenir des virgules : « Film, Le (2012) »).
+  function extinfTitle(l) {
+    var q = false;
+    for (var i = 0; i < l.length; i++) {
+      var c = l.charAt(i);
+      if (c === '"') q = !q;
+      else if (c === ',' && !q) return l.slice(i + 1).trim();
+    }
+    return '';
+  }
+
   function M3u(src) {
     var parsed = null;
     function parse() {
@@ -152,7 +164,7 @@ var Api = (function () {
           if (l.indexOf('#EXTINF') === 0) {
             var a = {};
             l.replace(/([\w-]+)="([^"]*)"/g, function (_, k, v) { a[k.toLowerCase()] = v; });
-            info = { name: l.slice(l.lastIndexOf(',') + 1).trim() || a['tvg-name'] || '—', logo: a['tvg-logo'] || '', group: a['group-title'] || T('api_no_category'), epg: a['tvg-id'] || '' };
+            info = { name: extinfTitle(l) || a['tvg-name'] || '—', logo: a['tvg-logo'] || '', group: a['group-title'] || T('api_no_category'), epg: a['tvg-id'] || '' };
           } else if (l.charAt(0) !== '#' && info) {
             var kind = /\/movie\//.test(l) ? 'movie' : /\/series\//.test(l) ? 'movie' : 'live';
             var bucket = res[kind];
