@@ -1,0 +1,16 @@
+{
+    "versionCode":  42,
+    "versionName":  "2.30",
+    "url":  "https://lifeplayertv.com/dl/v2.30/LifePlayer.apk",
+    "sha256":  "040e8748a707541ce9301061c4843f17ffd00a9651cca7a80b276f31515bc291",
+    "size":  46466587,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.30/LifePlayer-arm64.apk",
+    "sha256_arm64":  "fa06d561700e890d918dd35b13401664dedfcbaea86d71b2fa96307a77b3c1b2",
+    "size_arm64":  59256849,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.30/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.30/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Recherche : vos dernières recherches et des astuces dès l\u0027ouverture\n• Recherche : l\u0027âge conseillé s\u0027affiche sur les affiches des films et séries",
+                  "en":  "• Search: your recent searches and tips as soon as it opens\n• Search: the recommended age is shown on movie and series posters"
+              }
+}
