@@ -67,11 +67,11 @@ body { font-family: "SamsungOne", "Roboto", "Segoe UI", Arial, sans-serif; color
 #intro .intro-div img { width: 100%; height: 100%; display: block; }
 #intro .intro-tag { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-size: 34px; color: var(--muted); letter-spacing: 2px;
   opacity: 0; -webkit-transform: translateY(24px); transform: translateY(24px);
-  -webkit-animation: introUp .7s ease-out 2.05s forwards; animation: introUp .7s ease-out 2.05s forwards; }
+  -webkit-animation: introUp .7s ease-out .6s forwards; animation: introUp .7s ease-out .6s forwards; }
 /* Barre de chargement : contour or, remplissage rayé violet → or, pourcentage dans la case de droite (ajouté par app.js) */
 #intro .intro-bar { position: absolute; left: 50%; top: 880px; width: 760px; height: 66px; margin-left: -380px; border-radius: 33px; overflow: hidden;
   background: linear-gradient(90deg, #9a6a1c, #f6d98d 55%, #e2b85a 80%, #b07a22);
-  opacity: 0; -webkit-animation: introFade .4s ease-out 2.05s forwards; animation: introFade .4s ease-out 2.05s forwards; }
+  opacity: 0; -webkit-animation: introFade .4s ease-out .6s forwards; animation: introFade .4s ease-out .6s forwards; }
 #intro .intro-bar:before { content: ''; position: absolute; left: 4px; top: 4px; bottom: 4px; right: 154px; border-radius: 29px 0 0 29px; background: #17110a; }
 #intro .intro-bar:after { content: ''; position: absolute; right: 4px; top: 4px; bottom: 4px; width: 150px; border-radius: 0 29px 29px 0;
   background: linear-gradient(135deg, #f6d98d, #e2b85a 50%, #b07a22); }
@@ -79,7 +79,7 @@ body { font-family: "SamsungOne", "Roboto", "Segoe UI", Arial, sans-serif; color
   background: repeating-linear-gradient(60deg, rgba(255,248,225,0) 0, rgba(255,248,225,0) 22px, rgba(255,248,225,.55) 22px, rgba(255,248,225,.55) 30px),
     linear-gradient(90deg, #4a1f73, #8b5cc7 35%, #e2b85a 85%, #f6d98d);
   -webkit-clip-path: inset(0 100% 0 0 round 22px); clip-path: inset(0 100% 0 0 round 22px);
-  -webkit-animation: introFill 1.3s ease-in-out 2.1s forwards; animation: introFill 1.3s ease-in-out 2.1s forwards; }
+  -webkit-animation: introFill 2.6s ease-in-out .7s forwards; animation: introFill 2.6s ease-in-out .7s forwards; }
 #intro .intro-pct { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 150px; z-index: 2; display: -webkit-flex; display: flex;
   -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
   font-size: 34px; font-weight: 700; color: #1a0b2e; letter-spacing: 1px; }

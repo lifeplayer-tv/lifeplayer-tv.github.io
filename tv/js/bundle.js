@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.33';
+window.LP_APP_VERSION = '2.34';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2388,6 +2388,8 @@ var U = (function () {
      Choisi au démarrage (changer de thème bleu ⇄ autre relance l'interface) : les ors deviennent bleu électrique,
      les violets bleu nuit, les ivoires et beiges blanc glacé ou gris bleuté ; rouges, verts, blancs et noirs ne changent pas.
      Logos et images de l'accueil : versions « _blue » des fichiers d'origine. */
+  // Ancien thème 1 « Diamant améthyste » = violet + option Diamant (le Diamant s'applique maintenant au violet comme au bleu)
+  if (store.get('ui_theme', 0) === 1) { store.set('ui_theme', 0); store.set('lp_diamond', true); }
   var BLUE = store.get('ui_theme', 0) === 2;
   var BLUE_TOKENS = { e2b85a: '2e9bff', b07a22: '1662d0', f8e7b0: 'bfe6ff', '4a1f73': '0e3a78', '8b5cc7': '5fb8ff', '0b0612': '04060b',
     '1a1029': '0a1120', '2c1a45': '10213f', b4a99c: '8c9db8', '1a0b2e': '02101f', f6eedd: 'eef5ff' };
@@ -2427,6 +2429,11 @@ var U = (function () {
       var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
       return '#' + hx(o[0]) + hx(o[1]) + hx(o[2]) + (v.length === 8 ? v.substr(6, 2) : '');
     });
+    // couleurs codées « %23rrggbb » des images SVG intégrées (matelassé Diamant)
+    s = s.replace(/%23([0-9a-fA-F]{6})(?![0-9a-fA-F])/g, function (all, v) {
+      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      return '%23' + hx(o[0]) + hx(o[1]) + hx(o[2]);
+    });
     return s.replace(/rgb(a?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, function (all, a, r, g, b, al) {
       var o = blueRgb(+r, +g, +b);
       return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
@@ -2435,13 +2442,17 @@ var U = (function () {
   /** Chemin d'image : logo « Lifeplayer TV » (le même dans tous les thèmes, nom inclus) et, en thème bleu, images de l'accueil en bleu */
   function themeImg(p) {
     if (typeof p !== 'string') return p;
-    p = p.replace(/img\/(logo_mark|logo_horizontal|home_logo)(_blue)?\.png/g, 'img/lp_logo.png');
+    // Logo net : fichier réduit à l'avance selon la taille affichée (le navigateur réduit mal une grande image)
+    p = p.replace(/img\/logo_mark(_blue)?\.png/g, 'img/lp_logo_240.png').replace(/img\/logo_horizontal(_blue)?\.png/g, 'img/lp_logo_360.png')
+      .replace(/img\/home_logo(_blue)?\.png/g, 'img/lp_logo_540.png');
     if (!BLUE) return p;
     return p.replace(/img\/(logo_word|logo_divider|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
   }
   function themeText(s) { return themeColors(themeImg(s)); }
   // Écran de démarrage (index.html installé sur la télé) : nouveau logo, quel que soit le thème
   Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+  // Grand logo de l'écran de démarrage : image pleine taille
+  Array.prototype.slice.call(document.querySelectorAll('#intro img')).forEach(function (im) { if (/lp_logo/.test(im.getAttribute('src'))) im.setAttribute('src', 'img/lp_logo.png'); });
   if (BLUE) {
     // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
     Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
@@ -2455,6 +2466,19 @@ var U = (function () {
     });
     // Dégradés déjà présents dans index.html
     Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
+    // Touches d'or du logo gardées en bleu : titres en relief, cadres des tuiles, barre de chargement (règles non converties)
+    var gold = document.createElement('style'); gold.setAttribute('data-gold', '');
+    gold.textContent = [
+      '#stage .home .tile .name, #stage .home .clock .h, #stage .header .clock, #stage .lux-title, #stage .lp-lt, #stage #intro .intro-brand b, #stage .sh-title {',
+      ' background-image: linear-gradient(180deg, #fff7dc 0%, #f8e7b0 16%, #e2b85a 44%, #a86f1c 58%, #e9c877 80%, #fff1c8 100%);',
+      ' -webkit-filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6)); filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6)); }',
+      '#stage .home .tile:before { background: linear-gradient(135deg, #f8e7b0 0%, #6b4510 12%, #f3d690 25%, #4e310a 37%, #f8e7b0 50%, #7a4f12 62%, #f1d48a 75%, #4e310a 87%, #f8e7b0 100%); }',
+      '#intro .intro-bar { background: linear-gradient(90deg, #9a6a1c, #f6d98d 55%, #e2b85a 80%, #b07a22); }',
+      '#intro .intro-bar:before { background: #17110a; }',
+      '#intro .intro-bar:after { background: linear-gradient(135deg, #f6d98d, #e2b85a 50%, #b07a22); }',
+      '#intro .intro-pct { color: #1a0b2e; }'
+    ].join('\n');
+    document.head.appendChild(gold);
   }
 
   /* ---------- SHA-256 (pour l'identifiant d'appareil) ---------- */
@@ -4078,7 +4102,10 @@ var App = (function () {
 
   /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or),
      2 = « Noir & Bleu électrique » (partout, accueil et logo compris ; couleurs converties au démarrage, voir util.js) */
-  function theme() { var v = U.store.get('ui_theme', 0); return v === 1 || v === 2 ? v : 0; }
+  function theme() { return U.store.get('ui_theme', 0) === 2 ? 2 : 0; }
+  /** Option Diamant (matelassé en pointes de diamant), valable avec le violet comme avec le bleu ; l'accueil n'en a pas */
+  function diamond() { return !!U.store.get('lp_diamond', false); }
+  function setDiamond(on) { U.store.set('lp_diamond', !!on); applyTheme(); }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -4088,11 +4115,12 @@ var App = (function () {
         '<radialGradient id="lpGraphite"><stop offset="0" stop-color="#3a3042"/><stop offset="1" stop-color="#141018"/></radialGradient></defs></svg>';
       document.body.insertBefore(d.firstChild, document.body.firstChild);
     }
-    document.body.classList.toggle('lp-diamond', theme() === 1 && !(cur && cur.name === 'home'));
+    document.body.classList.toggle('lp-diamond', diamond() && !(cur && cur.name === 'home'));
     document.body.classList.toggle('lp-blue', theme() === 2);
   }
   function setTheme(v) {
-    v = v === 1 || v === 2 ? v : 0;
+    if (v === 1) { U.store.set('lp_diamond', true); v = 0; }
+    v = v === 2 ? 2 : 0;
     var wasBlue = theme() === 2;
     U.store.set('ui_theme', v);
     // Le thème bleu est appliqué au démarrage : on relance l'interface (en revenant aux Réglages) pour l'activer ou le retirer
@@ -4663,7 +4691,7 @@ var App = (function () {
     I18N.init(function () {
       document.documentElement.lang = I18N.lang;
       var tag = U.$('#intro-tag'); if (tag) tag.textContent = T('app_intro_tag');
-    // Pourcentage de la barre de chargement, au rythme du remplissage (CSS : 1,3 s à partir de 2,1 s)
+    // Pourcentage de la barre de chargement, au rythme du remplissage (CSS : 2,6 s à partir de 0,7 s)
     var bar = U.$('#intro .intro-bar');
     if (bar) {
       var pc = bar.querySelector('.intro-pct');
@@ -4710,7 +4738,7 @@ var App = (function () {
   return { register: register, go: go, back: back, home: home, exit: exitApp, welcomeDone: welcomeDone, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
-    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };
+    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, get current() { return cur; } };
 })();
 
 ;
@@ -9433,7 +9461,9 @@ var App = (function () {
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir et bleu électrique',
+      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or',
+      set_theme_colors: 'Couleurs', set_theme_dia: 'Style Diamant', set_theme_dia_short: 'Diamant', set_theme_dia_help: 'Matelassé en pointes de diamant, avec le violet comme avec le bleu.',
+      set_theme_on: 'Activé', set_theme_off: 'Désactivé',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata · ce produit utilise l\'API TMDB sans être approuvé ni certifié par TMDB',
       set_keys: 'Télécommande',
@@ -9507,7 +9537,9 @@ var App = (function () {
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black & Electric Blue',
+      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold',
+      set_theme_colors: 'Colours', set_theme_dia: 'Diamond style', set_theme_dia_short: 'Diamond', set_theme_dia_help: 'Diamond-point quilting, with purple or blue.',
+      set_theme_on: 'On', set_theme_off: 'Off',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata · this product uses the TMDB API but is not endorsed or certified by TMDB',
       set_keys: 'Remote control',
@@ -9563,7 +9595,7 @@ var App = (function () {
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') };
+      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -9666,7 +9698,10 @@ var App = (function () {
       '.set-pill { border-radius: 12px; font-size: 30px; padding: 12px 24px; min-width: 0; }',
       '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
       '.set-langs { flex-direction: row; display: flex; }',
-      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 640px; }',
+      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 680px; }',
+      '.set-dia { display: flex; flex-direction: row; }',
+      '.set-dia > .btn, .set-dia > .btn + .btn { margin: 0 24px 0 0 !important; font-size: 32px; padding: 22px 40px; }',
+      '.set-th-h { color: #f6eedd; font-size: 30px; font-weight: 700; margin: 6px 0 18px; }',
       '.set-langs > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
       '.set-themes > .btn, .set-themes > .btn + .btn { margin: 0 0 22px 0 !important; font-size: 32px; padding: 22px 40px; justify-content: flex-start; }',
       '.set-actions > .btn + .btn { margin-left: 24px; }',
@@ -9912,12 +9947,19 @@ var App = (function () {
 
   /** Thème : deux gros boutons, celui en cours mis en avant ; le changement est immédiat (l'accueil reste Noir & Or) */
   function buildTheme() {
-    var cur = App.theme();
+    // Couleurs (violet ou bleu) puis option Diamant, valable avec les deux
+    var cur = App.theme(), dia = App.diamond();
     var box = el('div.set-themes');
-    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
       box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
     });
-    return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }), el('div.set-desc', { text: T('set_help_theme') }), box]);
+    var dbox = el('div.set-dia');
+    [{ on: true, ic: '◆', k: 'set_theme_on' }, { on: false, ic: '○', k: 'set_theme_off' }].forEach(function (o) {
+      dbox.appendChild(UI.button(T(o.k), o.ic, { primary: o.on === dia, onSelect: function () { App.setDiamond(o.on); showSection('theme'); } }));
+    });
+    return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }),
+      el('div.set-th-h', { text: T('set_theme_colors') }), box,
+      el('div.set-th-h', { text: T('set_theme_dia') }), el('div.set-desc', { text: T('set_theme_dia_help') }), dbox]);
   }
 
   function buildAbout() {

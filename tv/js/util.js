@@ -88,6 +88,8 @@ var U = (function () {
      Choisi au démarrage (changer de thème bleu ⇄ autre relance l'interface) : les ors deviennent bleu électrique,
      les violets bleu nuit, les ivoires et beiges blanc glacé ou gris bleuté ; rouges, verts, blancs et noirs ne changent pas.
      Logos et images de l'accueil : versions « _blue » des fichiers d'origine. */
+  // Ancien thème 1 « Diamant améthyste » = violet + option Diamant (le Diamant s'applique maintenant au violet comme au bleu)
+  if (store.get('ui_theme', 0) === 1) { store.set('ui_theme', 0); store.set('lp_diamond', true); }
   var BLUE = store.get('ui_theme', 0) === 2;
   var BLUE_TOKENS = { e2b85a: '2e9bff', b07a22: '1662d0', f8e7b0: 'bfe6ff', '4a1f73': '0e3a78', '8b5cc7': '5fb8ff', '0b0612': '04060b',
     '1a1029': '0a1120', '2c1a45': '10213f', b4a99c: '8c9db8', '1a0b2e': '02101f', f6eedd: 'eef5ff' };
@@ -127,6 +129,11 @@ var U = (function () {
       var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
       return '#' + hx(o[0]) + hx(o[1]) + hx(o[2]) + (v.length === 8 ? v.substr(6, 2) : '');
     });
+    // couleurs codées « %23rrggbb » des images SVG intégrées (matelassé Diamant)
+    s = s.replace(/%23([0-9a-fA-F]{6})(?![0-9a-fA-F])/g, function (all, v) {
+      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      return '%23' + hx(o[0]) + hx(o[1]) + hx(o[2]);
+    });
     return s.replace(/rgb(a?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, function (all, a, r, g, b, al) {
       var o = blueRgb(+r, +g, +b);
       return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
@@ -135,13 +142,17 @@ var U = (function () {
   /** Chemin d'image : logo « Lifeplayer TV » (le même dans tous les thèmes, nom inclus) et, en thème bleu, images de l'accueil en bleu */
   function themeImg(p) {
     if (typeof p !== 'string') return p;
-    p = p.replace(/img\/(logo_mark|logo_horizontal|home_logo)(_blue)?\.png/g, 'img/lp_logo.png');
+    // Logo net : fichier réduit à l'avance selon la taille affichée (le navigateur réduit mal une grande image)
+    p = p.replace(/img\/logo_mark(_blue)?\.png/g, 'img/lp_logo_240.png').replace(/img\/logo_horizontal(_blue)?\.png/g, 'img/lp_logo_360.png')
+      .replace(/img\/home_logo(_blue)?\.png/g, 'img/lp_logo_540.png');
     if (!BLUE) return p;
     return p.replace(/img\/(logo_word|logo_divider|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
   }
   function themeText(s) { return themeColors(themeImg(s)); }
   // Écran de démarrage (index.html installé sur la télé) : nouveau logo, quel que soit le thème
   Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+  // Grand logo de l'écran de démarrage : image pleine taille
+  Array.prototype.slice.call(document.querySelectorAll('#intro img')).forEach(function (im) { if (/lp_logo/.test(im.getAttribute('src'))) im.setAttribute('src', 'img/lp_logo.png'); });
   if (BLUE) {
     // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
     Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
@@ -155,6 +166,19 @@ var U = (function () {
     });
     // Dégradés déjà présents dans index.html
     Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
+    // Touches d'or du logo gardées en bleu : titres en relief, cadres des tuiles, barre de chargement (règles non converties)
+    var gold = document.createElement('style'); gold.setAttribute('data-gold', '');
+    gold.textContent = [
+      '#stage .home .tile .name, #stage .home .clock .h, #stage .header .clock, #stage .lux-title, #stage .lp-lt, #stage #intro .intro-brand b, #stage .sh-title {',
+      ' background-image: linear-gradient(180deg, #fff7dc 0%, #f8e7b0 16%, #e2b85a 44%, #a86f1c 58%, #e9c877 80%, #fff1c8 100%);',
+      ' -webkit-filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6)); filter: drop-shadow(0 2px 0 #6b4510) drop-shadow(0 6px 8px rgba(0,0,0,.6)); }',
+      '#stage .home .tile:before { background: linear-gradient(135deg, #f8e7b0 0%, #6b4510 12%, #f3d690 25%, #4e310a 37%, #f8e7b0 50%, #7a4f12 62%, #f1d48a 75%, #4e310a 87%, #f8e7b0 100%); }',
+      '#intro .intro-bar { background: linear-gradient(90deg, #9a6a1c, #f6d98d 55%, #e2b85a 80%, #b07a22); }',
+      '#intro .intro-bar:before { background: #17110a; }',
+      '#intro .intro-bar:after { background: linear-gradient(135deg, #f6d98d, #e2b85a 50%, #b07a22); }',
+      '#intro .intro-pct { color: #1a0b2e; }'
+    ].join('\n');
+    document.head.appendChild(gold);
   }
 
   /* ---------- SHA-256 (pour l'identifiant d'appareil) ---------- */

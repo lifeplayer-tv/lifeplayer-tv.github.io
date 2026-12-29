@@ -61,7 +61,9 @@
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir et bleu électrique',
+      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or',
+      set_theme_colors: 'Couleurs', set_theme_dia: 'Style Diamant', set_theme_dia_short: 'Diamant', set_theme_dia_help: 'Matelassé en pointes de diamant, avec le violet comme avec le bleu.',
+      set_theme_on: 'Activé', set_theme_off: 'Désactivé',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata · ce produit utilise l\'API TMDB sans être approuvé ni certifié par TMDB',
       set_keys: 'Télécommande',
@@ -135,7 +137,9 @@
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black & Electric Blue',
+      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold',
+      set_theme_colors: 'Colours', set_theme_dia: 'Diamond style', set_theme_dia_short: 'Diamond', set_theme_dia_help: 'Diamond-point quilting, with purple or blue.',
+      set_theme_on: 'On', set_theme_off: 'Off',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata · this product uses the TMDB API but is not endorsed or certified by TMDB',
       set_keys: 'Remote control',
@@ -191,7 +195,7 @@
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') };
+      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -294,7 +298,10 @@
       '.set-pill { border-radius: 12px; font-size: 30px; padding: 12px 24px; min-width: 0; }',
       '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
       '.set-langs { flex-direction: row; display: flex; }',
-      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 640px; }',
+      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 680px; }',
+      '.set-dia { display: flex; flex-direction: row; }',
+      '.set-dia > .btn, .set-dia > .btn + .btn { margin: 0 24px 0 0 !important; font-size: 32px; padding: 22px 40px; }',
+      '.set-th-h { color: #f6eedd; font-size: 30px; font-weight: 700; margin: 6px 0 18px; }',
       '.set-langs > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
       '.set-themes > .btn, .set-themes > .btn + .btn { margin: 0 0 22px 0 !important; font-size: 32px; padding: 22px 40px; justify-content: flex-start; }',
       '.set-actions > .btn + .btn { margin-left: 24px; }',
@@ -540,12 +547,19 @@
 
   /** Thème : deux gros boutons, celui en cours mis en avant ; le changement est immédiat (l'accueil reste Noir & Or) */
   function buildTheme() {
-    var cur = App.theme();
+    // Couleurs (violet ou bleu) puis option Diamant, valable avec les deux
+    var cur = App.theme(), dia = App.diamond();
     var box = el('div.set-themes');
-    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
       box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
     });
-    return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }), el('div.set-desc', { text: T('set_help_theme') }), box]);
+    var dbox = el('div.set-dia');
+    [{ on: true, ic: '◆', k: 'set_theme_on' }, { on: false, ic: '○', k: 'set_theme_off' }].forEach(function (o) {
+      dbox.appendChild(UI.button(T(o.k), o.ic, { primary: o.on === dia, onSelect: function () { App.setDiamond(o.on); showSection('theme'); } }));
+    });
+    return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }),
+      el('div.set-th-h', { text: T('set_theme_colors') }), box,
+      el('div.set-th-h', { text: T('set_theme_dia') }), el('div.set-desc', { text: T('set_theme_dia_help') }), dbox]);
   }
 
   function buildAbout() {

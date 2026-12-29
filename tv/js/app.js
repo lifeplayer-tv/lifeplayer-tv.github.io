@@ -70,7 +70,10 @@ var App = (function () {
 
   /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or),
      2 = « Noir & Bleu électrique » (partout, accueil et logo compris ; couleurs converties au démarrage, voir util.js) */
-  function theme() { var v = U.store.get('ui_theme', 0); return v === 1 || v === 2 ? v : 0; }
+  function theme() { return U.store.get('ui_theme', 0) === 2 ? 2 : 0; }
+  /** Option Diamant (matelassé en pointes de diamant), valable avec le violet comme avec le bleu ; l'accueil n'en a pas */
+  function diamond() { return !!U.store.get('lp_diamond', false); }
+  function setDiamond(on) { U.store.set('lp_diamond', !!on); applyTheme(); }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -80,11 +83,12 @@ var App = (function () {
         '<radialGradient id="lpGraphite"><stop offset="0" stop-color="#3a3042"/><stop offset="1" stop-color="#141018"/></radialGradient></defs></svg>';
       document.body.insertBefore(d.firstChild, document.body.firstChild);
     }
-    document.body.classList.toggle('lp-diamond', theme() === 1 && !(cur && cur.name === 'home'));
+    document.body.classList.toggle('lp-diamond', diamond() && !(cur && cur.name === 'home'));
     document.body.classList.toggle('lp-blue', theme() === 2);
   }
   function setTheme(v) {
-    v = v === 1 || v === 2 ? v : 0;
+    if (v === 1) { U.store.set('lp_diamond', true); v = 0; }
+    v = v === 2 ? 2 : 0;
     var wasBlue = theme() === 2;
     U.store.set('ui_theme', v);
     // Le thème bleu est appliqué au démarrage : on relance l'interface (en revenant aux Réglages) pour l'activer ou le retirer
@@ -655,7 +659,7 @@ var App = (function () {
     I18N.init(function () {
       document.documentElement.lang = I18N.lang;
       var tag = U.$('#intro-tag'); if (tag) tag.textContent = T('app_intro_tag');
-    // Pourcentage de la barre de chargement, au rythme du remplissage (CSS : 1,3 s à partir de 2,1 s)
+    // Pourcentage de la barre de chargement, au rythme du remplissage (CSS : 2,6 s à partir de 0,7 s)
     var bar = U.$('#intro .intro-bar');
     if (bar) {
       var pc = bar.querySelector('.intro-pct');
@@ -702,5 +706,5 @@ var App = (function () {
   return { register: register, go: go, back: back, home: home, exit: exitApp, welcomeDone: welcomeDone, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
-    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, get current() { return cur; } };
+    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, get current() { return cur; } };
 })();
