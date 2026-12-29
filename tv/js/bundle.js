@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.31';
+window.LP_APP_VERSION = '2.32';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
