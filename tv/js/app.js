@@ -68,8 +68,9 @@ var App = (function () {
     Nav.setScope(node, entry.focus || (def.firstFocus ? def.firstFocus() : null));
   }
 
-  /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or) */
-  function theme() { return U.store.get('ui_theme', 0) === 1 ? 1 : 0; }
+  /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or),
+     2 = « Noir & Bleu électrique » (partout, accueil et logo compris ; couleurs converties au démarrage, voir util.js) */
+  function theme() { var v = U.store.get('ui_theme', 0); return v === 1 || v === 2 ? v : 0; }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -80,8 +81,16 @@ var App = (function () {
       document.body.insertBefore(d.firstChild, document.body.firstChild);
     }
     document.body.classList.toggle('lp-diamond', theme() === 1 && !(cur && cur.name === 'home'));
+    document.body.classList.toggle('lp-blue', theme() === 2);
   }
-  function setTheme(v) { U.store.set('ui_theme', v === 1 ? 1 : 0); applyTheme(); }
+  function setTheme(v) {
+    v = v === 1 || v === 2 ? v : 0;
+    var wasBlue = theme() === 2;
+    U.store.set('ui_theme', v);
+    // Le thème bleu est appliqué au démarrage : on relance l'interface (en revenant aux Réglages) pour l'activer ou le retirer
+    if (wasBlue !== (v === 2)) { try { sessionStorage.setItem('lpOpenSettings', '1'); } catch (e) {} location.reload(); return; }
+    applyTheme();
+  }
 
   /** Ouvre un écran (replace = remplace l'écran actuel dans l'historique) */
   function go(name, params, replace) {
@@ -663,7 +672,11 @@ var App = (function () {
       })();
     } else introPct = 100;
       scheduleIntroEnd();
+      // Relance après un changement de thème bleu : pas d'écran de bienvenue, retour direct dans Réglages › Thème
+      var backToTheme = false; try { backToTheme = sessionStorage.getItem('lpOpenSettings') === '1'; sessionStorage.removeItem('lpOpenSettings'); } catch (e) {}
+      if (backToTheme) welcomeClosed = true;
       show({ name: Panel.locked() ? 'activation' : welcomeWanted() ? 'welcome' : (state.source ? 'home' : 'setup') });
+      if (backToTheme && cur && cur.name === 'home') go('settings', { section: 'theme' });
       panelLoop();
       if (state.provider) state.provider.expiry().then(function (e) { state.expiry = e; if (cur && cur.def.refresh) cur.def.refresh(); }, function () {});
     });

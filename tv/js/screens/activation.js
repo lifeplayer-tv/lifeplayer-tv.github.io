@@ -133,7 +133,7 @@
     if (document.getElementById('wc-css')) return;
     var s = document.createElement('style'); s.id = 'wc-css'; s.textContent = CSS; document.head.appendChild(s);
   }
-  function html(tag, cls, h) { var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = h; return e; }
+  function html(tag, cls, h) { var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = U.themeColors(h); return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   App.register('welcome', {

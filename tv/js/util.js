@@ -19,15 +19,15 @@ var U = (function () {
         var v = attrs[k];
         if (v === null || v === undefined || v === false) return;
         if (k === 'text') node.textContent = v;
-        else if (k === 'html') node.innerHTML = v;
+        else if (k === 'html') node.innerHTML = themeText(v);
         else if (k === 'style' && typeof v === 'object') Object.keys(v).forEach(function (s) {
           // Télés Samsung (navigateur ancien) : « inset » et « gap » des flex ne sont pas compris
           if (s === 'inset') { node.style.top = node.style.right = node.style.bottom = node.style.left = v[s]; }
           else if (s === 'gap') { node.style.gap = v[s]; node.setAttribute('data-gap', v[s]); }
-          else node.style[s] = v[s];
+          else node.style[s] = typeof v[s] === 'string' ? themeText(v[s]) : v[s];
         });
         else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2), v);
-        else node.setAttribute(k, v === true ? '' : v);
+        else node.setAttribute(k, v === true ? '' : typeof v === 'string' ? themeText(v) : v);
       });
     }
     (children || []).forEach(function (c) {
@@ -83,6 +83,76 @@ var U = (function () {
     },
     del: function (k) { try { localStorage.removeItem('lp_' + k); } catch (e) {} }
   };
+
+  /* ---------- Thème « Noir & Bleu électrique » (ui_theme = 2), comme l'appli Android ----------
+     Choisi au démarrage (changer de thème bleu ⇄ autre relance l'interface) : les ors deviennent bleu électrique,
+     les violets bleu nuit, les ivoires et beiges blanc glacé ou gris bleuté ; rouges, verts, blancs et noirs ne changent pas.
+     Logos et images de l'accueil : versions « _blue » des fichiers d'origine. */
+  var BLUE = store.get('ui_theme', 0) === 2;
+  var BLUE_TOKENS = { e2b85a: '2e9bff', b07a22: '1662d0', f8e7b0: 'bfe6ff', '4a1f73': '0e3a78', '8b5cc7': '5fb8ff', '0b0612': '04060b',
+    '1a1029': '0a1120', '2c1a45': '10213f', b4a99c: '8c9db8', '1a0b2e': '02101f', f6eedd: 'eef5ff' };
+  var BLUE_RAMP = [[0, 4, 20, 60], [0.35, 16, 90, 220], [0.62, 31, 143, 255], [0.82, 0, 194, 255], [1, 225, 245, 255]];
+  function hslRgb(h, s, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60);
+    var p = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
+    return [p[0] + m, p[1] + m, p[2] + m];
+  }
+  /** [r, g, b] de 0 à 255 → couleur du thème bleu */
+  function blueRgb(R, G, B) {
+    var hex = ((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1);
+    if (BLUE_TOKENS[hex]) { var t = BLUE_TOKENS[hex]; return [parseInt(t.substr(0, 2), 16), parseInt(t.substr(2, 2), 16), parseInt(t.substr(4, 2), 16)]; }
+    var r = R / 255, g = G / 255, b = B / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), ch = mx - mn;
+    if (ch < 0.015) return [R, G, B];
+    var h = mx === r ? 60 * (((g - b) / ch) % 6) : mx === g ? 60 * ((b - r) / ch + 2) : 60 * ((r - g) / ch + 4);
+    if (h < 0) h += 360;
+    var l = (mx + mn) / 2, s = (l <= 0 || l >= 1) ? 0 : ch / (1 - Math.abs(2 * l - 1)), o;
+    if (h >= 250 && h < 340) o = hslRgb(218, s, l);
+    else if (h >= 15 && h <= 75 && ch >= 0.25) {
+      var tt = Math.min(1, Math.max(0, (0.2126 * r + 0.7152 * g + 0.0722 * b) * 1.05));
+      o = [225 / 255, 245 / 255, 1];
+      for (var i = 1; i < BLUE_RAMP.length; i++) if (tt <= BLUE_RAMP[i][0]) {
+        var a = BLUE_RAMP[i - 1], z = BLUE_RAMP[i], f = (tt - a[0]) / (z[0] - a[0]);
+        o = [(a[1] + (z[1] - a[1]) * f) / 255, (a[2] + (z[2] - a[2]) * f) / 255, (a[3] + (z[3] - a[3]) * f) / 255]; break;
+      }
+    } else if (h >= 15 && h <= 75) o = hslRgb(212, s, l);
+    else return [R, G, B];
+    return [Math.round(o[0] * 255), Math.round(o[1] * 255), Math.round(o[2] * 255)];
+  }
+  function hx(n) { return (n < 16 ? '0' : '') + Math.max(0, Math.min(255, n)).toString(16); }
+  /** Convertit toutes les couleurs (#rgb, #rrggbb, #rrggbbaa, rgb(), rgba()) d'un texte CSS, HTML ou style */
+  function themeColors(s) {
+    if (!BLUE || typeof s !== 'string') return s;
+    s = s.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, function (all, v) {
+      if (v.length <= 4) v = v.replace(/./g, function (c) { return c + c; });
+      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      return '#' + hx(o[0]) + hx(o[1]) + hx(o[2]) + (v.length === 8 ? v.substr(6, 2) : '');
+    });
+    return s.replace(/rgb(a?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, function (all, a, r, g, b, al) {
+      var o = blueRgb(+r, +g, +b);
+      return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
+    });
+  }
+  /** Chemin d'image du thème : logos et images de l'accueil en version bleue */
+  function themeImg(p) {
+    if (!BLUE || typeof p !== 'string') return p;
+    return p.replace(/img\/(logo_mark|logo_word|logo_horizontal|logo_divider|home_logo|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
+  }
+  function themeText(s) { return themeColors(themeImg(s)); }
+  if (BLUE) {
+    // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
+    Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
+      try {
+        var x = new XMLHttpRequest(); x.open('GET', lk.href, false); x.send();
+        if ((x.status !== 200 && x.status !== 0) || !x.responseText) return;
+        var st = document.createElement('style'); st.setAttribute('data-fixed', '');
+        st.textContent = themeText(x.responseText.replace(/url\((['"]?)\.\.\//g, 'url($1'));
+        lk.parentNode.insertBefore(st, lk); lk.parentNode.removeChild(lk);
+      } catch (e) { /* on garde la feuille d'origine */ }
+    });
+    // Écran de démarrage et dégradés déjà présents dans index.html
+    Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+    Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
+  }
 
   /* ---------- SHA-256 (pour l'identifiant d'appareil) ---------- */
   function sha256(ascii) {
@@ -153,6 +223,7 @@ var U = (function () {
   }
   /** Adapte une feuille de style pour les télés : « inset » → top/right/bottom/left ; « gap » des flex → marges */
   function fixCss(css) {
+    css = themeText(css);
     css = css.replace(/inset\s*:\s*0(px)?\s*(;|(?=}))/g, 'top:0;right:0;bottom:0;left:0;');
     if (flexGapOk) return css;
     var extra = [];
@@ -225,6 +296,7 @@ var U = (function () {
     '☾': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"' + F_ + '/>',
     '♡': '<path d="M12 20s-7.5-4.6-9.2-9.1C1.5 7.5 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.5 0 5.7 3 4.4 6.4C19.5 15.4 12 20 12 20z"' + S_ + '/>',
     '♥': '<path d="M12 20s-7.5-4.6-9.2-9.1C1.5 7.5 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.5 0 5.7 3 4.4 6.4C19.5 15.4 12 20 12 20z"' + F_ + '/>',
+    '⚡': '<path' + F_ + ' d="M13.5 2L4.5 13.5h6.5L10 22l9.5-12H13z"/>',
     '▦': '<rect x="3" y="4" width="18" height="16" rx="2"' + S_ + '/><path d="M3 9.5h18M3 14.5h18M9 4v16"' + S_ + '/>'
   };
   var iconRe = new RegExp('(' + Object.keys(ICONS).map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')️?', 'g');
@@ -272,5 +344,6 @@ var U = (function () {
   }
 
   return { splitTitle: splitTitle, fmtInt: fmtInt, iconize: iconize, iconHtml: iconHtml, fixCss: fixCss, flexGapOk: flexGapOk, $: $, $all: $all, el: el, esc: esc, pad: pad, hhmm: hhmm, dateStr: dateStr, duration: duration,
-    b64decode: b64decode, store: store, sha256: sha256, onTizen: onTizen };
+    b64decode: b64decode, store: store, sha256: sha256, onTizen: onTizen,
+    blue: BLUE, themeColors: themeColors, themeImg: themeImg };
 })();

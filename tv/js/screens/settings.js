@@ -61,7 +61,7 @@
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste',
+      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir et bleu électrique',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata · ce produit utilise l\'API TMDB sans être approuvé ni certifié par TMDB',
       set_keys: 'Télécommande',
@@ -135,7 +135,7 @@
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond',
+      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black & Electric Blue',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata · this product uses the TMDB API but is not endorsed or certified by TMDB',
       set_keys: 'Remote control',
@@ -191,7 +191,7 @@
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : 'set_theme_gold') };
+      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -290,8 +290,10 @@
       '.set-opt-d { font-size: 26px; margin-top: 10px; }',
       '.set-pill { border-radius: 12px; font-size: 30px; padding: 12px 24px; min-width: 0; }',
       '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
-      '.set-langs, .set-themes { flex-direction: row; display: flex; }',
-      '.set-langs > .btn, .set-themes > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
+      '.set-langs { flex-direction: row; display: flex; }',
+      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 640px; }',
+      '.set-langs > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
+      '.set-themes > .btn, .set-themes > .btn + .btn { margin: 0 0 22px 0 !important; font-size: 32px; padding: 22px 40px; justify-content: flex-start; }',
       '.set-actions > .btn + .btn { margin-left: 24px; }',
       /* tailles exactes d'Android (x2) : lignes de playlist, options, lignes d'information */
       '.set-pl { padding: 20px 32px; margin-bottom: 20px; border-radius: 20px; }',
@@ -537,7 +539,7 @@
   function buildTheme() {
     var cur = App.theme();
     var box = el('div.set-themes');
-    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }].forEach(function (o) {
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
       box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
     });
     return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }), el('div.set-desc', { text: T('set_help_theme') }), box]);

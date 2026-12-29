@@ -246,6 +246,7 @@
 
       // Tuiles
       function tile(name, img, icon, box, fn, extra) {
+        img = U.themeImg(img);
         var t = el('div.tile.focusable', { style: { left: box[0] + 'px', top: box[1] + 'px', width: box[2] + 'px', height: box[3] + 'px',
           backgroundImage: img ? 'url(' + img + ')' : 'none' } }, [
           el('div.body', null, [pico(icon, extra && extra.big ? 116 : 80), el('div.name', { text: name }),
@@ -302,7 +303,7 @@
           // Image chargée à part : si elle ne s'affiche pas, on remet l'image habituelle
           var probe = new Image();
           probe.onload = function () { t.style.backgroundImage = 'url("' + last.image.replace(/"/g, '%22') + '")'; };
-          probe.onerror = function () { t.classList.remove('cover'); t.style.backgroundImage = 'url(' + img + ')'; };
+          probe.onerror = function () { t.classList.remove('cover'); t.style.backgroundImage = 'url(' + U.themeImg(img) + ')'; };
           probe.src = last.image;
           t.appendChild(el('div.lastch', null, [el('span', { text: U.splitTitle(last.name).title })]));
         }
@@ -318,15 +319,15 @@
         var t = tile(T('ho_radio'), null, 'radio', box, function () { App.go('radio'); });
         t.classList.add('radio');
         // fond violet comme Android (le style « backgroundImage: none » de la tuile l'écrasait)
-        t.style.backgroundImage = 'linear-gradient(180deg, #3a1460, #14061f)';
+        t.style.backgroundImage = U.themeColors('linear-gradient(180deg, #3a1460, #14061f)');
         var arcs = '';
         [16, 27, 38].forEach(function (r, i) {
           var o = (1 - i * 0.25).toFixed(2);
           arcs += '<path d="' + arcPath(50, 50, r, -45, 90) + '" stroke-opacity="' + o + '"/><path d="' + arcPath(50, 50, r, 135, 90) + '" stroke-opacity="' + o + '"/>';
         });
-        t.insertAdjacentHTML('afterbegin', '<svg class="waves2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' +
+        t.insertAdjacentHTML('afterbegin', U.themeColors('<svg class="waves2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' +
           '<g fill="none" stroke="#e2b85a" stroke-width="2.4" stroke-linecap="round">' + arcs + '</g>' +
-          '<circle cx="50" cy="50" r="8" fill="url(#lpGold)"/></svg>');
+          '<circle cx="50" cy="50" r="8" fill="url(#lpGold)"/></svg>'));
         return t;
       }
 

@@ -2319,15 +2319,15 @@ var U = (function () {
         var v = attrs[k];
         if (v === null || v === undefined || v === false) return;
         if (k === 'text') node.textContent = v;
-        else if (k === 'html') node.innerHTML = v;
+        else if (k === 'html') node.innerHTML = themeText(v);
         else if (k === 'style' && typeof v === 'object') Object.keys(v).forEach(function (s) {
           // Télés Samsung (navigateur ancien) : « inset » et « gap » des flex ne sont pas compris
           if (s === 'inset') { node.style.top = node.style.right = node.style.bottom = node.style.left = v[s]; }
           else if (s === 'gap') { node.style.gap = v[s]; node.setAttribute('data-gap', v[s]); }
-          else node.style[s] = v[s];
+          else node.style[s] = typeof v[s] === 'string' ? themeText(v[s]) : v[s];
         });
         else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2), v);
-        else node.setAttribute(k, v === true ? '' : v);
+        else node.setAttribute(k, v === true ? '' : typeof v === 'string' ? themeText(v) : v);
       });
     }
     (children || []).forEach(function (c) {
@@ -2383,6 +2383,76 @@ var U = (function () {
     },
     del: function (k) { try { localStorage.removeItem('lp_' + k); } catch (e) {} }
   };
+
+  /* ---------- Thème « Noir & Bleu électrique » (ui_theme = 2), comme l'appli Android ----------
+     Choisi au démarrage (changer de thème bleu ⇄ autre relance l'interface) : les ors deviennent bleu électrique,
+     les violets bleu nuit, les ivoires et beiges blanc glacé ou gris bleuté ; rouges, verts, blancs et noirs ne changent pas.
+     Logos et images de l'accueil : versions « _blue » des fichiers d'origine. */
+  var BLUE = store.get('ui_theme', 0) === 2;
+  var BLUE_TOKENS = { e2b85a: '2e9bff', b07a22: '1662d0', f8e7b0: 'bfe6ff', '4a1f73': '0e3a78', '8b5cc7': '5fb8ff', '0b0612': '04060b',
+    '1a1029': '0a1120', '2c1a45': '10213f', b4a99c: '8c9db8', '1a0b2e': '02101f', f6eedd: 'eef5ff' };
+  var BLUE_RAMP = [[0, 4, 20, 60], [0.35, 16, 90, 220], [0.62, 31, 143, 255], [0.82, 0, 194, 255], [1, 225, 245, 255]];
+  function hslRgb(h, s, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, k = Math.floor(h / 60);
+    var p = k === 0 ? [c, x, 0] : k === 1 ? [x, c, 0] : k === 2 ? [0, c, x] : k === 3 ? [0, x, c] : k === 4 ? [x, 0, c] : [c, 0, x];
+    return [p[0] + m, p[1] + m, p[2] + m];
+  }
+  /** [r, g, b] de 0 à 255 → couleur du thème bleu */
+  function blueRgb(R, G, B) {
+    var hex = ((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1);
+    if (BLUE_TOKENS[hex]) { var t = BLUE_TOKENS[hex]; return [parseInt(t.substr(0, 2), 16), parseInt(t.substr(2, 2), 16), parseInt(t.substr(4, 2), 16)]; }
+    var r = R / 255, g = G / 255, b = B / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), ch = mx - mn;
+    if (ch < 0.015) return [R, G, B];
+    var h = mx === r ? 60 * (((g - b) / ch) % 6) : mx === g ? 60 * ((b - r) / ch + 2) : 60 * ((r - g) / ch + 4);
+    if (h < 0) h += 360;
+    var l = (mx + mn) / 2, s = (l <= 0 || l >= 1) ? 0 : ch / (1 - Math.abs(2 * l - 1)), o;
+    if (h >= 250 && h < 340) o = hslRgb(218, s, l);
+    else if (h >= 15 && h <= 75 && ch >= 0.25) {
+      var tt = Math.min(1, Math.max(0, (0.2126 * r + 0.7152 * g + 0.0722 * b) * 1.05));
+      o = [225 / 255, 245 / 255, 1];
+      for (var i = 1; i < BLUE_RAMP.length; i++) if (tt <= BLUE_RAMP[i][0]) {
+        var a = BLUE_RAMP[i - 1], z = BLUE_RAMP[i], f = (tt - a[0]) / (z[0] - a[0]);
+        o = [(a[1] + (z[1] - a[1]) * f) / 255, (a[2] + (z[2] - a[2]) * f) / 255, (a[3] + (z[3] - a[3]) * f) / 255]; break;
+      }
+    } else if (h >= 15 && h <= 75) o = hslRgb(212, s, l);
+    else return [R, G, B];
+    return [Math.round(o[0] * 255), Math.round(o[1] * 255), Math.round(o[2] * 255)];
+  }
+  function hx(n) { return (n < 16 ? '0' : '') + Math.max(0, Math.min(255, n)).toString(16); }
+  /** Convertit toutes les couleurs (#rgb, #rrggbb, #rrggbbaa, rgb(), rgba()) d'un texte CSS, HTML ou style */
+  function themeColors(s) {
+    if (!BLUE || typeof s !== 'string') return s;
+    s = s.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, function (all, v) {
+      if (v.length <= 4) v = v.replace(/./g, function (c) { return c + c; });
+      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      return '#' + hx(o[0]) + hx(o[1]) + hx(o[2]) + (v.length === 8 ? v.substr(6, 2) : '');
+    });
+    return s.replace(/rgb(a?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, function (all, a, r, g, b, al) {
+      var o = blueRgb(+r, +g, +b);
+      return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
+    });
+  }
+  /** Chemin d'image du thème : logos et images de l'accueil en version bleue */
+  function themeImg(p) {
+    if (!BLUE || typeof p !== 'string') return p;
+    return p.replace(/img\/(logo_mark|logo_word|logo_horizontal|logo_divider|home_logo|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
+  }
+  function themeText(s) { return themeColors(themeImg(s)); }
+  if (BLUE) {
+    // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
+    Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
+      try {
+        var x = new XMLHttpRequest(); x.open('GET', lk.href, false); x.send();
+        if ((x.status !== 200 && x.status !== 0) || !x.responseText) return;
+        var st = document.createElement('style'); st.setAttribute('data-fixed', '');
+        st.textContent = themeText(x.responseText.replace(/url\((['"]?)\.\.\//g, 'url($1'));
+        lk.parentNode.insertBefore(st, lk); lk.parentNode.removeChild(lk);
+      } catch (e) { /* on garde la feuille d'origine */ }
+    });
+    // Écran de démarrage et dégradés déjà présents dans index.html
+    Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+    Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
+  }
 
   /* ---------- SHA-256 (pour l'identifiant d'appareil) ---------- */
   function sha256(ascii) {
@@ -2453,6 +2523,7 @@ var U = (function () {
   }
   /** Adapte une feuille de style pour les télés : « inset » → top/right/bottom/left ; « gap » des flex → marges */
   function fixCss(css) {
+    css = themeText(css);
     css = css.replace(/inset\s*:\s*0(px)?\s*(;|(?=}))/g, 'top:0;right:0;bottom:0;left:0;');
     if (flexGapOk) return css;
     var extra = [];
@@ -2525,6 +2596,7 @@ var U = (function () {
     '☾': '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"' + F_ + '/>',
     '♡': '<path d="M12 20s-7.5-4.6-9.2-9.1C1.5 7.5 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.5 0 5.7 3 4.4 6.4C19.5 15.4 12 20 12 20z"' + S_ + '/>',
     '♥': '<path d="M12 20s-7.5-4.6-9.2-9.1C1.5 7.5 3.7 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.7 1.2-1.6 2.8-2.7 4.8-2.7 3.5 0 5.7 3 4.4 6.4C19.5 15.4 12 20 12 20z"' + F_ + '/>',
+    '⚡': '<path' + F_ + ' d="M13.5 2L4.5 13.5h6.5L10 22l9.5-12H13z"/>',
     '▦': '<rect x="3" y="4" width="18" height="16" rx="2"' + S_ + '/><path d="M3 9.5h18M3 14.5h18M9 4v16"' + S_ + '/>'
   };
   var iconRe = new RegExp('(' + Object.keys(ICONS).map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')️?', 'g');
@@ -2572,7 +2644,8 @@ var U = (function () {
   }
 
   return { splitTitle: splitTitle, fmtInt: fmtInt, iconize: iconize, iconHtml: iconHtml, fixCss: fixCss, flexGapOk: flexGapOk, $: $, $all: $all, el: el, esc: esc, pad: pad, hhmm: hhmm, dateStr: dateStr, duration: duration,
-    b64decode: b64decode, store: store, sha256: sha256, onTizen: onTizen };
+    b64decode: b64decode, store: store, sha256: sha256, onTizen: onTizen,
+    blue: BLUE, themeColors: themeColors, themeImg: themeImg };
 })();
 
 ;
@@ -4000,8 +4073,9 @@ var App = (function () {
     Nav.setScope(node, entry.focus || (def.firstFocus ? def.firstFocus() : null));
   }
 
-  /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or) */
-  function theme() { return U.store.get('ui_theme', 0) === 1 ? 1 : 0; }
+  /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or),
+     2 = « Noir & Bleu électrique » (partout, accueil et logo compris ; couleurs converties au démarrage, voir util.js) */
+  function theme() { var v = U.store.get('ui_theme', 0); return v === 1 || v === 2 ? v : 0; }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -4012,8 +4086,16 @@ var App = (function () {
       document.body.insertBefore(d.firstChild, document.body.firstChild);
     }
     document.body.classList.toggle('lp-diamond', theme() === 1 && !(cur && cur.name === 'home'));
+    document.body.classList.toggle('lp-blue', theme() === 2);
   }
-  function setTheme(v) { U.store.set('ui_theme', v === 1 ? 1 : 0); applyTheme(); }
+  function setTheme(v) {
+    v = v === 1 || v === 2 ? v : 0;
+    var wasBlue = theme() === 2;
+    U.store.set('ui_theme', v);
+    // Le thème bleu est appliqué au démarrage : on relance l'interface (en revenant aux Réglages) pour l'activer ou le retirer
+    if (wasBlue !== (v === 2)) { try { sessionStorage.setItem('lpOpenSettings', '1'); } catch (e) {} location.reload(); return; }
+    applyTheme();
+  }
 
   /** Ouvre un écran (replace = remplace l'écran actuel dans l'historique) */
   function go(name, params, replace) {
@@ -4595,7 +4677,11 @@ var App = (function () {
       })();
     } else introPct = 100;
       scheduleIntroEnd();
+      // Relance après un changement de thème bleu : pas d'écran de bienvenue, retour direct dans Réglages › Thème
+      var backToTheme = false; try { backToTheme = sessionStorage.getItem('lpOpenSettings') === '1'; sessionStorage.removeItem('lpOpenSettings'); } catch (e) {}
+      if (backToTheme) welcomeClosed = true;
       show({ name: Panel.locked() ? 'activation' : welcomeWanted() ? 'welcome' : (state.source ? 'home' : 'setup') });
+      if (backToTheme && cur && cur.name === 'home') go('settings', { section: 'theme' });
       panelLoop();
       if (state.provider) state.provider.expiry().then(function (e) { state.expiry = e; if (cur && cur.def.refresh) cur.def.refresh(); }, function () {});
     });
@@ -5042,6 +5128,7 @@ var App = (function () {
 
       // Tuiles
       function tile(name, img, icon, box, fn, extra) {
+        img = U.themeImg(img);
         var t = el('div.tile.focusable', { style: { left: box[0] + 'px', top: box[1] + 'px', width: box[2] + 'px', height: box[3] + 'px',
           backgroundImage: img ? 'url(' + img + ')' : 'none' } }, [
           el('div.body', null, [pico(icon, extra && extra.big ? 116 : 80), el('div.name', { text: name }),
@@ -5098,7 +5185,7 @@ var App = (function () {
           // Image chargée à part : si elle ne s'affiche pas, on remet l'image habituelle
           var probe = new Image();
           probe.onload = function () { t.style.backgroundImage = 'url("' + last.image.replace(/"/g, '%22') + '")'; };
-          probe.onerror = function () { t.classList.remove('cover'); t.style.backgroundImage = 'url(' + img + ')'; };
+          probe.onerror = function () { t.classList.remove('cover'); t.style.backgroundImage = 'url(' + U.themeImg(img) + ')'; };
           probe.src = last.image;
           t.appendChild(el('div.lastch', null, [el('span', { text: U.splitTitle(last.name).title })]));
         }
@@ -5114,15 +5201,15 @@ var App = (function () {
         var t = tile(T('ho_radio'), null, 'radio', box, function () { App.go('radio'); });
         t.classList.add('radio');
         // fond violet comme Android (le style « backgroundImage: none » de la tuile l'écrasait)
-        t.style.backgroundImage = 'linear-gradient(180deg, #3a1460, #14061f)';
+        t.style.backgroundImage = U.themeColors('linear-gradient(180deg, #3a1460, #14061f)');
         var arcs = '';
         [16, 27, 38].forEach(function (r, i) {
           var o = (1 - i * 0.25).toFixed(2);
           arcs += '<path d="' + arcPath(50, 50, r, -45, 90) + '" stroke-opacity="' + o + '"/><path d="' + arcPath(50, 50, r, 135, 90) + '" stroke-opacity="' + o + '"/>';
         });
-        t.insertAdjacentHTML('afterbegin', '<svg class="waves2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' +
+        t.insertAdjacentHTML('afterbegin', U.themeColors('<svg class="waves2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' +
           '<g fill="none" stroke="#e2b85a" stroke-width="2.4" stroke-linecap="round">' + arcs + '</g>' +
-          '<circle cx="50" cy="50" r="8" fill="url(#lpGold)"/></svg>');
+          '<circle cx="50" cy="50" r="8" fill="url(#lpGold)"/></svg>'));
         return t;
       }
 
@@ -5294,7 +5381,7 @@ var App = (function () {
     if (document.getElementById('wc-css')) return;
     var s = document.createElement('style'); s.id = 'wc-css'; s.textContent = CSS; document.head.appendChild(s);
   }
-  function html(tag, cls, h) { var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = h; return e; }
+  function html(tag, cls, h) { var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = U.themeColors(h); return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   App.register('welcome', {
@@ -9343,7 +9430,7 @@ var App = (function () {
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste',
+      set_theme_gold: 'Noir et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir et bleu électrique',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata · ce produit utilise l\'API TMDB sans être approuvé ni certifié par TMDB',
       set_keys: 'Télécommande',
@@ -9417,7 +9504,7 @@ var App = (function () {
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond',
+      set_theme_gold: 'Black & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black & Electric Blue',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata · this product uses the TMDB API but is not endorsed or certified by TMDB',
       set_keys: 'Remote control',
@@ -9473,7 +9560,7 @@ var App = (function () {
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : 'set_theme_gold') };
+      if (id === 'theme') return { rest: T(App.theme() === 1 ? 'set_theme_diamond' : App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -9572,8 +9659,10 @@ var App = (function () {
       '.set-opt-d { font-size: 26px; margin-top: 10px; }',
       '.set-pill { border-radius: 12px; font-size: 30px; padding: 12px 24px; min-width: 0; }',
       '.set-foot { color: var(--muted); font-size: 26px; margin-top: 12px; }',
-      '.set-langs, .set-themes { flex-direction: row; display: flex; }',
-      '.set-langs > .btn, .set-themes > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
+      '.set-langs { flex-direction: row; display: flex; }',
+      '.set-themes { display: flex; flex-direction: column; align-items: stretch; width: 640px; }',
+      '.set-langs > .btn { margin: 0 28px 0 0; font-size: 32px; padding: 22px 40px; }',
+      '.set-themes > .btn, .set-themes > .btn + .btn { margin: 0 0 22px 0 !important; font-size: 32px; padding: 22px 40px; justify-content: flex-start; }',
       '.set-actions > .btn + .btn { margin-left: 24px; }',
       /* tailles exactes d'Android (x2) : lignes de playlist, options, lignes d'information */
       '.set-pl { padding: 20px 32px; margin-bottom: 20px; border-radius: 20px; }',
@@ -9819,7 +9908,7 @@ var App = (function () {
   function buildTheme() {
     var cur = App.theme();
     var box = el('div.set-themes');
-    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }].forEach(function (o) {
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 1, ic: '◆', k: 'set_theme_diamond' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
       box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
     });
     return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }), el('div.set-desc', { text: T('set_help_theme') }), box]);
