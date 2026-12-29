@@ -1,0 +1,16 @@
+{
+    "versionCode":  46,
+    "versionName":  "2.34",
+    "url":  "https://lifeplayertv.com/dl/v2.34/LifePlayer.apk",
+    "sha256":  "fba4c3a2429c5bb33d7b609bbb2098783442d6fc23e4234dba74b2f5fb8e5a56",
+    "size":  48505064,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.34/LifePlayer-arm64.apk",
+    "sha256_arm64":  "ab53a15ac8bc16d91e50de730fd84f26b795686f1912cc5bf5442ed0f75a7f9e",
+    "size_arm64":  61295326,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.34/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.34/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Logo net et bien placé, écran de démarrage avec sa barre de chargement\n• Thème bleu électrique avec touches d\u0027or\n• Style Diamant en option, avec le violet comme avec le bleu\n• Corrections de l\u0027écran de démarrage sur téléphone",
+                  "en":  "• Sharp, well-placed logo and startup screen with its loading bar\n• Electric blue theme with gold touches\n• Diamond style as an option, with purple or blue\n• Startup screen fixes on phones"
+              }
+}
