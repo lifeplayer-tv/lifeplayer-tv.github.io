@@ -1,0 +1,16 @@
+{
+    "versionCode":  45,
+    "versionName":  "2.33",
+    "url":  "https://lifeplayertv.com/dl/v2.33/LifePlayer.apk",
+    "sha256":  "19ec73b4b456da180f7363e56d83559efbe60a609e4c95d5dcbcf419fe56e0fd",
+    "size":  48198515,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.33/LifePlayer-arm64.apk",
+    "sha256_arm64":  "498a1ad51be6c8817fa17261d5a26c5704e6e6364334cc817ebb0fe0c9e832be",
+    "size_arm64":  60988777,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.33/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.33/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Nouveau logo Lifeplayer TV, dans tous les thèmes\n• Écran de bienvenue revu, boutons toujours visibles\n• Retour ferme la liste des chaînes\n• Recherche sans accents et corrections du lecteur",
+                  "en":  "• New Lifeplayer TV logo, in every theme\n• Welcome screen redesigned, buttons always visible\n• Back closes the channel list\n• Accent-insensitive search and player fixes"
+              }
+}
