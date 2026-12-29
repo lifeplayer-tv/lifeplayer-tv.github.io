@@ -1,16 +1,16 @@
 {
-    "versionCode":  43,
-    "versionName":  "2.31",
-    "url":  "https://lifeplayertv.com/dl/v2.31/LifePlayer.apk",
-    "sha256":  "5b42b130ccf4ae9920176faefb21382236ba8bf611836bd5e344d92c683d149b",
-    "size":  46466587,
-    "url_arm64":  "https://lifeplayertv.com/dl/v2.31/LifePlayer-arm64.apk",
-    "sha256_arm64":  "23e8c09805b7bccc4a11cc71164f78d0d38fdde97ba6c7f51d5ea7fd72446268",
-    "size_arm64":  59256849,
-    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.31/LifePlayer.apk",
-    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.31/LifePlayer-arm64.apk",
+    "versionCode":  44,
+    "versionName":  "2.32",
+    "url":  "https://lifeplayertv.com/dl/v2.32/LifePlayer.apk",
+    "sha256":  "32b98416a6d34fe46ec8f84309c47ccfedc0f668cde0435d51b2dc594d3200c6",
+    "size":  47254167,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.32/LifePlayer-arm64.apk",
+    "sha256_arm64":  "7413eb3e4fd825161c18807b79013fe8f114f635a994415b51e5280dd4691cd9",
+    "size_arm64":  60044429,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.32/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.32/LifePlayer-arm64.apk",
     "notes":  {
-                  "fr":  "• Écrans de voiture : nouvel affichage adapté aux écrans larges et bas\n• Direct : les noms de chaînes contenant une virgule s\u0027affichent en entier",
-                  "en":  "• Car screens: new layout for wide, short displays\n• Live: channel names containing a comma are now shown in full"
+                  "fr":  "• Nouveau thème Noir et bleu électrique (Réglages › Thème), logo compris\n• Téléphone : reprise des films et séries là où vous vous êtes arrêté\n• Téléphone : la liste garde sa place au retour, message clair et bouton Réessayer si une chaîne ne répond pas\n• Téléphone : volume et luminosité au doigt dans le lecteur, recherche sans accents",
+                  "en":  "• New Black and Electric Blue theme (Settings › Theme), logo included\n• Phone: movies and series resume where you left off\n• Phone: lists keep their place, clear message and Retry button when a channel does not respond\n• Phone: swipe for volume and brightness in the player, accent-insensitive search"
               }
 }
