@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.32';
+window.LP_APP_VERSION = '2.33';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2432,12 +2432,16 @@ var U = (function () {
       return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
     });
   }
-  /** Chemin d'image du thème : logos et images de l'accueil en version bleue */
+  /** Chemin d'image : logo « Lifeplayer TV » (le même dans tous les thèmes, nom inclus) et, en thème bleu, images de l'accueil en bleu */
   function themeImg(p) {
-    if (!BLUE || typeof p !== 'string') return p;
-    return p.replace(/img\/(logo_mark|logo_word|logo_horizontal|logo_divider|home_logo|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
+    if (typeof p !== 'string') return p;
+    p = p.replace(/img\/(logo_mark|logo_horizontal|home_logo)(_blue)?\.png/g, 'img/lp_logo.png');
+    if (!BLUE) return p;
+    return p.replace(/img\/(logo_word|logo_divider|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
   }
   function themeText(s) { return themeColors(themeImg(s)); }
+  // Écran de démarrage (index.html installé sur la télé) : nouveau logo, quel que soit le thème
+  Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
   if (BLUE) {
     // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
     Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
@@ -2449,8 +2453,7 @@ var U = (function () {
         lk.parentNode.insertBefore(st, lk); lk.parentNode.removeChild(lk);
       } catch (e) { /* on garde la feuille d'origine */ }
     });
-    // Écran de démarrage et dégradés déjà présents dans index.html
-    Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+    // Dégradés déjà présents dans index.html
     Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
   }
 
@@ -4852,7 +4855,7 @@ var App = (function () {
       } });
 
       form.appendChild(el('div', { style: { display: 'flex', alignItems: 'center', gap: '12px' } }, [
-        el('img', { src: 'img/logo_mark.png', style: { height: '56px' } }), el('img', { src: 'img/logo_word.png', alt: 'Life Player', style: { height: '30px' } })]));
+        el('img', { src: 'img/logo_mark.png', alt: 'Lifeplayer TV', style: { height: '84px' } })]));
       form.appendChild(el('div.lux-title', { text: T(adding ? 'su_title_add' : 'su_title'), style: { fontSize: '52px', fontWeight: '700', marginTop: '20px', lineHeight: '1.2', display: 'inline-block' } }));
       form.appendChild(el('div.muted', { text: T('su_help'), style: { fontSize: '28px', lineHeight: '40px', marginTop: '20px' } }));
       form.appendChild(tabs);
@@ -5097,7 +5100,7 @@ var App = (function () {
         return s + '</svg>';
       })() })]);
       root.appendChild(bgLayer);
-      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Life Player', style: { position: 'absolute', left: '60px', top: '46px', height: '100px' } }));
+      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Lifeplayer TV', style: { position: 'absolute', left: '60px', top: '30px', height: '132px' } }));
 
       // Raccourcis ronds
       function round(icon, label, fn) {
@@ -5351,7 +5354,7 @@ var App = (function () {
   var CSS = [
     '.wc{position:absolute;inset:0;overflow:hidden;color:#f6eedd;background:radial-gradient(1300px 760px at 80% -12%,rgba(139,92,199,.28),transparent 60%),radial-gradient(1000px 640px at 5% 115%,rgba(226,184,90,.10),transparent 60%),#0b0612}',
     '.wc .k{font-size:20px;letter-spacing:3px;text-transform:uppercase;color:#e2b85a;font-weight:700}',
-    '.wc-logo{position:absolute;left:80px;top:56px;display:flex;align-items:center;gap:14px}.wc-logo img{height:54px}.wc-logo .w{height:34px}',
+    '.wc-logo{position:absolute;left:80px;top:22px;display:flex;align-items:center;gap:14px}.wc-logo img{height:74px}.wc-logo .w{height:34px}',
     '.wc-left{position:absolute;left:80px;top:132px;width:1060px}',
     '.wc h1{font-size:56px;font-weight:800;line-height:1.08;letter-spacing:-1px;margin:14px 0 0}',
     '.wc-lead{font-size:26px;color:#d9cfc0;margin-top:14px;line-height:1.45}.wc-lead b{color:#e2b85a}',
@@ -9612,10 +9615,13 @@ var App = (function () {
       '.set-langs { display: flex; flex-direction: column; align-items: flex-start; }',
       '.set-langs > .btn { margin-bottom: 22px; }',
       '.set-about-head { display: flex; align-items: center; margin-bottom: 14px; }',
-      '.set-about-head img { height: 84px; margin-right: 22px; }',
+      '.set-about-head img { height: 100px; margin-right: 22px; }',
       '.set-about-name { font-size: 40px; font-weight: 800; }',
       '.set-about-name b { color: var(--accent); }',
-      '.set-keys { width: 760px; flex: 0 0 760px; }',
+      '.set-keys { width: 620px; flex: 0 0 620px; }',
+    '.set-about .set-line { display: block; padding: 10px 0; }',
+    '.set-about .set-k { width: auto; display: block; margin: 0 0 4px 0; font-size: 24px; }',
+    '.set-about .set-v { display: block; white-space: normal; font-size: 28px; }',
       '.set-keys-t { font-size: 28px; font-weight: 800; margin-bottom: 12px; color: var(--accent); }',
       '.set-key { display: flex; align-items: center; padding: 7px 0; font-size: 24px; }',
       '.set-kbd { flex: 0 0 250px; width: 250px; margin-right: 20px; }',
@@ -9918,7 +9924,7 @@ var App = (function () {
     var model = '';
     try { if (typeof webapis !== 'undefined' && webapis.productinfo) model = webapis.productinfo.getRealModel(); } catch (e) { model = ''; }
 
-    var info = el('div.set-main', null, [
+    var info = el('div.set-main.set-about', null, [
       el('div.set-about-head', null, [el('img', { src: 'img/logo_mark.png', alt: '' }), el('img.set-about-word', { src: 'img/logo_word.png', alt: 'Life Player' })]),
       line(T('set_version'), appVersion()).row,
       line(T('set_mac'), Panel.mac, 'mono').row,

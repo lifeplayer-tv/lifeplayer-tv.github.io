@@ -139,7 +139,7 @@
       } });
 
       form.appendChild(el('div', { style: { display: 'flex', alignItems: 'center', gap: '12px' } }, [
-        el('img', { src: 'img/logo_mark.png', style: { height: '56px' } }), el('img', { src: 'img/logo_word.png', alt: 'Life Player', style: { height: '30px' } })]));
+        el('img', { src: 'img/logo_mark.png', alt: 'Lifeplayer TV', style: { height: '84px' } })]));
       form.appendChild(el('div.lux-title', { text: T(adding ? 'su_title_add' : 'su_title'), style: { fontSize: '52px', fontWeight: '700', marginTop: '20px', lineHeight: '1.2', display: 'inline-block' } }));
       form.appendChild(el('div.muted', { text: T('su_help'), style: { fontSize: '28px', lineHeight: '40px', marginTop: '20px' } }));
       form.appendChild(tabs);

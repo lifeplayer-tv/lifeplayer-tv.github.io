@@ -243,10 +243,13 @@
       '.set-langs { display: flex; flex-direction: column; align-items: flex-start; }',
       '.set-langs > .btn { margin-bottom: 22px; }',
       '.set-about-head { display: flex; align-items: center; margin-bottom: 14px; }',
-      '.set-about-head img { height: 84px; margin-right: 22px; }',
+      '.set-about-head img { height: 100px; margin-right: 22px; }',
       '.set-about-name { font-size: 40px; font-weight: 800; }',
       '.set-about-name b { color: var(--accent); }',
-      '.set-keys { width: 760px; flex: 0 0 760px; }',
+      '.set-keys { width: 620px; flex: 0 0 620px; }',
+    '.set-about .set-line { display: block; padding: 10px 0; }',
+    '.set-about .set-k { width: auto; display: block; margin: 0 0 4px 0; font-size: 24px; }',
+    '.set-about .set-v { display: block; white-space: normal; font-size: 28px; }',
       '.set-keys-t { font-size: 28px; font-weight: 800; margin-bottom: 12px; color: var(--accent); }',
       '.set-key { display: flex; align-items: center; padding: 7px 0; font-size: 24px; }',
       '.set-kbd { flex: 0 0 250px; width: 250px; margin-right: 20px; }',
@@ -549,7 +552,7 @@
     var model = '';
     try { if (typeof webapis !== 'undefined' && webapis.productinfo) model = webapis.productinfo.getRealModel(); } catch (e) { model = ''; }
 
-    var info = el('div.set-main', null, [
+    var info = el('div.set-main.set-about', null, [
       el('div.set-about-head', null, [el('img', { src: 'img/logo_mark.png', alt: '' }), el('img.set-about-word', { src: 'img/logo_word.png', alt: 'Life Player' })]),
       line(T('set_version'), appVersion()).row,
       line(T('set_mac'), Panel.mac, 'mono').row,

@@ -215,7 +215,7 @@
         return s + '</svg>';
       })() })]);
       root.appendChild(bgLayer);
-      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Life Player', style: { position: 'absolute', left: '60px', top: '46px', height: '100px' } }));
+      root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Lifeplayer TV', style: { position: 'absolute', left: '60px', top: '30px', height: '132px' } }));
 
       // Raccourcis ronds
       function round(icon, label, fn) {

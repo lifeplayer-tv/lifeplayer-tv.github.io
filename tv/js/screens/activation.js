@@ -103,7 +103,7 @@
   var CSS = [
     '.wc{position:absolute;inset:0;overflow:hidden;color:#f6eedd;background:radial-gradient(1300px 760px at 80% -12%,rgba(139,92,199,.28),transparent 60%),radial-gradient(1000px 640px at 5% 115%,rgba(226,184,90,.10),transparent 60%),#0b0612}',
     '.wc .k{font-size:20px;letter-spacing:3px;text-transform:uppercase;color:#e2b85a;font-weight:700}',
-    '.wc-logo{position:absolute;left:80px;top:56px;display:flex;align-items:center;gap:14px}.wc-logo img{height:54px}.wc-logo .w{height:34px}',
+    '.wc-logo{position:absolute;left:80px;top:22px;display:flex;align-items:center;gap:14px}.wc-logo img{height:74px}.wc-logo .w{height:34px}',
     '.wc-left{position:absolute;left:80px;top:132px;width:1060px}',
     '.wc h1{font-size:56px;font-weight:800;line-height:1.08;letter-spacing:-1px;margin:14px 0 0}',
     '.wc-lead{font-size:26px;color:#d9cfc0;margin-top:14px;line-height:1.45}.wc-lead b{color:#e2b85a}',

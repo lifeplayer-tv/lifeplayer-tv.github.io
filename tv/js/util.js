@@ -132,12 +132,16 @@ var U = (function () {
       return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
     });
   }
-  /** Chemin d'image du thème : logos et images de l'accueil en version bleue */
+  /** Chemin d'image : logo « Lifeplayer TV » (le même dans tous les thèmes, nom inclus) et, en thème bleu, images de l'accueil en bleu */
   function themeImg(p) {
-    if (!BLUE || typeof p !== 'string') return p;
-    return p.replace(/img\/(logo_mark|logo_word|logo_horizontal|logo_divider|home_logo|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
+    if (typeof p !== 'string') return p;
+    p = p.replace(/img\/(logo_mark|logo_horizontal|home_logo)(_blue)?\.png/g, 'img/lp_logo.png');
+    if (!BLUE) return p;
+    return p.replace(/img\/(logo_word|logo_divider|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
   }
   function themeText(s) { return themeColors(themeImg(s)); }
+  // Écran de démarrage (index.html installé sur la télé) : nouveau logo, quel que soit le thème
+  Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
   if (BLUE) {
     // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
     Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
@@ -149,8 +153,7 @@ var U = (function () {
         lk.parentNode.insertBefore(st, lk); lk.parentNode.removeChild(lk);
       } catch (e) { /* on garde la feuille d'origine */ }
     });
-    // Écran de démarrage et dégradés déjà présents dans index.html
-    Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
+    // Dégradés déjà présents dans index.html
     Array.prototype.slice.call(document.querySelectorAll('stop[stop-color]')).forEach(function (st) { st.setAttribute('stop-color', themeColors(st.getAttribute('stop-color'))); });
   }
 
