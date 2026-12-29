@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
   <defs>
-    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a8494"/><stop offset=".35" stop-color="#3a3440"/><stop offset="1" stop-color="#16121b"/></linearGradient>
-    <radialGradient id="scr" cx=".55" cy=".5" r=".75"><stop offset="0" stop-color="#b03fd6"/><stop offset=".45" stop-color="#5b1c86"/><stop offset="1" stop-color="#1d0a30"/></radialGradient>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7bff" stop-opacity=".75"/><stop offset="1" stop-color="#ff7bff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#848a94"/><stop offset=".35" stop-color="#343840"/><stop offset="1" stop-color="#12151b"/></linearGradient>
+    <radialGradient id="scr" cx=".55" cy=".5" r=".75"><stop offset="0" stop-color="#3f76d6"/><stop offset=".45" stop-color="#1c4386"/><stop offset="1" stop-color="#0a1830"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7babff" stop-opacity=".75"/><stop offset="1" stop-color="#7babff" stop-opacity="0"/></radialGradient>
     <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e8d8"/><stop offset="1" stop-color="#b9ab95"/></linearGradient>
     <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
   </defs>
   <ellipse cx="122" cy="204" rx="92" ry="11" fill="url(#sh)"/>
   <!-- pied -->
-  <rect x="104" y="160" width="30" height="22" rx="3" fill="#2a2430"/>
+  <rect x="104" y="160" width="30" height="22" rx="3" fill="#242830"/>
   <path d="M58 184 Q58 176 68 176 L172 176 Q182 176 182 184 L182 192 Q182 198 172 198 L68 198 Q58 198 58 192 Z" fill="url(#base)"/>
   <path d="M60 182 L180 182" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
   <!-- écran (légère perspective) -->
@@ -21,7 +21,7 @@
     <rect x="70" y="80" width="50" height="32" rx="16"/>
     <rect x="108" y="80" width="50" height="32" rx="16"/>
   </g>
-  <g transform="rotate(-45 114 96)" fill="none" stroke="#f4c9ff" stroke-width="4" stroke-linecap="round" opacity=".8">
+  <g transform="rotate(-45 114 96)" fill="none" stroke="#c9ddff" stroke-width="4" stroke-linecap="round" opacity=".8">
     <rect x="70" y="80" width="50" height="32" rx="16"/>
     <rect x="108" y="80" width="50" height="32" rx="16"/>
   </g>
