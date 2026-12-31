@@ -1,0 +1,16 @@
+{
+  "versionCode": 48,
+  "versionName": "2.36",
+  "url": "https://lifeplayertv.com/dl/v2.36/LifePlayer.apk",
+  "sha256": "b96a322aa92a33577e733becbc11778d8dc1628276ea0523f8e1c700b20a2862",
+  "size": 48584625,
+  "url_arm64": "https://lifeplayertv.com/dl/v2.36/LifePlayer-arm64.apk",
+  "sha256_arm64": "dbb073fdd04fc2439a1c0d50bf077320aa2e0d1fd034c58b7a81a7866d56fe1e",
+  "size_arm64": 61374887,
+  "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.36/LifePlayer.apk",
+  "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.36/LifePlayer-arm64.apk",
+  "notes": {
+    "fr": "• Choix du thème sur téléphone : violet et or, ou bleu électrique (Réglages > Thème)",
+    "en": "• Theme choice on phones: purple and gold, or electric blue (Settings > Theme)"
+  }
+}
