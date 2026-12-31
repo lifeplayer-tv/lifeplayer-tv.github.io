@@ -1,0 +1,16 @@
+{
+    "versionCode":  49,
+    "versionName":  "2.37",
+    "url":  "https://lifeplayertv.com/dl/v2.37/LifePlayer.apk",
+    "sha256":  "85aef78af34dcd28f2e90be4c5e559fd12c97fab7cc80099e9af862d24de2a90",
+    "size":  48584625,
+    "url_arm64":  "https://lifeplayertv.com/dl/v2.37/LifePlayer-arm64.apk",
+    "sha256_arm64":  "1b41f83e79b06a203f8cfb5a3989f4a64ce1164d09a630195aaf7e688b6bc6d6",
+    "size_arm64":  61374887,
+    "url_mirror":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.37/LifePlayer.apk",
+    "url_mirror_arm64":  "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.37/LifePlayer-arm64.apk",
+    "notes":  {
+                  "fr":  "• Lecteur TV : la barre de boutons tient entièrement à l\u0027écran (bouton Épisodes)",
+                  "en":  "• TV player: the button bar now fits on screen (Episodes button)"
+              }
+}
