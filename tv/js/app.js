@@ -70,7 +70,7 @@ var App = (function () {
 
   /* Thème : 0 = « Noir & Or », 1 = « Diamant améthyste » (comme Android ; l'accueil garde toujours Noir & Or),
      2 = « Noir & Bleu électrique » (partout, accueil et logo compris ; couleurs converties au démarrage, voir util.js) */
-  function theme() { return U.store.get('ui_theme', 0) === 2 ? 2 : 0; }
+  function theme() { var v = U.store.get('ui_theme', 0); return v === 2 || v === 3 ? v : 0; }
   /** Option Diamant (matelassé en pointes de diamant), valable avec le violet comme avec le bleu ; l'accueil n'en a pas */
   function diamond() { return !!U.store.get('lp_diamond', false); }
   function setDiamond(on) { U.store.set('lp_diamond', !!on); applyTheme(); }
@@ -85,14 +85,15 @@ var App = (function () {
     }
     document.body.classList.toggle('lp-diamond', diamond() && !(cur && cur.name === 'home'));
     document.body.classList.toggle('lp-blue', theme() === 2);
+    document.body.classList.toggle('lp-zellige', theme() === 3);
   }
   function setTheme(v) {
     if (v === 1) { U.store.set('lp_diamond', true); v = 0; }
-    v = v === 2 ? 2 : 0;
-    var wasBlue = theme() === 2;
+    v = v === 2 || v === 3 ? v : 0;
+    var was = theme();
     U.store.set('ui_theme', v);
     // Le thème bleu est appliqué au démarrage : on relance l'interface (en revenant aux Réglages) pour l'activer ou le retirer
-    if (wasBlue !== (v === 2)) { try { sessionStorage.setItem('lpOpenSettings', '1'); } catch (e) {} location.reload(); return; }
+    if (was !== v) { try { sessionStorage.setItem('lpOpenSettings', '1'); } catch (e) {} location.reload(); return; }
     applyTheme();
   }
 

@@ -74,6 +74,7 @@
       '.home .hbg { position:absolute; top:0; right:0; bottom:0; left:0; background:radial-gradient(1400px 700px at 30% 25%, #3a0c5e 0%, #14031f 45%, #000 80%); }',
       '.home .waves { position:absolute; top:0; right:0; bottom:0; left:0; }',
       '.home .waves svg { width:100%; height:100%; display:block; }',
+      '.home .hbg img.zel { position:absolute; left:0; top:0; width:1920px; height:1080px; }',
       '.pico { display:inline-block; position:relative; }',
       '.pico svg { width:100%; height:100%; display:block; overflow:visible; }',
       '.pico .bg { fill:url(#lpBadge); }',
@@ -214,6 +215,8 @@
         });
         return s + '</svg>';
       })() })]);
+      // Thème zellige : rosaces dans les coins (image prête, zone des tuiles laissée libre)
+      if (U.royal) bgLayer.appendChild(el('img.zel', { src: 'img/zellige_home.png', alt: '' }));
       root.appendChild(bgLayer);
       root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Lifeplayer TV', style: { position: 'absolute', left: '60px', top: '30px', height: '132px' } }));
 

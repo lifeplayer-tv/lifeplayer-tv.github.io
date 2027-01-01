@@ -91,6 +91,21 @@ var U = (function () {
   // Ancien thème 1 « Diamant améthyste » = violet + option Diamant (le Diamant s'applique maintenant au violet comme au bleu)
   if (store.get('ui_theme', 0) === 1) { store.set('ui_theme', 0); store.set('lp_diamond', true); }
   var BLUE = store.get('ui_theme', 0) === 2;
+  /* Thème 3 « Zellige, bleu royal et or » (comme Android) : seuls les violets deviennent bleu royal (même saturation et luminosité),
+     l'or et l'ivoire restent ; images de l'accueil en « _royal », rosaces de zellige dans des images prêtes (img/zellige_home.png, intro_zellige.jpg). */
+  var ROYAL = store.get('ui_theme', 0) === 3;
+  var ROYAL_TOKENS = { '0b0612': '030818', '1a1029': '0b1636', '2c1a45': '162b62', '1a0b2e': '0a1433', '4a1f73': '1f3f98', '8b5cc7': '6f8fd8', b4a99c: 'a7b0cc' };
+  function royalRgb(R, G, B) {
+    var hex = ((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1);
+    if (ROYAL_TOKENS[hex]) { var t = ROYAL_TOKENS[hex]; return [parseInt(t.substr(0, 2), 16), parseInt(t.substr(2, 2), 16), parseInt(t.substr(4, 2), 16)]; }
+    var r = R / 255, g = G / 255, b = B / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), ch = mx - mn;
+    if (ch < 0.015) return [R, G, B];
+    var h = mx === r ? 60 * (((g - b) / ch) % 6) : mx === g ? 60 * ((b - r) / ch + 2) : 60 * ((r - g) / ch + 4);
+    if (h < 0) h += 360;
+    if (h < 250 || h >= 340) return [R, G, B];
+    var l = (mx + mn) / 2, s = (l <= 0 || l >= 1) ? 0 : ch / (1 - Math.abs(2 * l - 1)), o = hslRgb(224, s, l);
+    return [Math.round(o[0] * 255), Math.round(o[1] * 255), Math.round(o[2] * 255)];
+  }
   var BLUE_TOKENS = { e2b85a: '2e9bff', b07a22: '1662d0', f8e7b0: 'bfe6ff', '4a1f73': '0e3a78', '8b5cc7': '5fb8ff', '0b0612': '04060b',
     '1a1029': '0a1120', '2c1a45': '10213f', b4a99c: '8c9db8', '1a0b2e': '02101f', f6eedd: 'eef5ff' };
   var BLUE_RAMP = [[0, 4, 20, 60], [0.35, 16, 90, 220], [0.62, 31, 143, 255], [0.82, 0, 194, 255], [1, 225, 245, 255]];
@@ -123,19 +138,19 @@ var U = (function () {
   function hx(n) { return (n < 16 ? '0' : '') + Math.max(0, Math.min(255, n)).toString(16); }
   /** Convertit toutes les couleurs (#rgb, #rrggbb, #rrggbbaa, rgb(), rgba()) d'un texte CSS, HTML ou style */
   function themeColors(s) {
-    if (!BLUE || typeof s !== 'string') return s;
+    if (!(BLUE || ROYAL) || typeof s !== 'string') return s;
     s = s.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g, function (all, v) {
       if (v.length <= 4) v = v.replace(/./g, function (c) { return c + c; });
-      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      var o = (ROYAL ? royalRgb : blueRgb)(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
       return '#' + hx(o[0]) + hx(o[1]) + hx(o[2]) + (v.length === 8 ? v.substr(6, 2) : '');
     });
     // couleurs codées « %23rrggbb » des images SVG intégrées (matelassé Diamant)
     s = s.replace(/%23([0-9a-fA-F]{6})(?![0-9a-fA-F])/g, function (all, v) {
-      var o = blueRgb(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
+      var o = (ROYAL ? royalRgb : blueRgb)(parseInt(v.substr(0, 2), 16), parseInt(v.substr(2, 2), 16), parseInt(v.substr(4, 2), 16));
       return '%23' + hx(o[0]) + hx(o[1]) + hx(o[2]);
     });
     return s.replace(/rgb(a?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,\s*[\d.]+\s*)?\)/g, function (all, a, r, g, b, al) {
-      var o = blueRgb(+r, +g, +b);
+      var o = (ROYAL ? royalRgb : blueRgb)(+r, +g, +b);
       return 'rgb' + a + '(' + o[0] + ',' + o[1] + ',' + o[2] + (al || '') + ')';
     });
   }
@@ -145,6 +160,7 @@ var U = (function () {
     // Logo net : fichier réduit à l'avance selon la taille affichée (le navigateur réduit mal une grande image)
     p = p.replace(/img\/logo_mark(_blue)?\.png/g, 'img/lp_logo_240.png').replace(/img\/logo_horizontal(_blue)?\.png/g, 'img/lp_logo_360.png')
       .replace(/img\/home_logo(_blue)?\.png/g, 'img/lp_logo_540.png');
+    if (ROYAL) return p.replace(/img\/(tile_live|tile_movies|tile_series|tile_replay)\.jpg/g, 'img/$1_royal.jpg');
     if (!BLUE) return p;
     return p.replace(/img\/(logo_word|logo_divider|tile_live|tile_movies|tile_series|tile_replay|intro_bg)\.(png|jpg)/g, 'img/$1_blue.$2');
   }
@@ -153,7 +169,13 @@ var U = (function () {
   Array.prototype.slice.call(document.querySelectorAll('img[src]')).forEach(function (im) { var s = im.getAttribute('src'), n = themeImg(s); if (n !== s) im.setAttribute('src', n); });
   // Grand logo de l'écran de démarrage : image pleine taille
   Array.prototype.slice.call(document.querySelectorAll('#intro img')).forEach(function (im) { if (/lp_logo/.test(im.getAttribute('src'))) im.setAttribute('src', 'img/lp_logo.png'); });
-  if (BLUE) {
+  if (ROYAL) {
+    // Fond de l'amorce : dégradé bleu nuit et rosaces dans une image prête (léger pour la télé)
+    var zs = document.createElement('style'); zs.setAttribute('data-zellige', '');
+    zs.textContent = '#intro { background: #030818 url(img/intro_zellige.jpg) 0 0 / 1920px 1080px no-repeat; }';
+    document.head.appendChild(zs);
+  }
+  if (BLUE || ROYAL) {
     // Feuille de style principale : relue et remplacée par sa version bleue (même ordre, même priorité)
     Array.prototype.slice.call(document.querySelectorAll('link[rel=stylesheet]')).forEach(function (lk) {
       try {
@@ -178,7 +200,7 @@ var U = (function () {
       '#intro .intro-bar:after { background: linear-gradient(135deg, #f6d98d, #e2b85a 50%, #b07a22); }',
       '#intro .intro-pct { color: #1a0b2e; }'
     ].join('\n');
-    document.head.appendChild(gold);
+    if (BLUE) document.head.appendChild(gold);
   }
 
   /* ---------- SHA-256 (pour l'identifiant d'appareil) ---------- */
@@ -372,5 +394,5 @@ var U = (function () {
 
   return { splitTitle: splitTitle, fmtInt: fmtInt, iconize: iconize, iconHtml: iconHtml, fixCss: fixCss, flexGapOk: flexGapOk, $: $, $all: $all, el: el, esc: esc, pad: pad, hhmm: hhmm, dateStr: dateStr, duration: duration,
     b64decode: b64decode, store: store, sha256: sha256, onTizen: onTizen,
-    blue: BLUE, themeColors: themeColors, themeImg: themeImg };
+    blue: BLUE, royal: ROYAL, themeColors: themeColors, themeImg: themeImg };
 })();

@@ -61,7 +61,7 @@
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or',
+      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or', set_theme_zellige: 'Zellige, bleu royal et or',
       set_theme_colors: 'Couleurs', set_theme_dia: 'Style Diamant', set_theme_dia_short: 'Diamant', set_theme_dia_help: 'Matelassé en pointes de diamant, avec le violet comme avec le bleu.',
       set_theme_on: 'Activé', set_theme_off: 'Désactivé',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
@@ -137,7 +137,7 @@
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold',
+      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold', set_theme_zellige: 'Zellige, Royal Blue & Gold',
       set_theme_colors: 'Colours', set_theme_dia: 'Diamond style', set_theme_dia_short: 'Diamond', set_theme_dia_help: 'Diamond-point quilting, with purple or blue.',
       set_theme_on: 'On', set_theme_off: 'Off',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
@@ -195,7 +195,7 @@
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') };
+      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : App.theme() === 3 ? 'set_theme_zellige' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -550,7 +550,7 @@
     // Couleurs (violet ou bleu) puis option Diamant, valable avec les deux
     var cur = App.theme(), dia = App.diamond();
     var box = el('div.set-themes');
-    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }].forEach(function (o) {
+    [{ v: 0, ic: '●', k: 'set_theme_gold' }, { v: 2, ic: '⚡', k: 'set_theme_blue' }, { v: 3, ic: '✦', k: 'set_theme_zellige' }].forEach(function (o) {
       box.appendChild(UI.button(T(o.k), o.ic, { primary: o.v === cur, onSelect: function () { App.setTheme(o.v); showSection('theme'); } }));
     });
     var dbox = el('div.set-dia');
