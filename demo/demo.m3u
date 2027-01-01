@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="demo1" tvg-logo="https://lifeplayertv.com/favicon.png" group-title="Démo",Démo 1 - Bip Bop HD
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+#EXTINF:-1 tvg-id="demo2" tvg-logo="https://lifeplayertv.com/favicon.png" group-title="Démo",Démo 2 - Bip Bop fMP4
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="demo3" tvg-logo="https://lifeplayertv.com/favicon.png" group-title="Films libres",Tears of Steel (Blender, CC BY)
+https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
+#EXTINF:-1 tvg-id="demo4" tvg-logo="https://lifeplayertv.com/favicon.png" group-title="Films libres",Big Buck Bunny (Blender, CC BY)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
