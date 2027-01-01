@@ -1,0 +1,16 @@
+{
+    "versionCode": 51,
+    "versionName": "2.39",
+    "url": "https://lifeplayertv.com/dl/v2.39/LifePlayer.apk",
+    "sha256": "23eb553766996e01748b54aedbb1532a525d9b1fbd1e8271c1518c1e2eff5395",
+    "size": 48588365,
+    "url_arm64": "https://lifeplayertv.com/dl/v2.39/LifePlayer-arm64.apk",
+    "sha256_arm64": "37681f21cb8be071b42b2e53e29425e6075e907f2a1a977f23be2d4f8d211714",
+    "size_arm64": 61378627,
+    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.39/LifePlayer.apk",
+    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.39/LifePlayer-arm64.apk",
+    "notes": {
+        "fr": "\u2022 R\u00e9glages : page \u00c0 propos all\u00e9g\u00e9e",
+        "en": "\u2022 Settings: simpler About page"
+    }
+}

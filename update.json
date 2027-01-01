@@ -10,7 +10,16 @@
     "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.39/LifePlayer.apk",
     "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.39/LifePlayer-arm64.apk",
     "notes": {
-        "fr": "\u2022 R\u00e9glages : page \u00c0 propos all\u00e9g\u00e9e",
-        "en": "\u2022 Settings: simpler About page"
+        "fr": "• Réglages : page À propos allégée",
+        "en": "• Settings: simpler About page"
+    },
+    "windows": {
+        "version": "1.0.0",
+        "build": 1,
+        "url": "https://lifeplayertv.com/dl/windows/LifePlayer-Setup-1.0.0.exe",
+        "sha256": "c37b5d272f18d72dd8f33c5aae0eaf45ae8b535503d0487216857c8d3c33bb99",
+        "size": 28993393,
+        "notes": "",
+        "notes_en": ""
     }
 }
