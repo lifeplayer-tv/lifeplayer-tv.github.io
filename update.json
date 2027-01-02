@@ -1,17 +1,17 @@
 {
-    "versionCode": 52,
-    "versionName": "2.40",
-    "url": "https://lifeplayertv.com/dl/v2.40/LifePlayer.apk",
-    "sha256": "a980ac30fcf7d1a10b91d0952cd0e1a11deacb4b5b8807d4b91515133e4da3bc",
-    "size": 48589653,
-    "url_arm64": "https://lifeplayertv.com/dl/v2.40/LifePlayer-arm64.apk",
-    "sha256_arm64": "6561b87e58c5c9576b50dde1ec0b7dbc07135967125fc1ee765b600af51baf2f",
-    "size_arm64": 61379915,
-    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.40/LifePlayer.apk",
-    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.40/LifePlayer-arm64.apk",
+    "versionCode": 53,
+    "versionName": "2.41",
+    "url": "https://lifeplayertv.com/dl/v2.41/LifePlayer.apk",
+    "sha256": "8383bdc90bdeca1203739f84a156938532e332a22a6ef8b4228cad7641e72058",
+    "size": 48590641,
+    "url_arm64": "https://lifeplayertv.com/dl/v2.41/LifePlayer-arm64.apk",
+    "sha256_arm64": "219bc8b6600cf44a61506557422d7f65a51a30cac2a59b3c3d3a2d2973652fa5",
+    "size_arm64": 61380903,
+    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.41/LifePlayer.apk",
+    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.41/LifePlayer-arm64.apk",
     "notes": {
-        "fr": "\u2022 Nouveau th\u00e8me \u00ab Zellige, bleu royal et or \u00bb (R\u00e9glages \u203a Th\u00e8me)",
-        "en": "\u2022 New theme \u201cZellige, Royal Blue & Gold\u201d (Settings \u203a Theme)"
+        "fr": "\u2022 Le th\u00e8me bleu royal s\u2019appelle d\u00e9sormais \u00ab Mosa\u00efque, bleu royal et or \u00bb\n\u2022 Nouvelle option \u00ab Mosa\u00efque 3D \u00bb : carreaux en relief (R\u00e9glages \u203a Th\u00e8me)",
+        "en": "\u2022 The royal blue theme is now called \u201cMosaic, Royal Blue & Gold\u201d\n\u2022 New \u201cMosaic 3D\u201d option: raised tiles (Settings \u203a Theme)"
     },
     "windows": {
         "version": "1.0.0",

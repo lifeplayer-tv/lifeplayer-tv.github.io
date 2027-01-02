@@ -1,0 +1,25 @@
+{
+    "versionCode": 52,
+    "versionName": "2.40",
+    "url": "https://lifeplayertv.com/dl/v2.40/LifePlayer.apk",
+    "sha256": "a980ac30fcf7d1a10b91d0952cd0e1a11deacb4b5b8807d4b91515133e4da3bc",
+    "size": 48589653,
+    "url_arm64": "https://lifeplayertv.com/dl/v2.40/LifePlayer-arm64.apk",
+    "sha256_arm64": "6561b87e58c5c9576b50dde1ec0b7dbc07135967125fc1ee765b600af51baf2f",
+    "size_arm64": 61379915,
+    "url_mirror": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.40/LifePlayer.apk",
+    "url_mirror_arm64": "https://github.com/lifeplayer-tv/lifeplayer-tv.github.io/releases/download/v2.40/LifePlayer-arm64.apk",
+    "notes": {
+        "fr": "\u2022 Nouveau th\u00e8me \u00ab Zellige, bleu royal et or \u00bb (R\u00e9glages \u203a Th\u00e8me)",
+        "en": "\u2022 New theme \u201cZellige, Royal Blue & Gold\u201d (Settings \u203a Theme)"
+    },
+    "windows": {
+        "version": "1.0.0",
+        "build": 1,
+        "url": "https://lifeplayertv.com/dl/windows/LifePlayer-Setup-1.0.0.exe",
+        "sha256": "c37b5d272f18d72dd8f33c5aae0eaf45ae8b535503d0487216857c8d3c33bb99",
+        "size": 28993393,
+        "notes": "",
+        "notes_en": ""
+    }
+}
