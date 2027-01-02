@@ -1,4 +1,4 @@
-window.LP_APP_VERSION = '2.40';
+window.LP_APP_VERSION = '2.41';
 //---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2394,6 +2394,8 @@ var U = (function () {
   /* Thème 3 « Zellige, bleu royal et or » (comme Android) : seuls les violets deviennent bleu royal (même saturation et luminosité),
      l'or et l'ivoire restent ; images de l'accueil en « _royal », rosaces de zellige dans des images prêtes (img/zellige_home.png, intro_zellige.jpg). */
   var ROYAL = store.get('ui_theme', 0) === 3;
+  // Option « Zellige 3D » : rosaces en relief (images prêtes en « _3d »)
+  var Z3D = ROYAL && !!store.get('lp_zellige3d', false);
   var ROYAL_TOKENS = { '0b0612': '030818', '1a1029': '0b1636', '2c1a45': '162b62', '1a0b2e': '0a1433', '4a1f73': '1f3f98', '8b5cc7': '6f8fd8', b4a99c: 'a7b0cc' };
   function royalRgb(R, G, B) {
     var hex = ((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1);
@@ -2472,7 +2474,7 @@ var U = (function () {
   if (ROYAL) {
     // Fond de l'amorce : dégradé bleu nuit et rosaces dans une image prête (léger pour la télé)
     var zs = document.createElement('style'); zs.setAttribute('data-zellige', '');
-    zs.textContent = '#intro { background: #030818 url(img/intro_zellige.jpg) 0 0 / 1920px 1080px no-repeat; }';
+    zs.textContent = '#intro { background: #030818 url(img/intro_zellige' + (Z3D ? '_3d' : '') + '.jpg) 0 0 / 1920px 1080px no-repeat; }';
     document.head.appendChild(zs);
   }
   if (BLUE || ROYAL) {
@@ -4128,6 +4130,8 @@ var App = (function () {
   /** Option Diamant (matelassé en pointes de diamant), valable avec le violet comme avec le bleu ; l'accueil n'en a pas */
   function diamond() { return !!U.store.get('lp_diamond', false); }
   function setDiamond(on) { U.store.set('lp_diamond', !!on); applyTheme(); }
+  function zellige3d() { return !!U.store.get('lp_zellige3d', false); }
+  function setZellige3d(on) { U.store.set('lp_zellige3d', !!on); }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -4761,7 +4765,7 @@ var App = (function () {
   return { register: register, go: go, back: back, home: home, exit: exitApp, welcomeDone: welcomeDone, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
-    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, get current() { return cur; } };
+    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, zellige3d: zellige3d, setZellige3d: setZellige3d, get current() { return cur; } };
 })();
 
 ;
@@ -5152,7 +5156,7 @@ var App = (function () {
         return s + '</svg>';
       })() })]);
       // Thème zellige : rosaces dans les coins (image prête, zone des tuiles laissée libre)
-      if (U.royal) bgLayer.appendChild(el('img.zel', { src: 'img/zellige_home.png', alt: '' }));
+      if (U.royal) bgLayer.appendChild(el('img.zel', { src: App.zellige3d() ? 'img/zellige_home_3d.png' : 'img/zellige_home.png', alt: '' }));
       root.appendChild(bgLayer);
       root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Lifeplayer TV', style: { position: 'absolute', left: '60px', top: '30px', height: '132px' } }));
 
@@ -9487,8 +9491,8 @@ var App = (function () {
       set_lang_auto: 'Automatique (langue de la télé)',
       set_lang_current: 'Actuellement : {lang}',
       set_tab_theme: 'Thème', set_help_theme: 'Choisissez l\'apparence de l\'appli, le changement est immédiat.',
-      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or', set_theme_zellige: 'Zellige, bleu royal et or',
-      set_theme_colors: 'Couleurs', set_theme_dia: 'Style Diamant', set_theme_dia_short: 'Diamant', set_theme_dia_help: 'Matelassé en pointes de diamant, avec le violet comme avec le bleu.',
+      set_theme_gold: 'Noir, violet et or', set_theme_diamond: 'Diamant améthyste', set_theme_blue: 'Noir, bleu électrique et or', set_theme_zellige: 'Mosaïque, bleu royal et or',
+      set_theme_colors: 'Couleurs', set_theme_dia: 'Style Diamant', set_theme_dia_short: 'Diamant', set_theme_dia_help: 'Matelassé en pointes de diamant, avec le violet comme avec le bleu.', set_theme_z3d: 'Mosaïque 3D', set_theme_z3d_help: 'Carreaux en relief : émail brillant, biseaux et joints creusés.',
       set_theme_on: 'Activé', set_theme_off: 'Désactivé',
       set_version: 'Version', set_ui_online: 'interface du {v}', set_ui_local: 'interface installée (hors ligne)',
       set_model: 'Modèle de la télé', set_agesrc: 'Âge conseillé', set_agesrc_v: 'TMDB et Wikidata',
@@ -9563,8 +9567,8 @@ var App = (function () {
       set_lang_auto: 'Automatic (TV language)',
       set_lang_current: 'Current: {lang}',
       set_tab_theme: 'Theme', set_help_theme: 'Pick the look of the app, it changes right away.',
-      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold', set_theme_zellige: 'Zellige, Royal Blue & Gold',
-      set_theme_colors: 'Colours', set_theme_dia: 'Diamond style', set_theme_dia_short: 'Diamond', set_theme_dia_help: 'Diamond-point quilting, with purple or blue.',
+      set_theme_gold: 'Black, Purple & Gold', set_theme_diamond: 'Amethyst Diamond', set_theme_blue: 'Black, Electric Blue & Gold', set_theme_zellige: 'Mosaic, Royal Blue & Gold',
+      set_theme_colors: 'Colours', set_theme_dia: 'Diamond style', set_theme_dia_short: 'Diamond', set_theme_dia_help: 'Diamond-point quilting, with purple or blue.', set_theme_z3d: 'Mosaic 3D', set_theme_z3d_help: 'Raised tiles: glossy enamel, bevelled edges and recessed joints.',
       set_theme_on: 'On', set_theme_off: 'Off',
       set_version: 'Version', set_ui_online: 'interface of {v}', set_ui_local: 'installed interface (offline)',
       set_model: 'TV model', set_agesrc: 'Age ratings', set_agesrc_v: 'TMDB and Wikidata',
@@ -9621,7 +9625,7 @@ var App = (function () {
         return { rest: f ? T('set_sum_fav', { n: f }) : T('set_sum_fav0') };
       }
       if (id === 'language') { var c = I18N.choice(); return { rest: c === 'fr' ? 'Français' : c === 'en' ? 'English' : T('set_lang_auto') }; }
-      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : App.theme() === 3 ? 'set_theme_zellige' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') };
+      if (id === 'theme') return { rest: T(App.theme() === 2 ? 'set_theme_blue' : App.theme() === 3 ? 'set_theme_zellige' : 'set_theme_gold') + (App.diamond() ? ' · ' + T('set_theme_dia_short') : '') + (App.theme() === 3 && App.zellige3d() ? ' · ' + T('set_theme_z3d') : '') };
       if (id === 'about') return { rest: T('set_sum_version', { v: window.LP_APP_VERSION || '' }) };
       if (id === 'terms') return { rest: T('set_sum_terms') };
     } catch (e) {}
@@ -9983,9 +9987,19 @@ var App = (function () {
     [{ on: true, ic: '◆', k: 'set_theme_on' }, { on: false, ic: '○', k: 'set_theme_off' }].forEach(function (o) {
       dbox.appendChild(UI.button(T(o.k), o.ic, { primary: o.on === dia, onSelect: function () { App.setDiamond(o.on); showSection('theme'); } }));
     });
+    var diaCol = el('div.set-optcol', null, [el('div.set-th-h', { text: T('set_theme_dia') }), el('div.set-desc', { text: T('set_theme_dia_help') }), dbox]);
+    // Zellige 3D : option du thème zellige seulement, à côté de Diamant (tout reste visible sans défiler)
+    var opts = el('div.set-opts', { style: { display: 'flex', alignItems: 'flex-start' } }, [diaCol]);
+    if (cur === 3) {
+      var z3 = App.zellige3d(), zbox = el('div.set-dia');
+      [{ on: true, ic: '✦', k: 'set_theme_on' }, { on: false, ic: '○', k: 'set_theme_off' }].forEach(function (o) {
+        zbox.appendChild(UI.button(T(o.k), o.ic, { primary: o.on === z3, onSelect: function () { App.setZellige3d(o.on); showSection('theme'); } }));
+      });
+      diaCol.style.width = '520px'; diaCol.style.marginRight = '56px';
+      opts.appendChild(el('div.set-optcol', { style: { width: '520px' } }, [el('div.set-th-h', { text: T('set_theme_z3d') }), el('div.set-desc', { text: T('set_theme_z3d_help') }), zbox]));
+    }
     return el('div', null, [el('div.set-title', { text: T('set_tab_theme') }),
-      el('div.set-th-h', { text: T('set_theme_colors') }), box,
-      el('div.set-th-h', { text: T('set_theme_dia') }), el('div.set-desc', { text: T('set_theme_dia_help') }), dbox]);
+      el('div.set-th-h', { text: T('set_theme_colors') }), box, opts]);
   }
 
   function buildAbout() {

@@ -94,6 +94,8 @@ var U = (function () {
   /* Thème 3 « Zellige, bleu royal et or » (comme Android) : seuls les violets deviennent bleu royal (même saturation et luminosité),
      l'or et l'ivoire restent ; images de l'accueil en « _royal », rosaces de zellige dans des images prêtes (img/zellige_home.png, intro_zellige.jpg). */
   var ROYAL = store.get('ui_theme', 0) === 3;
+  // Option « Zellige 3D » : rosaces en relief (images prêtes en « _3d »)
+  var Z3D = ROYAL && !!store.get('lp_zellige3d', false);
   var ROYAL_TOKENS = { '0b0612': '030818', '1a1029': '0b1636', '2c1a45': '162b62', '1a0b2e': '0a1433', '4a1f73': '1f3f98', '8b5cc7': '6f8fd8', b4a99c: 'a7b0cc' };
   function royalRgb(R, G, B) {
     var hex = ((1 << 24) | (R << 16) | (G << 8) | B).toString(16).slice(1);
@@ -172,7 +174,7 @@ var U = (function () {
   if (ROYAL) {
     // Fond de l'amorce : dégradé bleu nuit et rosaces dans une image prête (léger pour la télé)
     var zs = document.createElement('style'); zs.setAttribute('data-zellige', '');
-    zs.textContent = '#intro { background: #030818 url(img/intro_zellige.jpg) 0 0 / 1920px 1080px no-repeat; }';
+    zs.textContent = '#intro { background: #030818 url(img/intro_zellige' + (Z3D ? '_3d' : '') + '.jpg) 0 0 / 1920px 1080px no-repeat; }';
     document.head.appendChild(zs);
   }
   if (BLUE || ROYAL) {

@@ -216,7 +216,7 @@
         return s + '</svg>';
       })() })]);
       // Thème zellige : rosaces dans les coins (image prête, zone des tuiles laissée libre)
-      if (U.royal) bgLayer.appendChild(el('img.zel', { src: 'img/zellige_home.png', alt: '' }));
+      if (U.royal) bgLayer.appendChild(el('img.zel', { src: App.zellige3d() ? 'img/zellige_home_3d.png' : 'img/zellige_home.png', alt: '' }));
       root.appendChild(bgLayer);
       root.appendChild(el('img', { src: 'img/logo_horizontal.png', alt: 'Lifeplayer TV', style: { position: 'absolute', left: '60px', top: '30px', height: '132px' } }));
 

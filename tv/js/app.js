@@ -74,6 +74,8 @@ var App = (function () {
   /** Option Diamant (matelassé en pointes de diamant), valable avec le violet comme avec le bleu ; l'accueil n'en a pas */
   function diamond() { return !!U.store.get('lp_diamond', false); }
   function setDiamond(on) { U.store.set('lp_diamond', !!on); applyTheme(); }
+  function zellige3d() { return !!U.store.get('lp_zellige3d', false); }
+  function setZellige3d(on) { U.store.set('lp_zellige3d', !!on); }
   function applyTheme() {
     // Dégradés argent / graphite des icônes du thème Diamant (ajoutés ici : index.html installé sur la télé ne change pas)
     if (!document.getElementById('lpSilver')) {
@@ -707,5 +709,5 @@ var App = (function () {
   return { register: register, go: go, back: back, home: home, exit: exitApp, welcomeDone: welcomeDone, askExit: askExit, start: start, state: state, catalog: catalog, epg: epg,
     details: details, isFav: isFav, toggleFav: toggleFav, favKey: favKey, history: History, connect: connect, logout: logout, reloadAll: reloadAll,
     removePlaylist: removePlaylist, renamePlaylist: renamePlaylist, samePlaylist: samePl, switchPlaylist: switchPlaylist, saveFavorites: saveFavorites, updateCurrent: updateCurrent, MAX_PLAYLISTS: MAX_PLAYLISTS,
-    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, get current() { return cur; } };
+    pushKeys: pushKeys, popKeys: popKeys, theme: theme, setTheme: setTheme, diamond: diamond, setDiamond: setDiamond, zellige3d: zellige3d, setZellige3d: setZellige3d, get current() { return cur; } };
 })();
